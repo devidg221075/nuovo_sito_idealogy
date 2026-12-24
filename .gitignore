@@ -5,3 +5,5 @@ lib/segreto.php
 lib/posta.php
 prezzi-da-attivare.md
 __pycache__/
+lib/logos-chiave.php
+lib/logos-spesa.json
