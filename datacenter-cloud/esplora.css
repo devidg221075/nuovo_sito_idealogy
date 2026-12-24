@@ -1,0 +1,52 @@
+/* Il datacenter da esplorare. Senza 3D resta l'elenco a schede scritto nella pagina */
+.dc .solo-3d{display:none}
+.dc-list li:last-child{grid-column:1/-1}
+.dc.tre-d{position:relative;overflow:hidden}
+.dc.tre-d span.solo-3d{display:inline}
+.dc.tre-d div.solo-3d,.dc.tre-d li.solo-3d{display:block}
+.dc.tre-d .dc-in{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:32px;max-width:calc(var(--wrap) + 48px);padding-block:56px}
+.dc.tre-d .dc-testi{position:relative;z-index:1;grid-column:1;grid-row:1}
+.dc.tre-d .dc-palco{position:relative;grid-column:2;grid-row:1/3;height:min(780px,88vh);min-height:640px;margin-right:calc((min(100vw,1480px) - min(100vw,var(--wrap) + 48px)) / -2)}
+.dc-tre{position:absolute;inset:0}
+.dc-tre canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.dc-tre canvas.su{cursor:pointer}
+.dc-tre canvas.gira{cursor:grabbing}
+.dc-tre.accesa{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.dc-tutto{position:absolute;z-index:1;top:20px;right:20px;min-height:44px;padding:0 20px;border:1px solid var(--navy-edge);border-radius:999px;background:var(--navy-2);color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.dc-tutto:hover{border-color:var(--sun);color:var(--sun)}
+.dc-tutto[hidden]{display:none}
+.dc-nota{position:absolute;right:20px;bottom:14px;font-size:12px;color:var(--on-dark-2)}
+/* L'elenco diventa il telecomando: una voce aperta alla volta */
+.dc.tre-d .dc-list{position:relative;z-index:1;grid-column:1;grid-row:2;align-self:start;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.dc.tre-d .dc-list li{display:block;grid-column:auto;padding:0;border:0;border-radius:16px;background:none;transition:background .25s}
+.dc.tre-d .dc-list .info-ico{display:none}
+.dc.tre-d .dc-list li>div{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1)}
+.dc.tre-d .dc-list h3{margin:0;font-size:16px}
+.dc-list h3 button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 16px;border:0;border-radius:16px;background:none;color:var(--on-dark);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.dc-list h3 button::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--navy-edge);transition:background .25s}
+.dc-list h3 button:hover{color:#fff;background:var(--navy-2)}
+.dc-list h3 button:hover::before,.dc-list li.on h3 button::before{background:var(--sun)}
+.dc.tre-d .dc-list p{overflow:hidden;min-height:0;padding:0 16px 0 38px;font-size:15px}
+.dc.tre-d .dc-list li.on{background:var(--navy-2)}
+.dc.tre-d .dc-list li.on>div{grid-template-rows:auto 1fr}
+.dc.tre-d .dc-list li.on p{padding-bottom:16px}
+.dc.tre-d .dc-list li.on h3 button{color:#fff;font-weight:700}
+.dc.tre-d .dc-list li:not(.on) p{visibility:hidden}
+.dc.tre-d div.dc-scheda{display:none}
+@media (max-width: 1060px){
+  .dc.tre-d .dc-in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:40px 0 28px}
+  .dc.tre-d .dc-testi{padding:0 24px}
+  .dc.tre-d .dc-palco{grid-column:1;grid-row:2;height:clamp(380px,104vw,680px);min-height:0;margin:0}
+  .dc-tre.accesa{-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+  /* Sul telefono, sotto la sala c'è una scheda sola con le frecce: si esplora con un pollice */
+  .dc.tre-d .dc-list{display:none}
+  .dc.tre-d div.dc-scheda{display:grid;grid-row:3;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:center;margin:0 16px;padding:18px 12px;border:1px solid var(--navy-edge);border-radius:22px;background:var(--navy-2);text-align:center}
+  .dc-scheda>div{display:grid;align-content:center;min-height:150px}
+  .dc-scheda-n{font-size:19px;font-weight:800;line-height:1.25;color:var(--sun)}
+  .dc-scheda-t{margin-top:6px;font-size:15px;color:var(--on-dark)}
+  .dc-fr{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--navy-edge);color:#fff;cursor:pointer}
+  .dc-fr:hover{background:var(--sun);color:var(--navy)}
+  .dc-tutto{top:auto;right:auto;left:16px;bottom:10px}
+  .dc-nota{right:16px;bottom:18px}
+}
+@media (prefers-reduced-motion: reduce){.dc.tre-d .dc-list li,.dc.tre-d .dc-list li>div{transition:none}}

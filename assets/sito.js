@@ -1,7 +1,7 @@
 /* Sito Idealogy: comportamenti comuni a tutte le pagine (menù, menù a cassetto, modulo «Scrivi», invio dei moduli, Esc).
    Le icone sono <svg>: per nasconderle serve l'attributo hidden (la proprietà .hidden esiste solo sugli elementi HTML) */
 
-/* Menù a tendina (Servizi, Contatti): si aprono col clic, uno alla volta, e si chiudono uscendo col mouse */
+/* Menù a tendina (Servizi, Contatti): si aprono col clic, uno alla volta, e si chiudono scegliendo una voce o uscendo col mouse */
 const tendine=[...document.querySelectorAll('.has-drop')].map(li=>{
   const b=li.querySelector('button'); return {li,b,m:document.getElementById(b.getAttribute('aria-controls'))};
 });
@@ -9,6 +9,8 @@ function tendina(v,apri){ v.m.hidden=!apri; v.b.setAttribute('aria-expanded',apr
 tendine.forEach(v=>{
   v.b.addEventListener('click',()=>{ const apri=v.m.hidden; tendine.forEach(w=>tendina(w,false)); tendina(v,apri); });
   v.li.addEventListener('mouseleave',()=>tendina(v,false));
+  // scelta una voce il menù si chiude: serve quando porta a un punto della pagina già aperta (es. La nostra mission)
+  v.m.addEventListener('click',e=>{ if(e.target.closest('a')) tendina(v,false); });
 });
 
 /* Menù a cassetto (telefono e tablet) */
@@ -21,7 +23,7 @@ function mobile(apri){
   burger.querySelector('.ico-chiudi').toggleAttribute('hidden',!apri);
 }
 burger.addEventListener('click',()=>mobile(menuMob.hidden));
-menuMob.querySelector('.mob-cta').addEventListener('click',()=>mobile(false));
+menuMob.addEventListener('click',e=>{ if(e.target.closest('a')) mobile(false); });
 menuMob.querySelectorAll('.mob-btn').forEach(b=>{
   const sub=document.getElementById(b.getAttribute('aria-controls'));
   b.addEventListener('click',()=>{ sub.hidden=!sub.hidden; b.setAttribute('aria-expanded',!sub.hidden); });
@@ -32,18 +34,79 @@ const modulo=document.getElementById('contatti'), apriCt=document.getElementById
 function contatti(apri){
   modulo.hidden=!apri;
   if(apri){ mostraModulo(modulo); mobile(false); document.getElementById('dialogo').focus(); }
-  else apriCt.focus();
+  else if(apriCt) apriCt.focus();
 }
 if(modulo){
-  apriCt.addEventListener('click',e=>{ e.preventDefault(); contatti(true); });
+  if(apriCt) apriCt.addEventListener('click',e=>{ e.preventDefault(); contatti(true); });
   modulo.querySelectorAll('[data-chiudi]').forEach(b=>b.addEventListener('click',()=>contatti(false)));
+}
+
+/* Controllo «sei una persona» dei moduli (al posto di un captcha: niente servizi esterni e niente cookie).
+   Al tocco il browser fa un piccolo calcolo su un gettone firmato dal server (vedi lib/persona.php). */
+const K256=(()=>{ const k=[]; let n=2; while(k.length<64){ let primo=true; for(let i=2;i*i<=n;i++) if(n%i===0){ primo=false; break; } if(primo) k.push((Math.cbrt(n)%1)*4294967296|0); n++; } return k; })();
+/* Prima parola dello SHA-256 di un testo corto (fino a 55 lettere): basta per contare gli zeri iniziali */
+const W=new Int32Array(64);
+function sha1aParola(t){
+  W.fill(0,0,16);
+  for(let i=0;i<t.length;i++) W[i>>2]|=t.charCodeAt(i)<<(24-(i&3)*8);
+  W[t.length>>2]|=0x80<<(24-(t.length&3)*8); W[15]=t.length*8;
+  for(let i=16;i<64;i++){ const x=W[i-15],y=W[i-2]; W[i]=W[i-16]+W[i-7]+((x>>>7|x<<25)^(x>>>18|x<<14)^x>>>3)+((y>>>17|y<<15)^(y>>>19|y<<13)^y>>>10)|0; }
+  let a=0x6a09e667,b=0xbb67ae85|0,c=0x3c6ef372,d=0xa54ff53a|0,e=0x510e527f,f=0x9b05688c|0,g=0x1f83d9ab,h=0x5be0cd19;
+  for(let i=0;i<64;i++){
+    const t1=h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+(e&f^~e&g)+K256[i]+W[i]|0, t2=((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+(a&b^a&c^b&c)|0;
+    h=g; g=f; f=e; e=d+t1|0; d=c; c=b; b=a; a=t1+t2|0;
+  }
+  return a+0x6a09e667>>>0;
+}
+async function trovaProva(n,bit){
+  for(let k=0;;){
+    for(const fine=k+4000;k<fine;k++) if(sha1aParola(n+':'+k)>>>(32-bit)===0) return String(k);
+    await new Promise(ok=>setTimeout(ok));
+  }
+}
+function controlloPersona(f){
+  const q=document.createElement('div'); q.className='umano';
+  q.innerHTML=`<button type="button" role="checkbox" aria-checked="false" class="um-b">
+    <svg class="um-luci" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">${[[17,3],[10,10],[17,10],[24,10],[3,17],[10,17],[17,17],[24,17],[31,17],[10,24],[17,24],[24,24],[17,31]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" style="--d:${Math.hypot(x-17,y-17)/14}"/>`).join('')}<path d="M10 17.5l5 5 9.5-10.5" pathLength="1"/></svg>
+    <span><strong>Confermo che sono una persona</strong><span class="um-nota">Un tocco: ferma i messaggi automatici</span></span></button>`;
+  f.querySelector('.form-err').before(q);
+  const b=q.querySelector('button'), nota=q.querySelector('.um-nota'), nota0=nota.textContent, indirizzo=f.getAttribute('action');
+  let g=null, prova='', lavoro=null;
+  const stato=(s,t)=>{ q.dataset.stato=s; b.setAttribute('aria-checked',String(s==='fatto')); nota.textContent=t; };
+  const chiedi=async()=>{ const r=await fetch(indirizzo+'?controllo',{cache:'no-store'}); if(!r.ok) throw new TypeError(); g=await r.json(); g.preso=Date.now(); };
+  /* Il gettone si chiede appena si inizia a scrivere: così quando si arriva in fondo è già pronto */
+  f.addEventListener('focusin',()=>{ if(!g&&!lavoro&&indirizzo) lavoro=chiedi().catch(()=>{}).finally(()=>{ lavoro=null; }); });
+  const conferma=async()=>{
+    if(q.dataset.stato==='lavoro') return;
+    stato('lavoro','Un attimo…');
+    try{
+      if(indirizzo){
+        await lavoro;
+        if(!g||Date.now()-g.preso>6600e3) await chiedi();
+        prova=await trovaProva(g.n,g.bit);
+      }
+      stato('fatto','Fatto, grazie');
+      const e=f.querySelector('.form-err'); if(e.dataset.persona){ e.hidden=true; delete e.dataset.persona; }
+    }catch(x){ g=null; stato('','Non riesco a controllare: verifica la connessione e tocca di nuovo'); }
+  };
+  b.addEventListener('click',()=>{ if(q.dataset.stato!=='fatto') conferma(); });
+  return {
+    fatto:()=>q.dataset.stato==='fatto', fuoco:()=>b.focus(), conferma,
+    azzera(){ g=null; prova=''; stato('',nota0); },
+    async aggiungi(dati){
+      const manca=g?3500-(Date.now()-g.preso):0;   /* il server rifiuta chi compila in meno di tre secondi */
+      if(manca>0) await new Promise(ok=>setTimeout(ok,manca));
+      if(g){ dati.set('gettone',g.gettone); dati.set('prova',prova); }
+      return dati;
+    }
+  };
 }
 
 /* Moduli di contatto: inviano a invia.php senza cambiare pagina.
    Un modulo senza action (anteprima pubblicata) non invia niente e mostra solo la conferma. */
 function mostraModulo(box){ box.querySelector('[data-da-inviare]').hidden=false; box.querySelector('[data-inviato]').hidden=true; }
 document.querySelectorAll('form[data-invio]').forEach(f=>{
-  const box=f.closest('[data-modulo]'), err=f.querySelector('.form-err'), btn=f.querySelector('[type="submit"]');
+  const box=f.closest('[data-modulo]'), err=f.querySelector('.form-err'), btn=f.querySelector('[type="submit"]'), persona=controlloPersona(f);
   f.addEventListener('submit',async e=>{
     e.preventDefault(); err.hidden=true;
     /* Campi in cui basta compilarne uno (es. email o telefono) */
@@ -51,15 +114,22 @@ document.querySelectorAll('form[data-invio]').forEach(f=>{
     if(uno&&![...uno.querySelectorAll('input')].some(i=>i.value.trim())){
       err.textContent='Scrivi almeno uno tra email e telefono.'; err.hidden=false; uno.querySelector('input').focus(); return;
     }
+    if(!persona.fatto()){ err.textContent='Manca un tocco su «Confermo che sono una persona».'; err.dataset.persona='1'; err.hidden=false; persona.fuoco(); return; }
     const testo=btn.textContent; btn.disabled=true; btn.textContent='Invio in corso…';
     try{
       if(f.getAttribute('action')){
-        const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-        const esito=await r.json().catch(()=>({}));
-        if(!r.ok||!esito.ok) throw new Error(esito.errore||'Il messaggio non è partito.');
+        const manda=async()=>{
+          const r=await fetch(f.action,{method:'POST',body:await persona.aggiungi(new FormData(f)),headers:{Accept:'application/json'}});
+          return {bene:r.ok,codice:r.status,...await r.json().catch(()=>({}))};
+        };
+        let esito=await manda();
+        /* Pagina aperta da troppo tempo: gettone nuovo e si riprova una volta, senza disturbare */
+        if(esito.rinnova){ persona.azzera(); await persona.conferma(); if(persona.fatto()) esito=await manda(); }
+        if(esito.codice===403||esito.codice===409) persona.azzera();
+        if(!esito.bene||!esito.ok) throw new Error(esito.errore||'Il messaggio non è partito.');
       }
       misuraInvio(f.elements.pagina?f.elements.pagina.value:'');
-      f.reset();
+      f.reset(); persona.azzera();
       box.querySelector('[data-da-inviare]').hidden=true;
       const fatto=box.querySelector('[data-inviato]'); fatto.hidden=false; fatto.focus();
     }catch(x){

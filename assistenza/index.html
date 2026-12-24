@@ -31,7 +31,7 @@
   {
    "@type": "ListItem",
    "position": 2,
-   "name": "Assistenza",
+   "name": "Assistenza tecnica clienti",
    "item": "https://www.idealogy.it/assistenza/"
   }
  ]
@@ -138,7 +138,6 @@
 .dl p{color:var(--ink-2);font-size:15px}
 .dl-links{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px;font-size:15px;font-weight:600}
 .dl-links a{display:inline-block;padding:6px 0}
-.dl-links span.todo{display:inline-block;padding:6px 0}
 
 /* Gravità nella richiesta */
 .urg{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -170,12 +169,12 @@
 <!-- Intestazione -->
 <header class="hdr">
   <div class="hdr-wrap">
-    <a href=".././" class="logo" aria-label="Idealogy, torna alla home">
+    <a href="../" class="logo" aria-label="Idealogy, torna alla home">
       <picture><source media="(max-width: 640px), (min-width: 1101px) and (max-width: 1240px)" srcset="../assets/logo-idealogy-breve.svg"><img src="../assets/logo-idealogy.svg" alt="" width="248" height="48" class="logo-img"></picture>
     </a>
     <nav class="nav-desk" aria-label="Menu principale">
       <ul>
-        <li><a href=".././" class="nav-a">Home</a></li>
+        <li><a href="../" class="nav-a">Home</a></li>
         <li class="has-drop" id="voce-chi">
           <button type="button" class="nav-a" id="btn-chi" aria-expanded="false" aria-controls="menu-chi">Chi siamo<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="drop drop-1" id="menu-chi" hidden>
@@ -281,7 +280,7 @@
   <!-- Menù per il telefono -->
   <nav class="mob-panel" id="menu-mobile" aria-label="Menu per il telefono" hidden>
     <ul>
-      <li><a href=".././" class="mob-a">Home</a></li>
+      <li><a href="../" class="mob-a">Home</a></li>
       <li>
         <button type="button" class="mob-btn" id="btn-chi-mob" aria-expanded="false" aria-controls="sub-chi-mob">Chi siamo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="mob-sub" id="sub-chi-mob" hidden>
@@ -369,7 +368,8 @@
 <main id="contenuto">
 
 <!-- Testata -->
-<section class="pg-hero" aria-labelledby="pg-title">
+<section class="pg-hero" aria-labelledby="pg-title" data-hero3d="pagine/assistenza">
+  <div class="palco"></div>
   <div class="pg-hero-in pg-split">
     <div class="pg-txt">
       <p class="kicker in"><span class="pulse live" aria-hidden="true"></span>ASSISTENZA TECNICA</p>
@@ -381,7 +381,7 @@
         <a href="mailto:assistenza@idealogy.it" class="btn btn-ghost">assistenza@idealogy.it</a>
       </div>
     </div>
-    <div class="pg-art in pop">
+    <div class="pg-art in pop" data-scena>
       <svg viewBox="0 0 560 440" width="100%" height="100%" role="img" aria-label="L'assistenza Idealogy è collegata a router, telefono, computer e smartphone del cliente e tiene sotto controllo la linea">
         <circle cx="280" cy="220" r="190" fill="none" stroke="#1E2858" stroke-width="2"/>
         <g class="spin-pg"><circle cx="280" cy="30" r="6" fill="#F2C94C"/><circle cx="470" cy="220" r="5" fill="#3D6BF5"/><circle cx="90" cy="220" r="4" fill="#FFFFFF"/></g>
@@ -475,9 +475,9 @@
         <h3>App del centralino</h3>
         <p>Chiama e rispondi con il tuo interno da computer e smartphone.</p>
         <ul class="dl-links">
-          <li><a href="#da-completare" class="todo">Computer [LINK DA INSERIRE]</a></li>
-          <li><a href="#da-completare" class="todo">iPhone [LINK DA INSERIRE]</a></li>
-          <li><a href="#da-completare" class="todo">Android [LINK DA INSERIRE]</a></li>
+          <li><a href="https://www.kalliope.com/downloads/" target="_blank" rel="noopener">Computer: Windows e Mac</a></li>
+          <li><a href="https://apps.apple.com/it/app/kalliope-cti/id1108203678" target="_blank" rel="noopener">iPhone: App Store</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=it.netresults.kalliopeservice&amp;hl=it" target="_blank" rel="noopener">Android: Google Play</a></li>
         </ul>
       </article>
       <article class="dl">
@@ -485,10 +485,10 @@
         <h3>Manuali dei telefoni</h3>
         <p>Guide d'uso dei telefoni fissi e cordless che installiamo.</p>
         <ul class="dl-links">
-          <li><a href="#da-completare" class="todo">Yealink [LINK DA INSERIRE]</a></li>
-          <li><a href="#da-completare" class="todo">Snom [LINK DA INSERIRE]</a></li>
-          <li><a href="#da-completare" class="todo">Fanvil [LINK DA INSERIRE]</a></li>
-          <li><a href="#da-completare" class="todo">Gigaset [LINK DA INSERIRE]</a></li>
+          <li><a href="https://support.yealink.com/" target="_blank" rel="noopener">Yealink</a></li>
+          <li><a href="https://service.snom.com/" target="_blank" rel="noopener">Snom</a></li>
+          <li><a href="https://www.fanvil.com/" target="_blank" rel="noopener">Fanvil</a></li>
+          <li><a href="https://www.gigaset.com/it_it/cms/assistenza.html" target="_blank" rel="noopener">Gigaset</a></li>
         </ul>
       </article>
       <article class="dl">
@@ -496,8 +496,9 @@
         <h3>Configurazione della posta</h3>
         <p>Impostazioni per configurare la casella su computer e telefono.</p>
         <ul class="dl-links">
-          <li><span class="todo">Server in arrivo (IMAP) [DA INSERIRE]</span></li>
-          <li><span class="todo">Server in uscita (SMTP) [DA INSERIRE]</span></li>
+          <li><strong>In arrivo (IMAP):</strong> mail.idealogy.it, porta 993, SSL/TLS</li>
+          <li><strong>In uscita (SMTP):</strong> mail.idealogy.it, porta 465, SSL/TLS</li>
+          <li><strong>Nome utente:</strong> il tuo indirizzo email completo</li>
         </ul>
       </article>
     </div>
@@ -546,7 +547,7 @@
         </div>
         <div class="field"><label for="a-servizio">Quale servizio ha il problema?</label>
           <select id="a-servizio" name="servizio">
-            <option>Connettività in fibra</option><option>Telefonia VoIP</option><option>Centralino in cloud</option><option>Intelligenza artificiale</option><option>Web, domini ed email</option><option>Datacenter e cloud</option><option>Non so</option>
+            <option value="">Scegli</option><option>Connettività in fibra</option><option>Telefonia VoIP</option><option>Centralino in cloud</option><option>Intelligenza artificiale</option><option>Web, domini ed email</option><option>Datacenter e cloud</option><option>Non so</option>
           </select></div>
         <fieldset class="urg">
           <legend>Quanto è grave?</legend>
@@ -565,7 +566,7 @@
     <div class="sent" data-inviato role="status" tabindex="-1" hidden>
       <span class="sent-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
       <p class="sent-t">Richiesta inviata</p>
-      <p class="sent-d">Grazie! L'assistenza ti ricontatta al più presto.</p>
+      <p class="sent-d">Grazie! L'assistenza ti ricontatta entro 5 giorni lavorativi. Se non funziona niente, chiamaci allo 0575 403643.</p>
       <button type="button" class="btn-dark" data-di-nuovo>Invia un'altra richiesta</button>
     </div>
   </div>
@@ -658,6 +659,10 @@
       <p class="foot-p"><a href="mailto:assistenza@idealogy.it" class="w">assistenza@idealogy.it</a><br>Lun–Ven 9:00–12:30 · 15:00–18:00</p>
     </div>
   </div>
+  <div class="foot-fondi">
+    <a href="../assets/poster-ar4business.pdf"><img src="../assets/fondi-europei.jpg" alt="POR CreO FESR Toscana 2014–2020, Unione Europea, Repubblica Italiana, Regione Toscana: apri il poster del progetto (PDF)" width="500" height="61" loading="lazy"></a>
+    <p><strong>POR FESR Toscana 2014–2020</strong>, «Sostegno alle MPMI per l’acquisizione di servizi per l’innovazione». Progetto AR4Business – Idealogy Srl. Progetto finanziato, operazione CUP N° 16808.19102018.133000075.</p>
+  </div>
   <div class="foot-bar">
     <p>© 2026 Idealogy S.r.l. · P.IVA 02074470515 · Codice univoco KRRH6B9</p>
     <p class="foot-links"><a href="../privacy/">Privacy</a><a href="../cookie/">Cookie</a><button type="button" class="foot-btn" data-preferenze hidden>Preferenze cookie</button><a href="https://www.linkedin.com/company/idealogysrl">LinkedIn</a><a href="https://www.facebook.com/idealogyxdsl">Facebook</a></p>
@@ -665,5 +670,6 @@
 </footer>
 
 <script src="../assets/sito.js"></script>
+<script src="../assets/hero3d/regia.js"></script>
 </body>
 </html>

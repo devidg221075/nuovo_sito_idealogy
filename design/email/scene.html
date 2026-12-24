@@ -1,0 +1,43 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><title>Disegni delle email dei moduli</title>
+<!-- I quattro disegni delle email di conferma. Per rifarli: node design/email/esporta.js (salva i PNG in assets/email/) -->
+<style>body{margin:0;background:#0B1130}svg{display:block}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="#26306A"/></pattern>
+<radialGradient id="g"><stop offset="0" stop-color="#3D6BF5" stop-opacity=".55"/><stop offset=".55" stop-color="#3D6BF5" stop-opacity=".16"/><stop offset="1" stop-color="#3D6BF5" stop-opacity="0"/></radialGradient>
+<radialGradient id="y"><stop offset="0" stop-color="#F2C94C" stop-opacity=".7"/><stop offset="1" stop-color="#F2C94C" stop-opacity="0"/></radialGradient>
+<linearGradient id="f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="m"><rect width="600" height="250" fill="url(#f)"/></mask>
+<g id="fondo"><rect width="600" height="250" fill="#0B1130"/><g mask="url(#m)"><rect width="600" height="250" fill="url(#p)"/></g></g>
+<g id="paese">
+<g fill="#121B44"><rect x="0" y="152" width="40" height="48"/><rect x="150" y="128" width="46" height="72"/><path d="M196 200v-54l26-18 26 18v54z"/><rect x="250" y="110" width="40" height="90"/><rect x="292" y="146" width="52" height="54"/><rect x="520" y="138" width="44" height="62"/><path d="M564 200v-44l18-14 18 14v44z"/></g>
+<g fill="#1E2858"><rect x="160" y="140" width="8" height="8"/><rect x="176" y="140" width="8" height="8"/><rect x="160" y="158" width="8" height="8"/><rect x="260" y="124" width="7" height="8"/><rect x="274" y="124" width="7" height="8"/><rect x="260" y="142" width="7" height="8"/><rect x="274" y="160" width="7" height="8"/><rect x="306" y="160" width="9" height="8"/><rect x="532" y="152" width="8" height="8"/><rect x="546" y="170" width="8" height="8"/></g>
+<path d="M0 200H600" stroke="#26306A" stroke-width="2"/></g>
+<g id="cabina"><path d="M64 134h56l8-8H72z" fill="#4A5FC4"/><path d="M120 134l8-8v66l-8 8z" fill="#1E2A66"/><rect x="64" y="134" width="56" height="66" fill="#33449A"/><path d="M92 140v54" stroke="#26357A" stroke-width="2"/><g stroke="#26357A" stroke-width="2"><path d="M70 178h16M70 184h16M98 178h16M98 184h16"/></g><circle cx="74" cy="148" r="3.2" fill="#22A559"/><circle cx="84" cy="148" r="3.2" fill="#22A559"/><circle cx="102" cy="148" r="3.2" fill="#F2C94C"/></g>
+<g id="palazzo"><path d="M384 92h84l20-14h-84z" fill="#5B7BF0"/><path d="M468 92l20-14v108l-20 14z" fill="#26357A"/><rect x="384" y="92" width="84" height="108" fill="#3A4DAA"/>
+<g fill="#7F98F5"><rect x="396" y="104" width="14" height="12"/><rect x="419" y="104" width="14" height="12"/><rect x="396" y="126" width="14" height="12"/><rect x="442" y="126" width="14" height="12"/><rect x="419" y="148" width="14" height="12"/><rect x="396" y="170" width="14" height="12"/><rect x="442" y="170" width="14" height="12"/></g>
+<g fill="#F2C94C"><rect x="442" y="104" width="14" height="12"/><rect x="419" y="126" width="14" height="12"/><rect x="396" y="148" width="14" height="12"/><rect x="442" y="148" width="14" height="12"/></g><rect x="417" y="172" width="18" height="28" fill="#0B1130"/></g>
+<g id="casa"><path d="M58 142h68l14-10H72z" fill="#5B7BF0"/><path d="M126 142l14-10v58l-14 10z" fill="#26357A"/><rect x="58" y="142" width="68" height="58" fill="#3A4DAA"/><g fill="#F2C94C"><rect x="68" y="152" width="12" height="11"/><rect x="104" y="152" width="12" height="11"/><rect x="68" y="173" width="12" height="11"/></g><rect x="86" y="152" width="12" height="11" fill="#7F98F5"/><rect x="100" y="173" width="16" height="27" fill="#0B1130"/></g>
+<g id="goccia"><ellipse cx="436" cy="85" rx="22" ry="5" fill="none" stroke="#F2C94C" stroke-width="2"/><path d="M436 82c-5-10-25-22-25-42a25 25 0 0 1 50 0c0 20-20 32-25 42z" fill="#F2C94C"/></g>
+</defs></svg>
+
+<!-- 1 · Verifica copertura: la fibra parte dalla cabina e va verso la sede -->
+<svg id="copertura" width="600" height="250" viewBox="0 0 600 250"><use href="#fondo"/><circle cx="432" cy="118" r="122" fill="url(#g)"/><use href="#paese"/><use href="#cabina"/><use href="#palazzo"/><use href="#goccia"/><circle cx="436" cy="39" r="9.5" fill="#0B1130"/>
+<path d="M282 228H350C384 228 372 200 402 200" fill="none" stroke="#5B7BF0" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M92 200C92 220 104 228 128 228H282" fill="none" stroke="#F2C94C" stroke-width="5" stroke-linecap="round"/><path d="M200 228H278" fill="none" stroke="#FFF4CC" stroke-width="2" stroke-linecap="round"/><circle cx="284" cy="228" r="20" fill="url(#y)"/><circle cx="284" cy="228" r="6.5" fill="#fff"/></svg>
+
+<!-- 2 · Contatti: il messaggio è arrivato da noi -->
+<svg id="contatti" width="600" height="250" viewBox="0 0 600 250"><use href="#fondo"/><circle cx="432" cy="118" r="122" fill="url(#g)"/><use href="#paese"/><use href="#casa"/><use href="#palazzo"/>
+<path d="M92 200C92 220 104 228 128 228H350C384 228 372 200 402 200" fill="none" stroke="#F2C94C" stroke-width="5" stroke-linecap="round"/><path d="M250 228H344" fill="none" stroke="#FFF4CC" stroke-width="2" stroke-linecap="round"/>
+<path d="M394 18h84a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-30l-12 13-12-13h-30a14 14 0 0 1-14-14V32a14 14 0 0 1 14-14z" fill="#F2C94C"/><path d="M414 34h44v24h-44z" fill="#0B1130"/><path d="M416 36l20 14 20-14" fill="none" stroke="#F2C94C" stroke-width="3" stroke-linejoin="round"/>
+<path d="M62 94h52a11 11 0 0 1 11 11v12a11 11 0 0 1-11 11H88l-10 9v-9H62a11 11 0 0 1-11-11v-12a11 11 0 0 1 11-11z" fill="none" stroke="#5B7BF0" stroke-width="2.5"/><g fill="#7F98F5"><circle cx="76" cy="111" r="3"/><circle cx="88" cy="111" r="3"/><circle cx="100" cy="111" r="3"/></g></svg>
+
+<!-- 3 · Assistenza: controlliamo la linea -->
+<svg id="assistenza" width="600" height="250" viewBox="0 0 600 250"><use href="#fondo"/><circle cx="432" cy="118" r="122" fill="url(#g)"/><use href="#paese"/><use href="#cabina"/><use href="#palazzo"/><use href="#goccia"/>
+<g fill="none" stroke="#0B1130" stroke-width="3.4" stroke-linecap="round"><path d="M425 42v-3a11 11 0 0 1 22 0v3"/><path d="M447 47c0 5-4 7-9 7"/></g><rect x="421.5" y="39" width="7" height="11" rx="3" fill="#0B1130"/><rect x="443.5" y="39" width="7" height="11" rx="3" fill="#0B1130"/>
+<path d="M92 200C92 220 104 228 128 228H196l9-15 13 28 12-36 12 32 8-9H282" fill="none" stroke="#F2C94C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M282 228H350C384 228 372 200 402 200" fill="none" stroke="#5B7BF0" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="284" cy="228" r="20" fill="url(#y)"/><circle cx="284" cy="228" r="6.5" fill="#fff"/></svg>
+
+<!-- 4 · Partner: due sedi, la stessa rete -->
+<svg id="partner" width="600" height="250" viewBox="0 0 600 250"><use href="#fondo"/><circle cx="432" cy="118" r="122" fill="url(#g)"/><circle cx="96" cy="150" r="88" fill="url(#g)"/><use href="#paese"/><use href="#casa"/><use href="#palazzo"/>
+<path d="M92 200C92 220 104 228 128 228H350C384 228 372 200 402 200" fill="none" stroke="#F2C94C" stroke-width="5" stroke-linecap="round"/><path d="M196 228H290" fill="none" stroke="#FFF4CC" stroke-width="2" stroke-linecap="round"/>
+<path d="M96 126C130 20 380 0 432 74" fill="none" stroke="#5B7BF0" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<circle cx="258" cy="35" r="32" fill="#0B1130"/><circle cx="258" cy="35" r="22" fill="#F2C94C"/><path d="M258 25v20M248 35h20" stroke="#0B1130" stroke-width="5" stroke-linecap="round"/><ellipse cx="436" cy="85" rx="22" ry="5" fill="none" stroke="#F2C94C" stroke-width="2"/><ellipse cx="99" cy="137" rx="18" ry="4" fill="none" stroke="#F2C94C" stroke-width="2"/></svg>
+</html>

@@ -1,4 +1,37 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Suite AI – Idealogy</title><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/sito.css"><link rel="stylesheet" href="../suite-voce/suite.css?v=27"><link rel="stylesheet" href="suite-ai.css?v=4">
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suite AI: bot, live chat e memo per il centralino – Idealogy</title>
+<meta name="description" content="Bot, Live Chat e Memo: l’intelligenza artificiale Idealogylogòs risponde ai clienti al telefono e in chat e passa la richiesta al collega giusto.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Idealogy">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Suite AI: bot, live chat e memo per il centralino – Idealogy">
+<meta property="og:description" content="Bot, Live Chat e Memo: l’intelligenza artificiale Idealogylogòs risponde ai clienti al telefono e in chat e passa la richiesta al collega giusto.">
+<meta property="og:image" content="https://www.idealogy.it/assets/condivisione.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Idealogy – Connessi. Sempre. Fibra, telefonia, centralino e cloud per le aziende">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.idealogy.it/suite-ai/">
+<meta property="og:url" content="https://www.idealogy.it/suite-ai/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://www.idealogy.it/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Suite AI",
+   "item": "https://www.idealogy.it/suite-ai/"
+  }
+ ]
+}
+</script><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/sito.css"><link rel="stylesheet" href="../suite-voce/suite.css?v=27"><link rel="stylesheet" href="suite-ai.css?v=4">
 <link rel="stylesheet" href="../assets/idealogylogos-hero.css"><body>
 <a href="#contenuto" class="skip">Salta al contenuto</a>
 
@@ -17,12 +50,12 @@
 <!-- Intestazione -->
 <header class="hdr">
   <div class="hdr-wrap">
-    <a href=".././" class="logo" aria-label="Idealogy, torna alla home">
+    <a href="../" class="logo" aria-label="Idealogy, torna alla home">
       <picture><source media="(max-width: 640px), (min-width: 1101px) and (max-width: 1240px)" srcset="../assets/logo-idealogy-breve.svg"><img src="../assets/logo-idealogy.svg" alt="" width="248" height="48" class="logo-img"></picture>
     </a>
     <nav class="nav-desk" aria-label="Menu principale">
       <ul>
-        <li><a href=".././" class="nav-a">Home</a></li>
+        <li><a href="../" class="nav-a">Home</a></li>
         <li class="has-drop" id="voce-chi">
           <button type="button" class="nav-a" id="btn-chi" aria-expanded="false" aria-controls="menu-chi">Chi siamo<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="drop drop-1" id="menu-chi" hidden>
@@ -128,7 +161,7 @@
   <!-- Menù per il telefono -->
   <nav class="mob-panel" id="menu-mobile" aria-label="Menu per il telefono" hidden>
     <ul>
-      <li><a href=".././" class="mob-a">Home</a></li>
+      <li><a href="../" class="mob-a">Home</a></li>
       <li>
         <button type="button" class="mob-btn" id="btn-chi-mob" aria-expanded="false" aria-controls="sub-chi-mob">Chi siamo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="mob-sub" id="sub-chi-mob" hidden>
@@ -225,7 +258,7 @@
       <button type="button" class="close" data-chiudi aria-label="Chiudi il modulo contatti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div id="ct-da-inviare" data-da-inviare>
-      <p class="modal-intro">Ti rispondiamo entro un giorno lavorativo. Per urgenze chiama lo <a href="tel:+390575403643">0575 403643</a>.</p>
+      <p class="modal-intro">Ti rispondiamo entro 5 giorni lavorativi. Per urgenze chiama lo <a href="tel:+390575403643">0575 403643</a>.</p>
       <form class="ct-form" id="form-contatti" data-invio action="../invia.php" method="post">
         <input type="hidden" name="pagina" value="home">
         <div class="field"><label for="ct-nome">Nome e cognome <span class="req" aria-hidden="true">*</span></label><input id="ct-nome" name="nome" type="text" autocomplete="name" required></div>
@@ -249,7 +282,7 @@
     <div class="sent" id="ct-inviato" data-inviato role="status" tabindex="-1" hidden>
       <span class="sent-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
       <p class="sent-t">Messaggio inviato</p>
-      <p class="sent-d">Grazie! Ti ricontattiamo al più presto.</p>
+      <p class="sent-d">Grazie! Ti ricontattiamo entro 5 giorni lavorativi.</p>
       <button type="button" class="btn-dark" data-chiudi>Chiudi</button>
     </div>
     <div class="modal-foot">
@@ -259,7 +292,8 @@
   </div>
 </div>
 <main id="contenuto">
-  <section class="pg-hero" aria-labelledby="pg-title">
+  <section class="pg-hero" aria-labelledby="pg-title" data-hero3d="pagine/suiteai">
+  <div class="palco"></div>
   <div class="pg-hero-in pg-split">
     <div class="pg-txt">
       <p class="kicker in"><span class="pulse live" aria-hidden="true"></span>INTELLIGENZA ARTIFICIALE</p>
@@ -270,7 +304,7 @@
         <a href="tel:+390575403643" class="btn btn-ghost">0575 403643</a>
       </div>
     </div>
-    <div class="pg-art in pop">
+    <div class="pg-art in pop" data-scena>
       <svg viewBox="0 0 560 440" width="100%" height="100%" role="img" aria-label="Idealogylogòs riceve le conversazioni da telefono, WhatsApp e chat e le trasforma in trascrizione, sentiment, intenzione e azione">
         <defs><radialGradient id="orbIa" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#5B7BF0"/><stop offset=".6" stop-color="#2A3B8C"/><stop offset="1" stop-color="#151D45"/></radialGradient></defs>
         <circle cx="280" cy="200" r="190" fill="none" stroke="#1E2858" stroke-width="2"/>
@@ -354,6 +388,7 @@
     </div>
   </section>
 </main>
+<!-- Piede -->
 <footer class="foot">
   <div class="foot-grid">
     <div>
@@ -410,10 +445,15 @@
       <p class="foot-p"><a href="mailto:assistenza@idealogy.it" class="w">assistenza@idealogy.it</a><br>Lun–Ven 9:00–12:30 · 15:00–18:00</p>
     </div>
   </div>
+  <div class="foot-fondi">
+    <a href="../assets/poster-ar4business.pdf"><img src="../assets/fondi-europei.jpg" alt="POR CreO FESR Toscana 2014–2020, Unione Europea, Repubblica Italiana, Regione Toscana: apri il poster del progetto (PDF)" width="500" height="61" loading="lazy"></a>
+    <p><strong>POR FESR Toscana 2014–2020</strong>, «Sostegno alle MPMI per l’acquisizione di servizi per l’innovazione». Progetto AR4Business – Idealogy Srl. Progetto finanziato, operazione CUP N° 16808.19102018.133000075.</p>
+  </div>
   <div class="foot-bar">
     <p>© 2026 Idealogy S.r.l. · P.IVA 02074470515 · Codice univoco KRRH6B9</p>
     <p class="foot-links"><a href="../privacy/">Privacy</a><a href="../cookie/">Cookie</a><button type="button" class="foot-btn" data-preferenze hidden>Preferenze cookie</button><a href="https://www.linkedin.com/company/idealogysrl">LinkedIn</a><a href="https://www.facebook.com/idealogyxdsl">Facebook</a></p>
   </div>
 </footer>
 <script src="../assets/sito.js"></script>
+<script src="../assets/hero3d/regia.js"></script>
 </body></html>

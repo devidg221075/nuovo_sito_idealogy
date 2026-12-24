@@ -2,24 +2,45 @@
 
 ## Repository
 
-- Il sito pubblico Idealogy (idealogy.it) sta **sempre e solo** in questo repository, `idealogy220411/idealogy-sito`.
+- Il sito pubblico Idealogy (idealogy.it) sta **sempre e solo** in questo repository, `devidg221075/nuovo_sito_idealogy`.
 - Pagine, file e modifiche del sito non vanno mai in altri repository (per esempio `kalliope-pannello` o `gestionale-idealogy`).
-- Il vecchio repository `idealogy220411/sito_idealogy` non si usa più: tutta la sua storia è stata spostata qui il 5 dicembre 2026.
+- I vecchi repository `idealogy220411/idealogy-sito` e `idealogy220411/sito_idealogy` non si usano più: tutta la loro storia è stata spostata qui il 24 dicembre 2026.
 
 ## Menù
 
 - Il menù è **uguale in tutte le pagine**: barra dei contatti in alto, menù principale (con «Servizi» a tendina), menù a cassetto per telefono e tablet, piede.
 - Il menù si modifica **solo nella home** (`index.html`), poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le pagine. Quando si aggiunge, si toglie o si rinomina una pagina, si aggiorna il menù così, nello stesso commit.
 - In ogni pagina la voce della pagina aperta è evidenziata (`aria-current="page"`).
+- «Scrivi» apre la finestra (`id="apri-contatti"`) solo nelle pagine che contengono `.modal-wrap#contatti`: ci pensa lo strumento. Dopo ogni modifica al menù provare il clic su «Scrivi» in una pagina di ogni sezione.
 
 ## Testata di ogni pagina
 
-- **Ogni pagina** ha una testata animata come la home: testo a sinistra (etichetta, titolo, frase, pulsanti) e a destra un'illustrazione animata **sul tema della pagina**, con schede che galleggiano. Classi comuni in `assets/sito.css` (`pg-hero`, `pg-split`, `pg-art`, `float`, `pg-card` e le animazioni); posizione delle schede nel `<style>` della pagina.
+- **Ogni pagina** ha una testata animata come la home: testo a sinistra (etichetta, titolo, frase, pulsanti) e a destra una **scena 3D sul tema della pagina**. La sezione ha `data-hero3d="pagine/nome"`, un `<div class="palco"></div>` e la scena in `assets/hero3d/pagine/nome.js`, fatta con le forme di `officina.js` e gli oggetti di `pezzi.js`.
+- Sotto la scena resta il disegno animato con le schede che galleggiano: lo vede chi non ha il 3D. Classi comuni in `assets/sito.css` (`pg-hero`, `pg-split`, `pg-art`, `float`, `pg-card` e le animazioni); posizione delle schede nel `<style>` della pagina.
 - Le schede non coprono le parti importanti del disegno; sotto i 640 px restano nascoste. Con «Riduci movimento» le animazioni si fermano e il testo resta visibile.
 
 ## Stile
 
 - Colori, caratteri, forme e componenti sono descritti in `DESIGN.md`; la tavola grafica è in `design/tavola-grafica.html` (con lo screenshot `design/tavola-grafica.png`). Leggili prima di toccare l'aspetto del sito.
+- **Home, sette slide in 3D** (`data-hero3d` sulla sezione `#hero`, una scena per slide nello stesso ordine): 1 città, 2 fibra, 3 telefonia, 4 centralino, 5 intelligenza artificiale, 6 datacenter (dalla 2 alla 6 sono i «punti di luce», `punti:1`-`punti:5`), 7 una telefonata. Se aggiungi o togli una slide aggiorna anche schede, `durate`, etichette «n di 7» e `data-hero3d`. I disegni dentro `.slide-art` restano: li vede chi non ha il 3D.
+- **La città segue il calendario** (script sotto la prima slide in `index.html`, ora italiana). Natale: date in `data-natale` (mese-giorno, comprese, ogni anno), file `natale.js`. Negli altri giorni `stagioni.js`: inverno, primavera dal 21/3, estate dal 21/6, autunno dal 23/9. Si carica solo il file che serve. Per provare: `?natale`, `?natale=anno`, `?natale=no`, `?stagione=primavera|estate|autunno|inverno|no`. Per provare il 3D su un computer senza scheda grafica: `?3d`.
+- **Mappa dei comuni** (`verifica-copertura/`): il disegno SVG nella pagina è l'unica fonte, la scena 3D lo legge da lì e senza 3D si usa quello. La mappa **non dice mai se la fibra c'è**: porta al modulo. Scene 3D dentro la pagina: `STANZA.apri(riquadro, 'pagine/nome')` di `assets/hero3d/stanza.js`.
+- **Datacenter da esplorare** (`datacenter-cloud/`): l'elenco nella pagina è l'unica fonte dei testi, la scena `assets/hero3d/pagine/esplora.js` mostra la parte scelta. Si sceglie dai punti gialli, dall'elenco o da tastiera; senza 3D resta l'elenco. La sala è una **ricostruzione illustrativa** e lo dice: niente numeri o macchine che non abbiamo.
+- **La sfera di Idealogylogòs** (`intelligenza-artificiale/`, sezione `#prova`): è una **dimostrazione con risposte già scritte**, senza intelligenza artificiale, e la pagina lo dice. Le risposte stanno in `risposte.js`: vince la prima voce che corrisponde. **Se cambia il sito si aggiornano anche quelle**: solo cose scritte nel sito, niente prezzi né promesse. Quello che scrive il visitatore resta nel suo browser.
+- **Il viaggio di una chiamata** (`centralino-cloud/`): lo scorrimento della pagina fa avanzare la telefonata in cinque tappe. La scena è `assets/hero3d/pagine/viaggio.js`, il legame con lo scorrimento `centralino-cloud/viaggio.js`. I testi delle tappe stanno solo nella pagina; senza 3D restano quelli. «Salta il viaggio» resta sempre visibile: la sezione è lunga e chi ha fretta deve poterla passare.
+- **Prove non ancora nel sito** (`design/prove-…`): la parte con l'intelligenza artificiale vera di `prove-logos`. Entra nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
+
+## Google e indirizzi
+
+- Ogni pagina ha **titolo** (30-65 caratteri) e **descrizione** (70-165) suoi, diversi da tutte le altre, e un solo `<h1>`. Dopo averli cambiati, o dopo aver aggiunto una pagina: `python3 strumenti/aggiorna-google.py`, che scrive indirizzo ufficiale, anteprime per le condivisioni e percorso.
+- L'indirizzo di una pagina pubblicata **non si cambia**. Se serve, il vecchio si aggiunge a `VECCHI` in `strumenti/prepara-ftp.py`, che crea il reindirizzamento.
+- Nel piede resta la nota del finanziamento europeo (POR FESR Toscana, progetto AR4Business), con i loghi e il poster: decisione di Idealogy, non si toglie senza il suo ok. Nella home resta il codice `google-site-verification`.
+
+## Prezzi
+
+- Sul sito, per ora, **nessun prezzo**: ovunque «su richiesta». Il repository è pubblico: le cifre non vanno scritte in nessun file, commit o PR finché l'utente non decide di pubblicarle.
+
+## Colori del sito
 - Colori sempre con le variabili di `assets/sito.css` (`var(--sun)`), mai con il codice. Se cambi un colore, un raggio o un componente, aggiorna anche `DESIGN.md` e rigenera lo screenshot della tavola.
 
 ## Come comunicare con l'utente

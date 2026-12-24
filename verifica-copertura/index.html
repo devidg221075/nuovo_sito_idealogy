@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verifica la copertura della fibra – Idealogy</title>
-<meta name="description" content="Verifica gratis se la fibra arriva alla tua sede: FTTH, FTTC, FTTO e GBE. Lasciaci l'indirizzo, ti richiamiamo entro 2 giorni lavorativi con l'esito e una proposta.">
+<meta name="description" content="Verifica gratis se la fibra arriva alla tua sede: FTTH, FTTC, FTTO e GBE. Lasciaci l'indirizzo, ti richiamiamo entro 5 giorni lavorativi con l'esito e una proposta.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Idealogy">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Verifica la copertura della fibra – Idealogy">
-<meta property="og:description" content="Verifica gratis se la fibra arriva alla tua sede: FTTH, FTTC, FTTO e GBE. Lasciaci l'indirizzo, ti richiamiamo entro 2 giorni lavorativi con l'esito e una proposta.">
+<meta property="og:description" content="Verifica gratis se la fibra arriva alla tua sede: FTTH, FTTC, FTTO e GBE. Lasciaci l'indirizzo, ti richiamiamo entro 5 giorni lavorativi con l'esito e una proposta.">
 <meta property="og:image" content="https://www.idealogy.it/assets/condivisione.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@
    "name": "Quando avrò l'esito?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Ti richiamiamo entro 2 giorni lavorativi. Per FTTO e GBE, che sono su progetto, a volte servono controlli in più: in quel caso ti diciamo subito i tempi."
+    "text": "Ti richiamiamo entro 5 giorni lavorativi. Per FTTO e GBE, che sono su progetto, a volte servono controlli in più: in quel caso ti diciamo subito i tempi."
    }
   },
   {
@@ -96,6 +96,7 @@
 <link rel="preload" href="../assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/sito.css">
+<link rel="stylesheet" href="mappa.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -169,12 +170,12 @@
 <!-- Intestazione -->
 <header class="hdr">
   <div class="hdr-wrap">
-    <a href=".././" class="logo" aria-label="Idealogy, torna alla home">
+    <a href="../" class="logo" aria-label="Idealogy, torna alla home">
       <picture><source media="(max-width: 640px), (min-width: 1101px) and (max-width: 1240px)" srcset="../assets/logo-idealogy-breve.svg"><img src="../assets/logo-idealogy.svg" alt="" width="248" height="48" class="logo-img"></picture>
     </a>
     <nav class="nav-desk" aria-label="Menu principale">
       <ul>
-        <li><a href=".././" class="nav-a">Home</a></li>
+        <li><a href="../" class="nav-a">Home</a></li>
         <li class="has-drop" id="voce-chi">
           <button type="button" class="nav-a" id="btn-chi" aria-expanded="false" aria-controls="menu-chi">Chi siamo<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="drop drop-1" id="menu-chi" hidden>
@@ -280,7 +281,7 @@
   <!-- Menù per il telefono -->
   <nav class="mob-panel" id="menu-mobile" aria-label="Menu per il telefono" hidden>
     <ul>
-      <li><a href=".././" class="mob-a">Home</a></li>
+      <li><a href="../" class="mob-a">Home</a></li>
       <li>
         <button type="button" class="mob-btn" id="btn-chi-mob" aria-expanded="false" aria-controls="sub-chi-mob">Chi siamo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="mob-sub" id="sub-chi-mob" hidden>
@@ -368,18 +369,19 @@
 <main id="contenuto">
 
 <!-- Testata -->
-<section class="pg-hero" aria-labelledby="pg-title">
+<section class="pg-hero" aria-labelledby="pg-title" data-hero3d="pagine/copertura">
+  <div class="palco"></div>
   <div class="pg-hero-in pg-split">
     <div class="pg-txt">
       <p class="kicker in"><span class="pulse live" aria-hidden="true"></span>VERIFICA COPERTURA</p>
       <h1 id="pg-title" class="in d1">La fibra arriva da te?</h1>
-      <p class="pg-lead in d2">Lasciaci l'indirizzo della sede: controlliamo le reti disponibili e ti richiamiamo entro 2 giorni lavorativi con la tecnologia migliore e una proposta. È gratis e senza impegno.</p>
+      <p class="pg-lead in d2">Lasciaci l'indirizzo della sede: controlliamo le reti disponibili e ti richiamiamo entro 5 giorni lavorativi con la tecnologia migliore e una proposta. È gratis e senza impegno.</p>
       <div class="pg-act in d3">
         <a href="#richiesta" class="cta btn btn-sun">Richiedi la verifica</a>
         <a href="tel:+390575403643" class="btn btn-ghost">0575 403643</a>
       </div>
     </div>
-    <div class="pg-art in pop">
+    <div class="pg-art in pop" data-scena>
       <svg viewBox="0 0 560 440" width="100%" height="100%" role="img" aria-label="Mappa con la sede del cliente: la fibra parte dalla cabina e arriva all'indirizzo; si controllano FTTH, FTTC, FTTO e GBE">
         <circle cx="280" cy="220" r="190" fill="none" stroke="#1E2858" stroke-width="2"/>
         <g class="spin-pg"><circle cx="280" cy="30" r="6" fill="#F2C94C"/><circle cx="470" cy="220" r="5" fill="#3D6BF5"/><circle cx="90" cy="220" r="4" fill="#FFFFFF"/></g>
@@ -414,6 +416,71 @@
         <span class="float-txt"><strong>FTTH disponibile</strong><span class="ok-txt"><span class="pulse-g live-g"></span>fino a 10 Gbit/s</span></span>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Mappa: il comune si sceglie scrivendo o toccando; la scena 3D (assets/hero3d/pagine/mappa.js) nasce da questo disegno.
+     I confini si rifanno con strumenti/mappa-comuni.py -->
+<section class="mappa" aria-labelledby="mappa-title" data-mappa>
+  <div class="mappa-in">
+    <div class="mappa-testi">
+      <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>LA MAPPA</p>
+      <h2 class="h-sec" id="mappa-title">Da Arezzo fino a te.</h2>
+      <p class="mappa-sub">Tocca il tuo comune sulla mappa, oppure scrivilo qui.</p>
+      <div class="field"><label for="m-comune">Il tuo comune</label><input id="m-comune" type="text" list="m-comuni" autocomplete="off" placeholder="Es. Cortona"></div>
+      <datalist id="m-comuni"><option value="Anghiari"><option value="Arezzo"><option value="Badia Tedalda"><option value="Bibbiena"><option value="Bucine"><option value="Capolona"><option value="Caprese Michelangelo"><option value="Castel Focognano"><option value="Castel San Niccolò"><option value="Castelfranco Piandiscò"><option value="Castiglion Fibocchi"><option value="Castiglion Fiorentino"><option value="Cavriglia"><option value="Chitignano"><option value="Chiusi della Verna"><option value="Civitella in Val di Chiana"><option value="Cortona"><option value="Foiano della Chiana"><option value="Laterina Pergine Valdarno"><option value="Loro Ciuffenna"><option value="Lucignano"><option value="Marciano della Chiana"><option value="Monte San Savino"><option value="Montemignaio"><option value="Monterchi"><option value="Montevarchi"><option value="Ortignano Raggiolo"><option value="Pieve Santo Stefano"><option value="Poppi"><option value="Pratovecchio Stia"><option value="San Giovanni Valdarno"><option value="Sansepolcro"><option value="Sestino"><option value="Subbiano"><option value="Talla"><option value="Terranuova Bracciolini"></datalist>
+    </div>
+    <div class="mappa-scelta">
+      <div aria-live="polite">
+        <p class="mappa-nome" data-nome>Provincia di Arezzo</p>
+        <p class="mappa-frase" data-frase>Hai la sede da un'altra parte? Scrivi il comune lo stesso: lavoriamo in tutta Italia.</p>
+      </div>
+      <a href="#richiesta" class="cta btn btn-sun" data-avanti hidden>Continua con l'indirizzo</a>
+    </div>
+    <div class="mappa-palco">
+      <div class="mappa-piana">
+<svg viewBox="-12 -12 1024 1045" aria-hidden="true" focusable="false">
+<path data-comune="Anghiari" data-paese="675 476" data-rilievo="429 3" d="M648 395 659 401 676 400 679 404 666 412 667 421 696 436 717 465 726 487 724 492 717 502 712 524 705 525 686 547 686 577 693 587 673 611 666 603 676 585 656 559 646 550 628 553 610 563 608 546 578 515 572 516 550 468 544 468 568 452 586 428 578 389 559 386 564 368 569 375 589 380 599 393 627 399 639 406 648 409z"/>
+<path data-comune="Arezzo" data-paese="495 587" data-rilievo="296 9" d="M544 468 550 468 572 516 578 515 608 546 610 563 628 553 646 550 656 559 676 585 666 603 673 611 674 627 671 633 652 643 645 654 646 662 652 676 672 678 692 669 698 673 693 703 694 719 698 725 665 743 650 710 609 712 601 719 581 717 567 700 558 698 543 715 522 724 513 739 488 760 463 776 447 779 445 773 436 693 429 650 414 660 405 637 381 612 363 605 353 595 359 585 356 571 367 566 378 551 361 542 362 510 368 504 390 513 388 498 393 486 400 487 405 489 411 509 430 521 442 506 457 508 461 495 472 496 472 482 464 467 479 454 501 465 513 482z"/>
+<path data-comune="Badia Tedalda" data-paese="811 241" data-rilievo="700 1" d="M809 334 806 325 791 318 784 305 747 284 717 251 712 237 723 224 696 205 698 194 729 175 747 182 765 177 787 163 819 206 816 227 832 251 856 248 871 226 891 235 894 247 870 278 876 289 875 295 858 314 845 321 828 320zM858 100 863 110 862 128 839 133 823 152 809 145 793 103 800 95 813 103 823 101 843 106 849 96z"/>
+<path data-comune="Bibbiena" data-paese="430 257" data-rilievo="425 4" d="M486 129 484 148 507 186 519 192 529 206 542 209 549 227 537 243 522 248 503 245 483 264 466 266 466 256 462 256 438 277 439 286 445 291 439 301 428 301 419 288 411 272 409 259 410 224 404 206 399 204 401 189 429 184 424 164 429 154 426 143 442 142 451 135 453 120 449 109 456 98 457 98 474 113 478 127z"/>
+<path data-comune="Bucine" data-paese="223 564" data-rilievo="249 3" d="M241 539 250 556 249 579 269 599 258 619 269 626 277 645 277 657 291 672 279 685 288 721 262 713 234 720 224 728 221 750 201 743 186 731 175 729 170 712 155 708 136 684 141 661 152 646 148 616 157 592 172 558 186 553 208 535 213 526 229 539z"/>
+<path data-comune="Capolona" data-paese="477 438" data-rilievo="263 2" d="M464 467 472 482 472 496 461 495 457 508 442 506 430 521 411 509 405 489 400 487 400 469 393 454 442 401 449 396 457 376 469 367 476 373 482 394 490 395 494 401 483 419 482 439 463 449 458 458z"/>
+<path data-comune="Caprese Michelangelo" data-paese="604 335" data-rilievo="653 1" d="M599 267 610 275 617 293 660 312 654 336 659 356 636 374 647 387 648 395 648 409 639 406 627 399 599 393 589 380 569 375 564 368 557 357 538 353 531 340 535 331 541 304 544 298 578 278 587 285 596 280z"/>
+<path data-comune="Castel Focognano" data-paese="440 324" data-rilievo="420 2" d="M390 280 396 296 402 290 419 288 428 301 439 301 445 291 456 301 465 334 452 343 455 351 461 350 466 356 463 362 469 367 457 376 449 396 442 401 442 390 435 379 429 374 410 375 402 366 396 351 401 347 400 341 392 333 370 335 354 345 340 368 320 353 296 347 278 322 284 326 314 318 370 317 378 310 376 286z"/>
+<path data-comune="Castel San Niccolò" data-paese="323 193" data-rilievo="520 2" d="M340 167 351 198 328 188 312 213 307 262 266 304 266 314 277 322 264 317 251 303 233 298 218 271 219 259 203 231 216 220 228 219 245 203 238 181 225 170 237 153 238 127 242 126 260 128 270 135 275 159 283 168 312 156z"/>
+<path data-comune="Castelfranco Piandiscò" data-paese="165 360" data-rilievo="300 3" d="M218 271 233 298 223 308 210 339 210 362 196 364 180 377 150 384 142 408 122 401 100 361 89 356 113 335 156 327 148 321 146 306 204 271z"/>
+<path data-comune="Castiglion Fibocchi" data-paese="374 496" data-rilievo="290 1" d="M393 454 400 469 400 487 393 486 388 498 390 513 368 504 362 510 331 505 327 490 334 479 349 466 337 436 331 433 331 423 336 421 351 432 362 432 380 449 389 449z"/>
+<path data-comune="Castiglion Fiorentino" data-paese="535 755" data-rilievo="345 4" d="M665 743 653 755 617 767 602 790 592 793 589 803 551 826 545 824 541 836 522 829 512 833 472 875 462 877 454 873 453 811 447 779 463 776 488 760 513 739 522 724 543 715 558 698 567 700 581 717 601 719 609 712 650 710z"/>
+<path data-comune="Cavriglia" data-paese="92 505" data-rilievo="281 3" d="M113 423 107 428 110 433 98 440 101 449 107 451 103 466 120 490 122 502 126 519 85 564 63 533 65 520 39 518 28 492 18 485 9 469 0 466 11 449 31 448 49 440 69 419 69 412 97 423z"/>
+<path data-comune="Chitignano" data-paese="496 307" data-rilievo="560 1" d="M541 304 535 331 522 327 504 330 479 322 466 309 467 295 509 273 515 280 506 291 514 302 531 307z"/>
+<path data-comune="Chiusi della Verna" data-paese="552 256" data-rilievo="900 1" d="M605 164 599 194 603 208 591 221 601 248 599 267 596 280 587 285 578 278 544 298 541 304 531 307 514 302 506 291 515 280 509 273 467 295 466 309 479 322 480 325 465 334 456 301 445 291 439 286 438 277 462 256 466 256 466 266 483 264 503 245 522 248 537 243 549 227 542 209 529 206 519 192 507 186 484 148 486 129 498 121 520 123 529 111 535 119 565 123 570 143z"/>
+<path data-comune="Civitella in Val di Chiana" data-paese="335 649" data-rilievo="280 3" d="M361 542 378 551 367 566 356 571 359 585 353 595 363 605 381 612 405 637 414 660 429 650 436 693 398 707 383 729 360 729 338 737 332 742 332 749 313 738 298 722 288 721 279 685 291 672 277 657 277 645 300 642 324 645 329 634 326 568 333 568 341 556 336 537 352 532 357 544z"/>
+<path data-comune="Cortona" data-paese="603 853" data-rilievo="494 5" d="M448 925 454 873 462 877 472 875 512 833 522 829 541 836 545 824 551 826 589 803 592 793 602 790 617 767 653 755 665 743 698 725 715 724 724 715 741 727 751 742 759 773 756 795 748 808 755 828 788 843 800 844 809 826 807 817 819 799 848 823 834 842 810 855 798 856 771 882 743 882 714 908 669 884 654 893 659 918 647 956 647 972 638 982 625 987 606 987 580 1006 547 992 536 1005 519 995 503 1021 466 980 453 952z"/>
+<path data-comune="Foiano della Chiana" data-paese="430 884" data-rilievo="260 3" d="M454 873 448 925 427 930 409 928 391 908 394 900 387 882 392 840 409 820 441 818 453 811z"/>
+<path data-comune="Laterina Pergine Valdarno" data-paese="321 535" data-rilievo="236 2" d="M331 505 362 510 361 542 357 544 352 532 336 537 341 556 333 568 326 568 329 634 324 645 300 642 277 645 269 626 258 619 269 599 249 579 250 556 241 539 245 524 260 521 270 525 280 506 299 492 321 496z"/>
+<path data-comune="Loro Ciuffenna" data-paese="240 404" data-rilievo="430 2" d="M277 322 278 322 296 347 303 374 322 397 322 407 331 423 331 433 337 436 349 466 334 479 329 483 319 472 273 447 250 424 229 421 231 411 197 401 179 381 180 377 196 364 210 362 210 339 223 308 233 298 251 303 264 317z"/>
+<path data-comune="Lucignano" data-paese="357 855" data-rilievo="360 2" d="M369 808 392 840 387 882 394 900 391 908 358 906 332 882 334 876 321 847 311 838 288 838 271 802 299 792 307 801 320 802 334 819 344 812z"/>
+<path data-comune="Marciano della Chiana" data-paese="400 809" data-rilievo="270 1" d="M445 773 447 779 453 811 441 818 409 820 392 840 369 808 377 799 378 787 388 766 388 755 394 751 406 769 419 773 418 782z"/>
+<path data-comune="Monte San Savino" data-paese="339 774" data-rilievo="330 3" d="M445 773 418 782 419 773 406 769 394 751 388 755 388 766 378 787 377 799 369 808 344 812 334 819 320 802 307 801 299 792 271 802 268 787 248 774 235 757 221 750 224 728 234 720 262 713 288 721 298 722 313 738 332 749 332 742 338 737 360 729 383 729 398 707 436 693z"/>
+<path data-comune="Montemignaio" data-paese="231 196" data-rilievo="739 1" d="M242 126 238 127 237 153 225 170 238 181 245 203 228 219 216 220 203 231 185 222 179 203 194 180 190 155 203 146 212 128 223 131z"/>
+<path data-comune="Monterchi" data-paese="732 554" data-rilievo="356 1" d="M674 627 673 611 693 587 686 577 686 547 705 525 712 524 716 536 767 563 766 577 725 591 721 608 702 628 680 622z"/>
+<path data-comune="Montevarchi" data-paese="176 499" data-rilievo="144 5" d="M245 524 241 539 229 539 213 526 208 535 186 553 172 558 157 592 134 595 119 579 107 590 91 566 85 564 126 519 122 502 146 488 163 466 215 509 239 517z"/>
+<path data-comune="Ortignano Raggiolo" data-paese="360 278" data-rilievo="600 1" d="M409 259 411 272 400 269 390 280 376 286 378 310 370 317 314 318 284 326 278 322 277 322 266 314 266 304 307 262 327 264 341 276 366 267 359 259 375 252z"/>
+<path data-comune="Pieve Santo Stefano" data-paese="660 294" data-rilievo="480 2" d="M698 194 696 205 723 224 712 237 717 251 747 284 784 305 791 318 781 345 774 347 766 347 753 321 743 335 737 371 719 395 679 404 676 400 659 401 648 395 647 387 636 374 659 356 654 336 660 312 617 293 610 275 599 267 601 248 591 221 603 208 599 194 605 164 625 157 640 166 671 170 682 176 685 191z"/>
+<path data-comune="Poppi" data-paese="377 222" data-rilievo="437 2" d="M409 259 375 252 359 259 366 267 341 276 327 264 307 262 312 213 328 188 351 198 340 167 339 164 346 162 367 167 378 141 394 137 397 128 391 124 390 116 399 95 408 90 421 69 439 88 456 98 449 109 453 120 451 135 442 142 426 143 429 154 424 164 429 184 401 189 399 204 404 206 410 224zM529 111 520 123 498 121 486 129 478 127 474 113 457 98 470 88 483 86 491 95 512 99 526 92zM390 280 400 269 411 272 419 288 402 290 396 296z"/>
+<path data-comune="Pratovecchio Stia" data-paese="326 124" data-rilievo="560 2" d="M421 69 408 90 399 95 390 116 391 124 397 128 394 137 378 141 367 167 346 162 339 164 340 167 312 156 283 168 275 159 270 135 260 128 242 126 223 131 212 128 213 95 232 89 237 80 232 65 238 45 259 45 262 51 259 24 270 8 280 1 302 7 320 0 330 2 344 20 399 43z"/>
+<path data-comune="San Giovanni Valdarno" data-paese="139 442" data-rilievo="134 4" d="M142 408 140 423 150 428 150 453 163 466 146 488 122 502 120 490 103 466 107 451 101 449 98 440 110 433 107 428 113 423 127 420 120 406 122 401z"/>
+<path data-comune="Sansepolcro" data-paese="766 433" data-rilievo="400 5" d="M724 492 726 487 717 465 696 436 667 421 666 412 679 404 719 395 737 371 743 335 753 321 766 347 774 347 781 345 791 318 806 325 809 334 809 335 813 346 834 363 838 377 824 388 818 409 808 415 786 448 776 494 765 484z"/>
+<path data-comune="Sestino" data-paese="924 240" data-rilievo="640 1" d="M870 278 894 247 891 235 871 226 856 248 832 251 816 227 819 206 825 194 822 188 831 182 834 170 854 167 871 179 880 176 876 171 881 166 910 159 927 171 944 173 955 179 965 199 997 230 999 241 986 248 973 237 958 240 964 282 959 289 943 283 949 261 941 250 941 223 937 209 928 221 933 254 924 271 899 285z"/>
+<path data-comune="Subbiano" data-paese="486 424" data-rilievo="330 2" d="M535 331 531 340 538 353 557 357 564 368 559 386 578 389 586 428 568 452 544 468 513 482 501 465 479 454 464 467 458 458 463 449 482 439 483 419 494 401 490 395 482 394 476 373 469 367 463 362 466 356 461 350 455 351 452 343 465 334 480 325 479 322 504 330 522 327z"/>
+<path data-comune="Talla" data-paese="402 390" data-rilievo="470 1" d="M442 401 393 454 389 449 380 449 362 432 351 432 336 421 331 423 322 407 322 397 303 374 296 347 320 353 340 368 354 345 370 335 392 333 400 341 401 347 396 351 402 366 410 375 429 374 435 379 442 390z"/>
+<path data-comune="Terranuova Bracciolini" data-paese="197 458" data-rilievo="170 4" d="M334 479 327 490 331 505 321 496 299 492 280 506 270 525 260 521 245 524 239 517 215 509 163 466 150 453 150 428 140 423 142 408 150 384 180 377 179 381 197 401 231 411 229 421 250 424 273 447 319 472 329 483z"/>
+</svg>
+      </div>
+      <div class="mappa-tre"></div>
+    </div>
+    <p class="mappa-fonte">Confini dei comuni: Istat, <a href="https://creativecommons.org/licenses/by/3.0/it/" rel="noopener">CC BY 3.0</a>, semplificati.</p>
   </div>
 </section>
 
@@ -472,7 +539,7 @@
     <div class="sent" data-inviato role="status" tabindex="-1" hidden>
       <span class="sent-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
       <p class="sent-t">Richiesta inviata</p>
-      <p class="sent-d">Grazie! Controlliamo le reti al tuo indirizzo e ti ricontattiamo entro 2 giorni lavorativi.</p>
+      <p class="sent-d">Grazie! Controlliamo le reti al tuo indirizzo e ti ricontattiamo entro 5 giorni lavorativi.</p>
       <button type="button" class="btn-dark" data-di-nuovo>Verifica un altro indirizzo</button>
     </div>
   </div>
@@ -482,7 +549,7 @@
     <ol class="passi-v" aria-labelledby="come-title">
       <li><span class="n n-sun">1</span><div><h3>Ci lasci l'indirizzo</h3><p>Con il modulo o per telefono: bastano la sede e un recapito.</p></div></li>
       <li><span class="n n-blue">2</span><div><h3>Controlliamo le reti</h3><p>Verifichiamo FTTH, FTTC, FTTO e GBE al tuo indirizzo, con la distanza dalla cabina.</p></div></li>
-      <li><span class="n n-navy">3</span><div><h3>Ti richiamiamo con l'esito</h3><p>Entro 2 giorni lavorativi, con la tecnologia migliore e una proposta su misura.</p></div></li>
+      <li><span class="n n-navy">3</span><div><h3>Ti richiamiamo con l'esito</h3><p>Entro 5 giorni lavorativi, con la tecnologia migliore e una proposta su misura.</p></div></li>
       <li class="gratis"><span class="n n-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Gratis e senza impegno</h3><p>Decidi tu se proseguire, dopo aver visto l'esito.</p></div></li>
     </ol>
   </div>
@@ -515,7 +582,7 @@
     </details>
     <details class="acc">
       <summary>Quando avrò l'esito?</summary>
-      <p>Ti richiamiamo entro 2 giorni lavorativi. Per FTTO e GBE, che sono su progetto, a volte servono controlli in più: in quel caso ti diciamo subito i tempi.</p>
+      <p>Ti richiamiamo entro 5 giorni lavorativi. Per FTTO e GBE, che sono su progetto, a volte servono controlli in più: in quel caso ti diciamo subito i tempi.</p>
     </details>
     <details class="acc">
       <summary>Perché mi chiedete la linea e l'operatore attuali?</summary>
@@ -603,6 +670,10 @@
       <p class="foot-p"><a href="mailto:assistenza@idealogy.it" class="w">assistenza@idealogy.it</a><br>Lun–Ven 9:00–12:30 · 15:00–18:00</p>
     </div>
   </div>
+  <div class="foot-fondi">
+    <a href="../assets/poster-ar4business.pdf"><img src="../assets/fondi-europei.jpg" alt="POR CreO FESR Toscana 2014–2020, Unione Europea, Repubblica Italiana, Regione Toscana: apri il poster del progetto (PDF)" width="500" height="61" loading="lazy"></a>
+    <p><strong>POR FESR Toscana 2014–2020</strong>, «Sostegno alle MPMI per l’acquisizione di servizi per l’innovazione». Progetto AR4Business – Idealogy Srl. Progetto finanziato, operazione CUP N° 16808.19102018.133000075.</p>
+  </div>
   <div class="foot-bar">
     <p>© 2026 Idealogy S.r.l. · P.IVA 02074470515 · Codice univoco KRRH6B9</p>
     <p class="foot-links"><a href="../privacy/">Privacy</a><a href="../cookie/">Cookie</a><button type="button" class="foot-btn" data-preferenze hidden>Preferenze cookie</button><a href="https://www.linkedin.com/company/idealogysrl">LinkedIn</a><a href="https://www.facebook.com/idealogyxdsl">Facebook</a></p>
@@ -610,5 +681,8 @@
 </footer>
 
 <script src="../assets/sito.js"></script>
+<script src="../assets/hero3d/regia.js"></script>
+<script src="../assets/hero3d/stanza.js"></script>
+<script src="mappa.js"></script>
 </body>
 </html>

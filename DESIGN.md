@@ -9,7 +9,7 @@ source:
   - wiki/wiki.css
   - soluzioni-su-progetto/progetto.css
   - lib/email-moduli.php
-generatedAt: "2026-12-09"
+generatedAt: "2026-12-24"
 colors:
   navy: "#0B1130"
   navy-2: "#1A2350"
@@ -40,6 +40,7 @@ colors:
   ok-ink: "#165A2E"
   ok-soft: "#DDF3E4"
   req: "#B42318"
+  natale: "#B3121D"   # solo versione di Natale della home, dal 1° dicembre al 6 gennaio
 typography:
   fontFamily: "Poppins, system-ui, sans-serif"
   fontFiles: "assets/fonts/ (woff2 300-800, serviti dal sito, nessuna chiamata a Google)"
@@ -287,15 +288,48 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - `●●●` gialli + testo in MAIUSCOLO 13px peso 700, blu link su chiaro e giallo su scuro (`.eyebrow`).
 - Variante a pillola con bordo (`.kicker`): sulle testate, con il pallino che pulsa.
 
+### Testata 3D della home
+- **Dove:** `assets/hero3d/`. Sette slide: la città che si accende, i cinque servizi fatti di punti di luce, una telefonata. Il testo sta a sinistra, la scena riempie tutta la testata dietro; sotto 1060px la scena sta sopra al testo.
+- **Sul telefono** (sotto 640px) le slide hanno tutte l'altezza della più lunga: titoli su due righe, testo di cinque righe al massimo e niente etichette `.chips`, così nessuna slide resta con un vuoto in fondo.
+- **Colori:** solo blu notte, blu vivo, blu chiaro, giallo e bianco, con bagliore sulle parti luminose. I valori sono scritti nelle scene in formato WebGL e corrispondono alle variabili di `assets/sito.css`.
+- **Natale:** il rosso `--natale` `#B3121D` esiste solo per questa versione (etichetta della prima slide, slitta, luci), sempre insieme all'oro. Fuori dalle date di `data-natale` non si usa.
+- **Stagioni:** negli altri giorni la città cambia con il calendario (`stagioni.js`). Ogni stagione ha un suo cielo e pochi elementi riconoscibili: primavera viola-rosa con alberi in fiore, papaveri e rondini; estate arancio con girasoli, lucciole e mongolfiere con il simbolo Idealogy; autunno ramato con foglie, stormo e luna grande; inverno blu con neve, luna piena, camini e pupazzo di neve. Finestre gialle, fibra e archi di luce restano **sempre uguali**: sono il marchio. Questi colori valgono solo dentro la scena, mai per testi, pulsanti o schede.
+- **Movimento ridotto:** la scena resta ferma sul fotogramma finale. Senza scheda grafica restano i disegni SVG.
+
+### Mappa dei comuni (Verifica copertura)
+- **Dove:** `verifica-copertura/`. Pannello blu notte con angoli da 28px (22px sul telefono): testi e campo a sinistra, mappa a destra; sotto 1060px la mappa sta tra il campo e il risultato.
+- **Colori:** comuni in blu di toni diversi, blu più chiaro sotto il mouse, giallo solo per il comune scelto, per Arezzo (la sede) e per il filo di luce che li unisce.
+- **Testi:** la mappa non promette la copertura. Porta sempre al modulo con il comune già scritto. In basso resta la fonte dei confini (Istat, CC BY 3.0).
+
+### Datacenter da esplorare (Datacenter e cloud)
+- **Dove:** `datacenter-cloud/`. Elenco delle otto parti a sinistra, sala 3D a destra; sul telefono la sala sta sopra e sotto c'è la scheda della parte scelta con le frecce.
+- **Come si usa:** si gira trascinando (sul telefono in orizzontale, in verticale scorre la pagina), si sceglie toccando i punti gialli o l'elenco. La parte scelta viene avanti, quelle che la coprono si abbassano, «Torna a tutta la sala» riporta all'inizio.
+- **Colori:** armadi blu, giallo per i punti da toccare e per la fibra, rosso solo per il guasto simulato, verde per quello che è ripartito.
+- **Testi:** in basso resta scritto «Ricostruzione illustrativa».
+
+### Il viaggio di una chiamata (Centralino in cloud)
+- **Dove:** `centralino-cloud/`, sezione «Il viaggio di una chiamata.». La scena resta ferma sullo schermo e lo scorrimento fa avanzare la telefonata: cliente, risponditore, coda, collega, report. Tornando indietro torna indietro anche la chiamata.
+- **Testi:** a sinistra le cinque tappe, grande solo quella in corso; sul telefono la tappa in corso sta in basso. Una riga gialla in fondo dice a che punto sei. «Salta il viaggio» porta alla sezione dopo.
+- **Colori:** giallo per il cliente e per la chiamata che si muove, verde per chi è libero, rosso per chi è occupato e per la chiamata da richiamare.
+- **Senza 3D o con movimento ridotto:** le cinque tappe scritte, una accanto all'altra sul computer.
+
+### La sfera di Idealogylogòs (Intelligenza artificiale)
+- **Dove:** `intelligenza-artificiale/`, sezione «Fagli una domanda.». Conversazione a sinistra, sfera blu con i pallini gialli del marchio a destra; sul telefono la sfera sta sopra.
+- **Come si comporta:** ascolta mentre scrivi, i pallini girano mentre pensa, si muovono mentre risponde. Le domande pronte sono pillole blu; dopo ogni risposta ne arrivano altre tre.
+- **Testi:** dice sempre che è una dimostrazione con risposte preparate. Senza 3D resta la conversazione.
+
 ### Testata delle pagine
 - Fondo blu notte con griglia di puntini ogni 28px e un alone blu in alto a destra.
-- Titoletto a pillola, titolo grande, introduzione 19px, pulsanti; a destra un'illustrazione SVG animata con 1-3 schede bianche che galleggiano (`.float`, `.pg-card`).
+- Titoletto a pillola, titolo grande, introduzione 19px, pulsanti; a destra una **scena 3D animata** diversa per ogni pagina (`assets/hero3d/pagine/`), che occupa tutta la colonna. Sul telefono sta sopra al testo.
+- **Stile delle scene:** oggetti morbidi e tondeggianti, materiale opaco, colori del marchio (blu notte, blu vivo, blu chiaro, giallo, bianco), una sola cosa protagonista, luce calda gialla per ciò che «funziona» e fili di luce per i collegamenti. Entrata in circa 2 secondi, poi un movimento lento e continuo.
+- **Riserva:** senza scheda grafica resta l'illustrazione SVG animata con 1-3 schede bianche che galleggiano (`.float`, `.pg-card`).
 
 ### Menù e piede
 - Barra gialla dei contatti in alto, poi menù blu notte con logo, voci a pillola e pulsante giallo «Scrivici».
 - La voce della pagina aperta ha una riga gialla sotto.
 - Tendine bianche con angoli 20px e icone nei cerchi.
 - Piede blu notte profondo, testi `--on-dark`, sei colonne che diventano 3, 2 e 1.
+- Sopra l'ultima riga del piede: loghi del finanziamento europeo su fondo bianco (angoli 10px, larghi 380px) con il testo accanto; sul telefono uno sotto l'altro.
 - Il menù e il piede si cambiano **solo** in `index.html`, poi `python3 strumenti/aggiorna-menu.py`.
 
 ### Fascia finale e banner del consenso
@@ -303,7 +337,10 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - Banner del consenso: scheda bianca in basso, angoli 20px, tre pulsanti a pillola con bordo blu notte (`.cs-b`).
 
 ### Email dei moduli
-- `lib/email-moduli.php` usa gli stessi colori: testata blu notte con logo, dettagli giallo, fondo `#F4F5F9`, bordi `#E3E6F0`, link `#2F5BE0`.
+- `lib/email-moduli.php` usa gli stessi colori: testata blu notte con logo, dettagli giallo, fondo `#F4F5F9`, bordi `#E3E6F0`, link `#2F5BE0`. Ogni modulo ha la sua immagine in testa (`assets/email/`, si rifanno da `design/email/`).
+
+### Controllo «sei una persona»
+- Riquadro sopra il pulsante d'invio dei moduli (`.umano`): un tocco, tre stati (da toccare; sta controllando, con i pallini del simbolo che si accendono; fatto, blu notte con testo bianco). Mai immagini da riconoscere.
 
 ## Icone
 

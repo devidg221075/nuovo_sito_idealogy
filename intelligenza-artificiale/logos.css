@@ -1,0 +1,67 @@
+/* Idealogylogòs dal vivo: a sinistra la conversazione, a destra la sfera che ascolta, pensa e parla */
+.logos{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.lg-in{max-width:var(--wrap);margin:0 auto;padding:72px 24px;box-sizing:border-box;display:grid;gap:0 48px;grid-template:"testa" auto "chat" auto / minmax(0,680px)}
+.lg-testa{grid-area:testa}.lg-chat{grid-area:chat;min-width:0;display:flex;flex-direction:column;margin-top:28px}
+.lg-sopra{color:var(--sun)}
+.lg-titolo{font-size:clamp(32px,4vw,52px);line-height:1.08;font-weight:800;letter-spacing:-1.2px}
+.lg-sub{margin-top:14px;color:var(--on-dark);font-size:17px;max-width:520px;text-wrap:pretty}
+.lg-palco{display:none}
+.tre-d .lg-palco{display:block;position:relative}
+.lg-palco canvas{display:block;width:100%;height:100%}
+.lg-stato{position:absolute;z-index:1;left:0;right:0;bottom:18px;text-align:center;font-size:16px;font-weight:600;color:#fff;text-shadow:0 0 14px var(--navy),0 0 5px var(--navy);pointer-events:none}
+
+.lg-dialogo{margin-bottom:24px;overflow-y:auto;overscroll-behavior:contain;max-height:min(46vh,380px);padding:4px 14px 4px 0;scrollbar-width:thin;scrollbar-color:var(--navy-edge) transparent;border-radius:8px}
+.lg-dialogo:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.lg-tu{margin:0 0 10px;font-weight:600;font-size:16px;line-height:1.5;color:var(--blue-pale);overflow-wrap:anywhere}
+.lg-lui{margin:0 0 30px;padding-left:18px;border-left:3px solid var(--sun)}
+.lg-lui:last-child{margin-bottom:6px}
+.lg-lui p{font-size:clamp(18px,1.55vw,21px);line-height:1.55;font-weight:500;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}
+.lg-lui.attesa p{color:var(--on-dark-2)}
+.lg-lui.errore{border-color:var(--navy-edge)}
+.lg-lui.errore a{color:#fff;font-weight:700}
+.lg-pagina{display:inline-block;margin-top:12px;font-size:15px;font-weight:700;color:var(--sun);text-decoration:none;padding:10px 18px;border:1.5px solid var(--navy-edge);border-radius:var(--pill)}
+a.lg-pagina:hover{color:var(--sun);border-color:var(--sun)}
+
+.lg-spunti{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.lg-spunti[hidden]{display:none}
+.lg-spunti button{font:inherit;font-size:16px;font-weight:600;line-height:1.35;text-align:left;color:#fff;background:var(--navy-2);border:1.5px solid var(--navy-line);border-radius:var(--pill);padding:12px 20px;min-height:46px;cursor:pointer;transition:border-color .2s,transform .2s}
+.lg-spunti button:hover{border-color:var(--sun);transform:translateY(-1px)}
+.lg-form{display:flex;align-items:flex-end;gap:8px;background:#fff;border-radius:30px;padding:7px 7px 7px 24px}
+.lg-form:focus-within{outline:3px solid var(--sun);outline-offset:3px}
+.lg-form textarea{flex:1;min-width:0;font:inherit;font-size:17px;line-height:1.45;color:var(--ink);background:none;border:0;padding:10px 0;resize:none;max-height:124px;field-sizing:content}
+.lg-form textarea:focus,.lg-form textarea:focus-visible{outline:none}
+.lg-form textarea::placeholder{color:#5E657F}
+.lg-invia{flex:none;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--sun);color:var(--navy);cursor:pointer;transition:transform .15s}
+.lg-invia:active{transform:scale(.94)}
+.lg-invia .ferma{display:none;fill:currentColor}
+.occupato .lg-invia .ferma{display:block}.occupato .lg-invia .va{display:none}
+.lg-nota{margin-top:16px;font-size:14px;line-height:1.55;color:var(--on-dark-2)}
+.lg-nota a{color:#fff;font-weight:600;white-space:nowrap}
+.lg-nuova{font:inherit;font-weight:700;color:var(--sun);background:none;border:0;padding:4px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+@media (min-width:1061px){
+  .lg-in{padding-block:0}
+  .logos:not(.tre-d) .lg-in{padding-block:80px}
+  .tre-d .lg-in{grid-template:"testa palco" auto "chat palco" 1fr / minmax(0,1fr) minmax(0,1.02fr);min-height:clamp(700px,100vh,860px)}
+  .tre-d .lg-testa{padding-top:clamp(48px,9vh,96px)}.tre-d .lg-chat{padding-bottom:40px;justify-content:flex-start}
+  /* La conversazione sta in un'altezza fissa: la sfera non si sposta quando la risposta è lunga */
+  .tre-d .lg-dialogo{max-height:clamp(195px,100vh - 602px,330px);margin-bottom:18px;padding-top:16px;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
+  .tre-d .lg-dialogo:not([hidden])+.lg-spunti button{font-size:15px;padding:9px 16px;min-height:42px}
+  .tre-d .lg-palco{grid-area:palco;margin-right:calc((100vw - min(100vw,var(--wrap)))/-2 - 24px);margin-left:-60px}
+  .tre-d .lg-palco canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
+  .lg-stato{bottom:46px;padding-left:36px}
+}
+@media (max-width:1060px){
+  .lg-in{padding:44px 20px 48px;grid-template:"testa" auto "palco" auto "chat" auto / minmax(0,1fr)}
+  .tre-d .lg-palco{grid-area:palco;height:min(88vw,420px);margin:6px -20px 0}
+  .tre-d .lg-palco canvas{-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+  .tre-d .lg-chat{margin-top:12px}
+  .lg-stato{bottom:4px;font-size:14px}
+  .lg-dialogo{max-height:none;overflow:visible;padding-right:0}
+  .lg-spunti button{font-size:15px;padding:11px 17px}
+  /* Dopo una risposta i suggerimenti stanno su una riga che scorre: il campo resta vicino */
+  .lg-dialogo:not([hidden])+.lg-spunti{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:2px 20px 4px;scrollbar-width:none;margin-bottom:14px}
+  .lg-dialogo:not([hidden])+.lg-spunti::-webkit-scrollbar{display:none}
+  .lg-dialogo:not([hidden])+.lg-spunti button{flex:none}
+}
+@media (prefers-reduced-motion:reduce){.lg-spunti button,.lg-invia{transition:none}}
