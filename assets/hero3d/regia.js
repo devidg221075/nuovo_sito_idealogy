@@ -1,12 +1,16 @@
 /* Testata 3D: carica il motore e le scene, le disegna dietro ai testi e segue il carosello.
-   Uso: <section class="hero" data-hero3d="citta,voip,..."> con dentro <div class="palco"></div>, una scena per slide.
+   Home: <section class="hero" data-hero3d="citta,voip,..."> con dentro <div class="palco"></div>, una scena per slide.
+   Pagine interne: <section class="pg-hero" data-hero3d="pagine/fibra">, il riquadro del disegno ha l'attributo data-scena;
+   la scena è assets/hero3d/pagine/fibra.js e usa l'officina (officina.js) e i pezzi pronti (pezzi.js).
    Se il browser o il computer non reggono il 3D non succede niente: restano i disegni della pagina. */
 'use strict';
 (() => {
   const casa = document.querySelector('[data-hero3d]'), palco = casa && casa.querySelector('.palco'); if (!palco) return;
   const io = document.currentScript.src, base = io.replace(/[^/]*$/, ''), ver = (io.match(/\?.*/) || [''])[0], q = new URLSearchParams(location.search);
-  const nomi = casa.dataset.hero3d.split(',').map(s => s.trim().split(':')), slide = [...casa.querySelectorAll('.slide')], quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tela = document.createElement('canvas'); tela.setAttribute('aria-hidden', 'true');
+  const nomi = casa.dataset.hero3d.split(',').map(s => s.trim().split(':')), interna = casa.classList.contains('pg-hero'), slide = interna ? [casa.querySelector('[data-scena]').parentElement] : [...casa.querySelectorAll('.slide')], arte = interna ? '[data-scena]' : '.slide-art', quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tela = document.createElement('canvas');
+  /* Chi usa un lettore di schermo sente la descrizione del disegno che la scena sostituisce */
+  const detto = interna && (casa.querySelector('[data-scena]').getAttribute('aria-label') || casa.querySelector('[data-scena] [role=img][aria-label]')?.getAttribute('aria-label')); if (detto) { tela.setAttribute('role', 'img'); tela.setAttribute('aria-label', detto); } else tela.setAttribute('aria-hidden', 'true');
   /* «failIfMajorPerformanceCaveat»: senza scheda grafica si resta sui disegni (con ?3d si forza, per le prove). */
   const gl = tela.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !q.has('3d') }); if (!gl) return;
   palco.append(tela);
@@ -15,7 +19,7 @@
 
   const pronte = {}, v = { px: 0, py: 0, mx: 0, my: 0, dentro: 0, quadro: { x: .4, y: 0, w: .45, h: .7 }, slide: { y: 0 } };
   let post, scala = Math.min(devicePixelRatio || 1, 1.75), meta = { x: 0, y: 0, d: 0 }, ora = -1, chiesta = 0, t = 0, orologio = 0, buio = 1, vista = true, prima = 0, lenti = 0, giri = 0, vivo = false, manuale = false, daPar = 0;
-  const costruisci = n => pronte[n] ||= HERO.scene[n](gl);
+  const costruisci = n => pronte[n] ||= HERO.scene[n.replace(/^.*\//, '')](gl);
   const spegni = () => { vivo = false; casa.classList.remove('tre-d'); tela.remove(); };
 
   const misura = () => {
@@ -23,9 +27,11 @@
     const w = Math.round(r.width * scala), h = Math.round(r.height * scala); if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; post.misura(w, h); }
     v.aspetto = r.width / r.height;
     /* Il riquadro libero a destra dei testi: è lì che la scena mette il soggetto. */
-    const a = slide[Math.max(0, chiesta)] && slide[Math.max(0, chiesta)].querySelector('.slide-art'), b = a && a.getBoundingClientRect();
+    const a = slide[Math.max(0, chiesta)] && slide[Math.max(0, chiesta)].querySelector(arte), b = a && a.getBoundingClientRect();
     v.quadro = b && b.width ? { x: (b.left + b.width / 2 - r.left) / r.width * 2 - 1, y: 1 - (b.top + b.height / 2 - r.top) / r.height * 2, w: b.width / r.width, h: b.height / r.height, pieno: false } : { x: 0, y: 0, w: 1, h: 1, pieno: true };
-    const c = slide[0].parentElement.getBoundingClientRect(); v.slide.y = 1 - (c.top + c.height / 2 - r.top) / r.height * 2; if (matchMedia('(max-width: 1060px)').matches) v.quadro.pieno = true;
+    /* Nelle pagine interne il soggetto prende tutta la colonna accanto ai testi, anche se il disegno di prima era più piccolo. */
+    if (interna && b && b.width) { const z = casa.querySelector('.pg-hero-in').getBoundingClientRect(), t0 = casa.querySelector('h1').parentElement.getBoundingClientRect(), dx = z.right - 24, sx = Math.min(b.left, Math.max(t0.right + 16, dx - 620)); if (dx - sx > 260 && t0.right < b.right) { const largo = dx - sx, alto = Math.max(b.height, Math.min(r.height * .90, largo * .86)); v.quadro = { x: (sx + largo / 2 - r.left) / r.width * 2 - 1, y: 0, w: largo / r.width, h: alto / r.height, pieno: false }; } }
+    const c = slide[0].parentElement.getBoundingClientRect(); v.slide.y = 1 - (c.top + c.height / 2 - r.top) / r.height * 2; if (matchMedia('(max-width: 1060px)').matches) { v.quadro.pieno = true; if (interna) { v.quadro.x = 0; v.quadro.y = .08; } }
   };
   const parole = () => { const a = ora >= 0 && pronte[nomi[ora][0]]; if (a && a.testi) a.testi(t); if (ora !== 0) return; const s = pronte[nomi[0][0]], e = casa.querySelector('[data-accendi]'); if (s && s.parole && e) e.classList.toggle('acceso', t >= s.parole[0]); };
   const disegna = dt => {
@@ -51,10 +57,12 @@
 
   const via = async () => {
     try {
-      await carica('motore'); post = new HERO.Bagliore(gl);
+      await carica('motore');
+      if (interna) { await carica('officina'); await Promise.all([carica('pezzi'), carica(nomi[0][0]), ...[500, 600, 700, 800].map(p => document.fonts.load(p + ' 40px Poppins'))]); }
+      post = new HERO.Bagliore(gl);
       /* Nei giorni di festa la pagina scrive gli auguri in data-auguri: allora si carica anche la versione di Natale. */
       if (casa.dataset.auguri) { await carica('natale'); await HERO.natale.attesa(); HERO.auguri = casa.dataset.auguri.split(' '); }
-      await carica(nomi[0][0]); casa.classList.add('tre-d'); misura(); cambia(chiesta === 0 ? 0 : 0); vivo = true;
+      if (!interna) await carica(nomi[0][0]); casa.classList.add('tre-d'); misura(); cambia(chiesta === 0 ? 0 : 0); vivo = true;
       requestAnimationFrame(x => { prima = x; giro(x); }); if (quieto) { buio = 0; disegna(0); }
       new ResizeObserver(() => { if (vivo) { misura(); if (quieto || manuale) disegna(0); } }).observe(palco);
       new IntersectionObserver(x => { vista = x[0].isIntersecting; }).observe(palco);

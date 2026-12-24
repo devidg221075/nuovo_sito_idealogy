@@ -140,7 +140,7 @@ def main():
 
     v_css, v_js = versione(USCITA / 'assets' / 'sito.css'), versione(USCITA / 'assets' / 'sito.js')
     # Testata 3D: un numero solo per motore e scene, che regia.js riusa per caricare gli altri file
-    v_3d = hashlib.sha256(b''.join(f.read_bytes() for f in sorted((USCITA / 'assets' / 'hero3d').glob('*.js')))).hexdigest()[:8]
+    v_3d = hashlib.sha256(b''.join(f.read_bytes() for f in sorted((USCITA / 'assets' / 'hero3d').rglob('*.js')))).hexdigest()[:8]
     pagine = [RADICE / 'index.html'] + sorted(p for p in RADICE.glob('*/index.html') if USCITA not in p.parents)
     for sezione in sezioni:
         pagine.extend(sorted((RADICE / sezione).glob('*/index.html')))
@@ -168,12 +168,12 @@ def main():
     (USCITA / '404.html').write_text(html, encoding='utf-8')
     shutil.rmtree(USCITA / 'non-trovata')
 
-    # Mappa del sito per i motori di ricerca (la pagina «non trovata» non c'è)
+    # Mappa del sito per i motori di ricerca (non ci sono la pagina «non trovata» e quelle da non indicizzare)
     oggi = datetime.date.today().isoformat()
     righe = []
     for pagina in pagine:
         cartella = pagina.parent.relative_to(RADICE).as_posix()
-        if cartella == 'non-trovata':
+        if cartella == 'non-trovata' or re.search(r'<meta name="robots" content="noindex', pagina.read_text(encoding='utf-8')):
             continue
         indirizzo = DOMINIO + BASE + ('' if cartella == '.' else cartella + '/')
         priorita = '1.0' if cartella == '.' else '0.5' if cartella in ('privacy', 'cookie') else '0.8'

@@ -462,8 +462,9 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .tre-d .palco{display:block;position:absolute;inset:0}
 .palco canvas{display:block;width:100%;height:100%}
 .tre-d>.hero-dots,.tre-d>.glow{display:none}
-.tre-d .slide-art{visibility:hidden}
-.tre-d .slide-art *{animation:none!important}
+.tre-d .slide-art,.tre-d [data-scena]{visibility:hidden}
+.tre-d.pg-hero::before,.tre-d.pg-hero::after{content:none}
+.tre-d .slide-art *,.tre-d [data-scena] *{animation:none!important}
 .tre-d .btn-ghost{background:rgba(11,17,48,.55)}
 .tre-d .chips li{background:rgba(22,32,79,.82)}
 .tre-d [data-accendi]{background:none;-webkit-text-fill-color:currentColor;color:var(--navy-edge);animation:none}
@@ -472,6 +473,8 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 /* Schermi stretti: la scena sta sopra ai testi, che le salgono un po' addosso */
 @media (max-width: 1060px){
   .tre-d .palco{position:relative;inset:auto;height:clamp(230px,33svh,440px);margin-bottom:-58px;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-  .tre-d .slide-art{display:none}
+  .tre-d .slide-art,.tre-d [data-scena]{display:none}
+  .tre-d.pg-hero .palco{height:clamp(250px,36svh,440px);margin-bottom:-22px}
+  .tre-d.pg-hero .pg-hero-in{padding-top:0}
   .tre-d .slide{align-items:flex-start}
 }

@@ -4,3 +4,4 @@ pacchetto.zip
 lib/segreto.php
 lib/posta.php
 prezzi-da-attivare.md
+__pycache__/

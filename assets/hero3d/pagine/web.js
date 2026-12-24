@@ -1,0 +1,21 @@
+/* Siti, domini ed email: il sito si monta a strati, la posta arriva pulita passando dallo scudo. */
+'use strict';
+HERO.scene.web = gl => HERO.officina(gl, o => {
+  const { C, metti, gruppo } = o, { posa, morbido, lim } = HERO;
+  const sito = gruppo().metti(.10, 1.72, -.35).ruota(0, -.10, 0); metti(sito); const strato = (n, x, y, z, t0) => { n.metti(x, y, z); n.z0 = z; n.nasce(t0, .9, [.0, .15, 1.1]); sito.mette(n); return n; };
+  const strati = [strato(o.stampa(2.55, 1.72, .07, .10, '#EEF1FF', (x, w, h) => { x.fillStyle = '#D9E0F8'; x.fillRect(0, 0, w, 76); [C.rosso, C.sole, C.verde].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(40 + i * 32, 38, 10, 0, 7); x.fill(); }); o.tondo(x, 160, 17, 420, 42, 21, '#fff'); o.icona(x, 'lucchetto', 188, 38, 24, C.verde, 2.6); o.testo(x, 'www.tuaazienda.it', 212, 39, 27, 600); }, { e: .16, r: .45 }), 0, 0, 0, .1),
+    strato(o.stampa(2.22, .66, .06, .06, C.notte, (x, w, h) => { o.testo(x, 'La tua azienda, online.', 40, 66, 46, 800, '#fff'); o.tondo(x, 40, 108, 300, 14, 7, '#5B73D8'); o.tondo(x, 40, 134, 220, 14, 7, '#5B73D8'); o.tondo(x, 40, 166, 170, 42, 21, C.sole); }, { e: .5 }), 0, .27, .13, .5)];
+  ['Prodotti', 'Servizi', 'Contatti'].forEach((s, i) => strati.push(strato(o.stampa(.66, .62, .06, .055, '#FFFFFF', (x, w, h) => { o.tondo(x, 20, 20, w - 40, 88, 12, ['#C5D0FF', '#FBE6A6', '#C9EFD7'][i]); o.icona(x, ['grafico', 'nuvola', 'pin'][i], w / 2, 64, 50, [C.blu, '#A87A10', '#177D43'][i], 2.3); o.testo(x, s, w / 2, 142, 30, 700, C.nero, 'center'); o.tondo(x, 50, 170, w - 100, 10, 5, '#D5DBF2'); }, { e: .14, r: .45 }), (i - 1) * .78, -.45, .16, .8 + i * .16)));
+  const mouse = o.estrudi([[0, 0], [.045, -.145], [.085, -.065], [.17, -.09]].map(p => [p[0] * 1.6, p[1] * 1.6]).reverse(), .05, '#FFFFFF', { sm: .015, e: .3 }); sito.mette(mouse); mouse.visto = false;
+  /* Domini: tessere impilate */
+  const tess = [['.it', C.sole, C.notte], ['.com', C.blu, '#fff'], ['.eu', '#F3F5FF', C.blu]].map(([s, c, k], i) => { const n = o.lastra(.62, .36, .30, .08, c, { r: .35, e: .1 }); n.tipo = 2; n.t = o.immagine(.62, .36, (x, w, h) => o.testo(x, s, w / 2, h / 2, 74, 800, k, 'center')); n.metti(1.52 + [0, .05, -.03][i], .20 + i * .375, .52).ruota(0, -.30 + [.1, -.08, .14][i], 0).nasce(1.5 + i * .22, .7, [0, .8, 0]); metti(n); return n; });
+  /* Posta: tre buste sulla strada, lo spam si ferma allo scudo */
+  const scudo = new o.Nodo({ s: .62 }).mette(o.scudo(1.3)).metti(-.58, .62, .78).ruota(0, -.42, 0).nasce(1.7); scudo.mette(o.tubo([[-.26, 0, .17], [-.06, -.2, .17], [.30, .22, .17]], .058, '#FFFFFF', { e: .3, lati: 10 })); metti(scudo); const buste = [0, 1, 2].map(i => { const b = new o.Nodo({ s: .5 }).mette(i === 1 ? o.busta(1.1, '#E9A39B') : o.busta()); metti(b); return b; });
+  const t1 = o.targa('Dominio attivo', 'tuaazienda.it', { vivo: true, tinta: C.verde, segno: '#FFFFFF' }).metti(1.32, 2.78, .25).ruota(0, -.32, 0).nasce(2.3), t2 = o.targa('Spam bloccato', 'la posta arriva pulita', { ico: 'mail' }).metti(-1.42, 1.16, .55).ruota(0, -.32, 0).nasce(2.7); metti(t1, t2);
+  return (t, { ora, mouse: m }) => {
+    strati.forEach((n, i) => { n.p[2] = n.z0 * (1.1 + .55 * Math.sin(ora * .6) ** 2) + (i > 1 ? .04 * Math.max(0, Math.sin(ora * 1.4 - i)) : 0); }); sito.p[1] = 1.72 + Math.sin(ora * .7) * .025; sito.r[1] = -.10 + m[0] * .10;
+    mouse.visto = t > 2.4; { const k = (ora * .16) % 1, q = HERO.su(HERO.curva([[.7, -.2, .42], [-.75, -.40, .42], [.02, -.36, .42], [-.72, .06, .42], [.7, -.2, .42]], 10), morbido(k * 4 % 1, .1, .7) / 4 + Math.floor(k * 4) / 4); mouse.p = q; }
+    buste.forEach((b, i) => { const k = ((t - 2.4) / 4.8 + 1 - i / 3) % 1; b.visto = t > 2.4 + i * 1.6; const ferma = i === 1, x = ferma ? -1.95 + Math.min(k, .30) / .30 * .95 : -1.95 + k * 3.3; b.p = [x, .50 + Math.sin(k * 9 + i) * .05 - (ferma ? Math.max(0, k - .30) ** 2 * 8 : 0), ferma ? 1.02 : .98 - k * .1]; b.r = [0, -.35, ferma ? -Math.max(0, k - .30) * 3 : Math.sin(k * 12) * .06]; b.s = .46 * morbido(k, 0, .08) * (1 - (ferma ? morbido(k, .5, .62) : morbido(k, .90, 1))); });
+    scudo.s = .62 * (1 + .06 * Math.max(0, Math.sin(ora * 1.3)) ** 8); tess.forEach((n, i) => n.r[1] = -.30 + [.1, -.08, .14][i] + Math.sin(ora * .8 + i) * .05); o.galleggia(t1, ora, 0); o.galleggia(t2, ora, 1);
+  };
+}, { largo: 4.2, alto: 3.1, mira: [0, 1.42, 0], alza: .16, giro: -.34 });
