@@ -1,2 +1,6 @@
 pacchetto/
 pacchetto.zip
+# Chiavi e password: mai su GitHub
+lib/segreto.php
+lib/posta.php
+prezzi-da-attivare.md

@@ -416,7 +416,7 @@
         <div class="field"><label for="p-nome">Nome e cognome <span class="req" aria-hidden="true">*</span></label><input id="p-nome" name="nome" type="text" autocomplete="name" required></div>
         <div class="field"><label for="p-azienda">Azienda <span class="req" aria-hidden="true">*</span></label><input id="p-azienda" name="azienda" type="text" autocomplete="organization" required></div>
         <div class="fields">
-          <div class="field f-piva"><label for="p-piva">Partita IVA</label><input id="p-piva" name="piva" type="text" inputmode="numeric" maxlength="11"></div>
+          <div class="field f-piva"><label for="p-piva">Partita IVA</label><input id="p-piva" name="piva" type="text" inputmode="numeric" maxlength="16"></div>
           <div class="field f-zona"><label for="p-zona">Zona in cui lavori</label><input id="p-zona" name="zona" type="text" placeholder="Es. provincia di Arezzo"></div>
         </div>
         <div class="fields">
@@ -425,7 +425,7 @@
         </div>
         <div class="field"><label for="p-tipo">Che tipo di partner sei?</label>
           <select id="p-tipo" name="tipo_partner">
-            <option>Installatore o elettricista</option><option>System integrator o informatico</option><option>Agente o segnalatore</option><option>Operatore (wholesale)</option><option>Altro</option>
+            <option value="">Scegli</option><option>Installatore o elettricista</option><option>System integrator o informatico</option><option>Agente o segnalatore</option><option>Operatore (wholesale)</option><option>Altro</option>
           </select></div>
         <div class="field"><label for="p-msg">Raccontaci la tua attività</label><textarea id="p-msg" name="messaggio" rows="4" placeholder="Es. che clienti segui e quali servizi ti interessano"></textarea></div>
         <div class="check"><input id="p-priv" name="privacy" type="checkbox" required><label for="p-priv">Ho letto l'<a href="../privacy/">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. <span class="req" aria-hidden="true">*</span></label></div>
@@ -438,7 +438,7 @@
     <div class="sent" data-inviato role="status" tabindex="-1" hidden>
       <span class="sent-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
       <p class="sent-t">Candidatura inviata</p>
-      <p class="sent-d">Grazie! Ti ricontattiamo al più presto per conoscerci.</p>
+      <p class="sent-d">Grazie! Ti ricontattiamo entro 5 giorni lavorativi per conoscerci.</p>
       <button type="button" class="btn-dark" data-di-nuovo>Invia un'altra candidatura</button>
     </div>
   </div>

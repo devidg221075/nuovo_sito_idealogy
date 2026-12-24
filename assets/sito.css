@@ -115,6 +115,21 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .note{font-size:13px;color:var(--ink-2)}
 .todo{color:var(--req)}
 .form-err{font-size:14px;font-weight:500;color:var(--req)}
+/* «Confermo che sono una persona»: i punti del logo si accendono durante il controllo */
+.um-b{font:inherit;width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;border:1.5px solid var(--field);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.um-b:hover{border-color:var(--navy)}
+.um-b strong{display:block;font-size:15px;font-weight:600}
+.um-nota{display:block;font-size:13px;color:var(--ink-2)}
+.um-luci{flex:none}
+.um-luci circle{fill:var(--field);transition:fill .25s,opacity .25s}
+.um-luci path{fill:none;stroke:var(--navy);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.umano[data-stato="lavoro"] .um-luci circle{animation:um-luce 1s calc(var(--d)*.28s) ease-in-out infinite}
+.umano[data-stato="fatto"] .um-b{background:var(--navy);border-color:var(--navy);color:#fff}
+.umano[data-stato="fatto"] .um-nota{color:var(--on-dark)}
+.umano[data-stato="fatto"] .um-luci circle{fill:var(--sun);opacity:.28}
+.umano[data-stato="fatto"] .um-luci path{stroke:var(--sun);stroke-dashoffset:0;transition:stroke-dashoffset .35s cubic-bezier(.05,.7,.1,1)}
+@keyframes um-luce{0%,100%{fill:var(--field)}45%{fill:var(--sun)}}
+@media (prefers-reduced-motion:reduce){.umano[data-stato="lavoro"] .um-luci circle{animation:none;fill:var(--sun)}.umano .um-luci path{transition:none!important}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sent:focus{outline:none}
 .sent{margin-top:32px;background:var(--bg);border-radius:20px;padding:28px;text-align:center}

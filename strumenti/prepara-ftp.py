@@ -15,6 +15,7 @@ import datetime
 import hashlib
 import pathlib
 import re
+import secrets
 import shutil
 import sys
 import zipfile
@@ -126,7 +127,10 @@ def main():
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'hero3d', USCITA / 'assets' / 'hero3d')
     shutil.copy(RADICE / 'invia.php', USCITA / 'invia.php')
-    shutil.copytree(RADICE / 'lib', USCITA / 'lib')
+    shutil.copytree(RADICE / 'lib', USCITA / 'lib', ignore=shutil.ignore_patterns('segreto.php', 'posta.php'))
+    # Chiave per il controllo «sei una persona» dei moduli: nuova a ogni pacchetto, mai su GitHub
+    (USCITA / 'lib' / 'segreto.php').write_text("<?php\nreturn '" + secrets.token_hex(32) + "';\n", encoding='utf-8')
+    shutil.copytree(RADICE / 'assets' / 'email', USCITA / 'assets' / 'email')
     sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto')
     for sezione in sezioni:
         for stile in sorted((RADICE / sezione).rglob('*.css')):
