@@ -27,12 +27,14 @@ Sito pubblico di Idealogy (idealogy.it).
 | `assets/logo-idealogy.svg`, `logo-idealogy-breve.svg` | Logo ufficiale in negativo (bianco e giallo, per fondo scuro): completo e senza sottotitolo (telefono e schermi medi) |
 | `assets/condivisione.jpg` | Immagine per le condivisioni (WhatsApp, LinkedIn, Facebook), 1200×630, uguale per tutte le pagine. Nelle pagine l'indirizzo è `https://www.idealogy.it/assets/…`: `prepara-ftp.py` lo adatta alla cartella sul server |
 | `assets/hero3d/` | Tutto il 3D del sito, senza librerie esterne. `motore.js` (motore WebGL2), `regia.js` (carica la scena giusta e la segue). **Home:** `citta.js`, `punti.js`, `voce.js`, più `natale.js` e `stagioni.js` che cambiano la città con il calendario. **Pagine interne:** `officina.js` (forme e materiali), `pezzi.js` (telefoni, schermi, persone, nuvole…) e una scena per pagina in `pagine/`. Due immagini di riserva per chi non ha il 3D |
+| `assets/hero3d/stanza.js` | Scene 3D dentro una pagina, fuori dalla testata: si caricano solo quando ci arrivi. La usa la mappa di `verifica-copertura/` (`mappa.js`, `mappa.css` e la scena `assets/hero3d/pagine/mappa.js`) |
 | `suite-voce/`, `suite-ai/`, `wiki/`, `soluzioni-su-progetto/` | Sezioni con più pagine: funzioni del centralino, strumenti di intelligenza artificiale, guide passo passo, progetti su misura |
 | `lib/` | Parti usate da `invia.php`: `email-moduli.php` (grafica delle email), `persona.php` (controllo «sono una persona»), `posta.esempio.php` (modello per la password della posta), PHPMailer |
 | `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icona del sito (scheda del browser, schermata Home del telefono) |
 | `invia.php` | Invio dei moduli per e-mail |
 | `strumenti/aggiorna-menu.py` | Copia menù e piede della home in tutte le altre pagine |
 | `strumenti/prepara-ftp.py` | Prepara i file da caricare via FTP (`pacchetto/` e `pacchetto.zip`, esclusi da git) |
+| `strumenti/mappa-comuni.py` | Ridisegna la mappa dei comuni di «Verifica copertura» dai confini Istat (serve se cambiano i comuni o si aggiunge una provincia) |
 | `DESIGN.md` | Stile del sito: colori, caratteri, forme, ombre, movimento, componenti e differenze note (non va online) |
 | `design/tavola-grafica.html`, `.png` | Tavola grafica: tutto lo stile a colpo d'occhio, con il CSS vero del sito (non va online) |
 

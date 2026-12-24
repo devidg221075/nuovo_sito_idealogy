@@ -24,6 +24,7 @@
 - Colori, caratteri, forme e componenti sono descritti in `DESIGN.md`; la tavola grafica è in `design/tavola-grafica.html` (con lo screenshot `design/tavola-grafica.png`). Leggili prima di toccare l'aspetto del sito.
 - **Home, sette slide in 3D** (`data-hero3d` sulla sezione `#hero`, una scena per slide nello stesso ordine): 1 città, 2 fibra, 3 telefonia, 4 centralino, 5 intelligenza artificiale, 6 datacenter (dalla 2 alla 6 sono i «punti di luce», `punti:1`-`punti:5`), 7 una telefonata. Se aggiungi o togli una slide aggiorna anche schede, `durate`, etichette «n di 7» e `data-hero3d`. I disegni dentro `.slide-art` restano: li vede chi non ha il 3D.
 - **La città segue il calendario** (script sotto la prima slide in `index.html`, ora italiana). Natale: date in `data-natale` (mese-giorno, comprese, ogni anno), file `natale.js`. Negli altri giorni `stagioni.js`: inverno, primavera dal 21/3, estate dal 21/6, autunno dal 23/9. Si carica solo il file che serve. Per provare: `?natale`, `?natale=anno`, `?natale=no`, `?stagione=primavera|estate|autunno|inverno|no`. Per provare il 3D su un computer senza scheda grafica: `?3d`.
+- **Mappa dei comuni** (`verifica-copertura/`): il disegno SVG nella pagina è l'unica fonte, la scena 3D lo legge da lì e senza 3D si usa quello. La mappa **non dice mai se la fibra c'è**: porta al modulo. Scene 3D dentro la pagina: `STANZA.apri(riquadro, 'pagine/nome')` di `assets/hero3d/stanza.js`.
 
 ## Prezzi
 

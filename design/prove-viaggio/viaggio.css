@@ -1,0 +1,55 @@
+/* Il viaggio di una chiamata: la scena resta ferma sullo schermo mentre la pagina scorre */
+.viaggio{position:relative;background:var(--navy);color:#fff}
+.viaggio.tre-d{height:620vh}
+.vg-quadro{position:relative;overflow:hidden}
+.tre-d .vg-quadro{position:sticky;top:0;height:100vh;height:100svh}
+.vg-palco{position:absolute;inset:0}
+.vg-palco canvas{display:block;width:100%;height:100%}
+.tre-d .vg-quadro::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,17,48,.94) 24%,rgba(11,17,48,.55) 34%,rgba(11,17,48,0) 44%);pointer-events:none}
+.vg-in{position:relative;z-index:1;max-width:var(--wrap);margin:0 auto;padding:72px 24px;box-sizing:border-box}
+.tre-d .vg-in{height:100%;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.vg-sopra{color:var(--sun)}
+.vg-titolo{font-size:clamp(28px,3vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.8px;max-width:420px}
+.vg-tappe{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px;max-width:420px}
+.vg-tappe li{display:flex;gap:16px;align-items:flex-start}
+.vg-tappe .n{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:800;font-size:18px}
+.vg-tappe .n-sun{background:var(--sun);color:var(--navy)}.vg-tappe .n-blue{background:var(--blue);color:#fff}.vg-tappe .n-ok{background:var(--ok);color:#fff}
+.vg-tappe h3{font-size:20px;line-height:1.3;font-weight:700;margin:8px 0 4px}
+.vg-tappe p{color:var(--on-dark);font-size:16px}
+/* Con il 3D si vede bene solo la tappa in corso; le altre restano piccole, per capire a che punto sei */
+.tre-d .vg-tappe{gap:6px}
+.tre-d .vg-tappe li{opacity:.5;transition:opacity .35s}
+.tre-d .vg-tappe .n{width:30px;height:30px;font-size:14px;margin:0 7px;background:var(--navy-2);color:var(--on-dark-2);transition:background .35s,color .35s,width .35s,height .35s,margin .35s}
+.tre-d .vg-tappe h3{margin:3px 0;font-size:16px;font-weight:600;transition:font-size .35s}
+.tre-d .vg-tappe li>div{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1)}
+.tre-d .vg-tappe li p{overflow:hidden;min-height:0;opacity:0;transition:opacity .3s}
+.tre-d .vg-tappe li.on{opacity:1}
+.tre-d .vg-tappe li.on>div{grid-template-rows:auto 1fr}
+.tre-d .vg-tappe li.on p{opacity:1;padding-bottom:10px}
+.tre-d .vg-tappe li.on h3{font-size:26px;font-weight:800;letter-spacing:-.4px;margin:4px 0 6px}
+.tre-d .vg-tappe li.on .n{width:44px;height:44px;margin:0;font-size:18px;background:var(--sun);color:var(--navy)}
+.vg-scorri{display:none}
+.tre-d .vg-scorri{display:block;margin-top:26px;font-size:14px;font-weight:600;color:var(--sun);transition:opacity .4s}
+.tre-d .vg-scorri.via{opacity:0}
+.vg-barra{display:none}
+.tre-d .vg-barra{display:block;position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--navy-2)}
+.vg-barra i{display:block;height:100%;background:var(--sun);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width: 1060px){
+  .tre-d .vg-quadro::after{background:linear-gradient(rgba(11,17,48,.92) 9%,rgba(11,17,48,0) 24%,rgba(11,17,48,0) 68%,rgba(11,17,48,.92) 84%)}
+  .viaggio.tre-d{height:560vh}
+  .tre-d .vg-in{justify-content:flex-start;padding:28px 20px 34px}
+  .tre-d .vg-sopra{margin-bottom:4px;font-size:12px}
+  .tre-d .vg-titolo{font-size:26px;max-width:none}
+  /* Sul telefono: titolo in alto, scena in mezzo, in basso solo la tappa in corso */
+  .tre-d .vg-tappe{position:absolute;left:20px;right:20px;bottom:44px;margin:0;display:grid;max-width:560px}
+  .tre-d .vg-tappe li{grid-area:1/1;opacity:0;align-self:end;visibility:hidden;transition:opacity .14s,visibility 0s .14s}
+  .tre-d .vg-tappe li.on{visibility:visible;transition:opacity .3s .16s,visibility 0s .16s}
+  .tre-d .vg-tappe li>div{grid-template-rows:auto 1fr;transition:none}
+  .tre-d .vg-tappe .n,.tre-d .vg-tappe h3,.tre-d .vg-tappe li p{transition:none}
+  .tre-d .vg-tappe .n{width:44px;height:44px;margin:0;font-size:18px;background:var(--sun);color:var(--navy)}
+  .tre-d .vg-tappe h3{font-size:22px;font-weight:800;margin:4px 0 6px}
+  .tre-d .vg-tappe li p{opacity:1}
+  .tre-d .vg-tappe li.on h3{font-size:22px}
+  .tre-d .vg-tappe li.on p{padding-bottom:0}
+  .tre-d .vg-scorri{position:absolute;left:20px;bottom:14px;margin:0;font-size:13px}
+}

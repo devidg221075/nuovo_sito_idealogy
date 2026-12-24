@@ -248,7 +248,7 @@
         gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); passa(corpo, { ...comuni, vp: cam.m, specchio: 0, vetro: 0 });
         gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); passa(corpo, { vetro: 1 }, true);
         if (O.polvere) { gl.blendFunc(gl.ONE, gl.ONE); aria.usa({ vp: cam.m, c0: opz.riprende ? M : [0, 0, 0], ora, px: post.h / 300, z0: z }); polvere.disegna(gl.POINTS); } gl.depthMask(true);
-        post.finisci({ forza: O.bagliore, soglia: O.soglia, ora, velo: Q.pieno ? [0, .5, .5, 0] : [Math.max(.05, (Q.x + 1) / 2 - Q.w * .95), (Q.x + 1) / 2 - Q.w * .45, .5, .82] });
+        post.finisci({ forza: O.bagliore, soglia: O.soglia, ora, velo: Q.pieno || Q.libero ? [0, .5, .5, 0] : [Math.max(.05, (Q.x + 1) / 2 - Q.w * .95), (Q.x + 1) / 2 - Q.w * .45, .5, .82] });
       }
     };
   };
