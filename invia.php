@@ -9,8 +9,8 @@
 
 // Casella che riceve tutti i moduli del sito.
 const DESTINATARIO = 'info@idealogy.it';
-// Mittente tecnico dell'e-mail: deve essere un indirizzo del dominio del sito, accettato dal server di posta.
-const MITTENTE = 'sito@idealogy.it';
+// Le e-mail partono da qui, sia la notifica interna sia la conferma al cliente: è la casella che esiste già.
+const MITTENTE = 'info@idealogy.it';
 // Parametri per il programma di posta: molti hosting chiedono -f con il mittente; se l'invio dà errore, prova con ''.
 const PARAMETRI_MAIL = '-f' . MITTENTE;
 
