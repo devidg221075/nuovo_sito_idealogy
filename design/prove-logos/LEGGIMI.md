@@ -3,6 +3,8 @@
 Una sfera 3D che ascolta mentre scrivi, pensa e risponde alle domande sui servizi Idealogy.
 **È una prova: non è nel sito e non finisce nel pacchetto** (`prepara-ftp.py` non copia la cartella `design/`).
 
+**Decisione di Idealogy (dicembre 2026):** resta una prova. Il collegamento con il vero Idealogylogòs per ora non è possibile: quando lo sarà, si riparte da qui cambiando solo chi risponde (`LOGOS.chiedi` in `logos.js`).
+
 - `index.html` – la sezione · `sfera.js` – la scena 3D · `logos.css` – lo stile · `logos.js` – la conversazione
 - `istruzioni.txt` – cosa sa e come risponde. Solo cose scritte nel sito, niente prezzi. **Se cambia il sito, va aggiornato anche questo**
 - `motore-prova.js` – chi risponde nella prova: l'account Claude di chi guarda la pagina privata
