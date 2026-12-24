@@ -62,6 +62,8 @@
       post = new HERO.Bagliore(gl);
       /* Nei giorni di festa la pagina scrive gli auguri in data-auguri: allora si carica anche la versione di Natale. */
       if (casa.dataset.auguri) { await carica('natale'); await HERO.natale.attesa(); HERO.auguri = casa.dataset.auguri.split(' '); }
+      /* Negli altri giorni la città segue le stagioni (data-stagione lo scrive la pagina in base alla data). */
+      else if (casa.dataset.stagione) { await carica('stagioni'); HERO.stagione = casa.dataset.stagione; }
       if (!interna) await carica(nomi[0][0]); casa.classList.add('tre-d'); misura(); cambia(chiesta === 0 ? 0 : 0); vivo = true;
       requestAnimationFrame(x => { prima = x; giro(x); }); if (quieto) { buio = 0; disegna(0); }
       new ResizeObserver(() => { if (vivo) { misura(); if (quieto || manuale) disegna(0); } }).observe(palco);

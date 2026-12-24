@@ -38,7 +38,7 @@ HERO.scene.citta = gl => {
   o = 0; for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + NX + 1; ti.set([a, b, a + 1, a + 1, b, b + 1], o); o += 6; }
 
   /* Case, torri, chiese. Tipi: 1 finestre, 2 tetto, 3 albero, 4 trifore della Pieve, 5 finestre gotiche, 6 muro pieno. */
-  const m = [];
+  const m = [], camini = [];
   const faccia = (p, n, u, tipo, seme, arr, h) => { for (const k of p.length === 4 ? [0, 1, 2, 0, 2, 3] : [0, 1, 2]) m.push(...p[k], ...(n[0].length ? n[k] : n), u[k][0], u[k][1], tipo, seme, arr, h[k]); };
   const casa = (x, z, w, d, h, ang, { tipo = 1, tetto = .8, y0 = null, passoU = .7, passoV = .98, seme = R(), punta = false, arr = arrivo(x, z), camino = 0, fondo = 2.2 } = {}) => {
     const c = Math.cos(ang), q = Math.sin(ang), P = (a, y, b) => [x + a * c - b * q, y, z + a * q + b * c], N = (a, y, b) => V.norm([a * c - b * q, y, a * q + b * c]);
@@ -55,7 +55,7 @@ HERO.scene.citta = gl => {
       faccia([P(w / 2, top, d / 2), P(w / 2, top, -d / 2), P(w / 2, top + t2, 0)], N(1, 0, 0), uv, 6, seme, arr, hh); faccia([P(-w / 2, top, -d / 2), P(-w / 2, top, d / 2), P(-w / 2, top + t2, 0)], N(-1, 0, 0), uv, 6, seme, arr, hh);
     } else faccia([P(-w / 2, top, d / 2), P(w / 2, top, d / 2), P(w / 2, top, -d / 2), P(-w / 2, top, -d / 2)], [0, 1, 0], uv, 2, seme, arr, hh);
     if (festa && tipo === 1 && tetto > 0) festa.gronda(P, W, D, top, arr);
-    if (camino) { const [cx, , cz] = P(w * .24, 0, d * .18); casa(cx, cz, .26, .26, .75 + 2.2, ang, { tipo: 6, tetto: 0, y0: top - 2.2, arr, seme }); }
+    if (camino) { const [cx, , cz] = P(w * .24, 0, d * .18); casa(cx, cz, .26, .26, .75 + 2.2, ang, { tipo: 6, tetto: 0, y0: top - 2.2, arr, seme }); camini.push([cx, top + .8, cz, arr]); }
     return top;
   };
   const merli = (x, z, w, top, ang) => { const n = 4; for (let i = 0; i < n; i++) for (const [a, b] of [[(i / (n - 1) - .5) * w, w / 2], [(i / (n - 1) - .5) * w, -w / 2], [w / 2, (i / (n - 1) - .5) * w], [-w / 2, (i / (n - 1) - .5) * w]]) casa(x + a * Math.cos(ang) - b * Math.sin(ang), z + a * Math.sin(ang) + b * Math.cos(ang), .3, .3, .42, ang, { tipo: 6, tetto: 0, y0: top, fondo: 0, arr: arrivo(x, z), seme: .5 }); };
@@ -105,14 +105,18 @@ HERO.scene.citta = gl => {
   const comune = `
     float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
     float rum(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-    vec3 orizzonte(float alba){return mix(vec3(.095,.150,.40),vec3(.150,.185,.400),alba);}`;
+    uniform vec3 or1,or2;vec3 orizzonte(float alba){return mix(or1,or2,alba);}`;
   const cielo = HERO.programma(gl, 'out vec2 u;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);u=p*2.-1.;gl_Position=vec4(u,.9999,1.);}', comune + `
-    in vec2 u;out vec4 o;uniform vec3 cx,cy,cz;uniform vec4 ob;uniform float ora,alba,buio;
+    in vec2 u;out vec4 o;uniform vec3 cx,cy,cz,zenit,lunaC;uniform vec4 ob,tram,luna;uniform float ora,alba,buio,largoT,falce,cadenti;
     void main(){vec3 r=normalize(cx*(u.x-ob.z)*ob.x+cy*(u.y-ob.w)*ob.y-cz);float e=r.y;
-      vec3 c=mix(orizzonte(alba),vec3(.043,.067,.188),smoothstep(-.02,.30,e));
-      c+=vec3(1.,.66,.24)*alba*.34*exp(-pow(max(e+.02,0.)*8.5,1.2))*exp(-r.x*r.x*9.);
+      vec3 c=mix(orizzonte(alba),zenit,smoothstep(-.02,.30,e));
+      c+=tram.rgb*alba*tram.a*exp(-pow(max(e+.02,0.)*8.5,1.2))*exp(-r.x*r.x*largoT);
       vec2 s=vec2(atan(r.x,-r.z),asin(e));float via=rum(s*vec2(3.,7.)+vec2(s.y*4.,3.))*rum(s*9.+7.);c+=vec3(.05,.07,.16)*via*smoothstep(.05,.4,e);
       for(int k=0;k<2;k++){float g=k==0?46.:95.;vec2 q=s*g,i=floor(q),f=fract(q)-.5;float h=hash(i+float(k)*17.);if(h>.86){vec2 d=(vec2(hash(i+3.),hash(i+9.))-.5)*.7;float l=exp(-dot(f-d,f-d)*(k==0?210.:120.));float tr=.55+.45*sin(ora*(1.+3.*hash(i+5.))+h*90.);c+=mix(vec3(.75,.83,1.),vec3(1.,.9,.7),hash(i+1.))*l*tr*(k==0?1.:.45)*smoothstep(.03,.22,e);}}
+      /* Stagioni: la luna (piena, o una falce) e le stelle cadenti */
+      if(luna.w>0.){vec3 L=normalize(luna.xyz),ux=normalize(cross(vec3(0.,1.,0.),L)),uy=cross(L,ux);vec2 q=vec2(dot(r,ux),dot(r,uy))/luna.w;float rr=length(q),da=step(0.,dot(r,L)),mari=rum(q*2.1+4.)*.6+rum(q*5.+1.)*.4,ill=falce>0.?smoothstep(.96,1.08,length(q-vec2(-falce,falce*.4))):1.;
+        c=mix(c,lunaC*(.62+.62*mari),smoothstep(1.,.95,rr)*da*ill);c+=lunaC*(exp(-rr*rr*.09)*.10+exp(-rr*.5)*.09)*da*(falce>0.?.55:1.);}
+      if(cadenti>0.){float b=floor(ora/cadenti),f=fract(ora/cadenti)*cadenti;vec2 w=s-vec2(.10+.36*hash(vec2(b,1.)),.25+.13*hash(vec2(b,2.))),v=normalize(vec2(-.92,-.38));float x=dot(w,v),y=dot(w,vec2(-v.y,v.x)),t=f*.62;c+=vec3(1.,.95,.84)*2.2*smoothstep(t-.13,t,x)*step(x,t)*step(0.,x)*exp(-y*y*6e5)*smoothstep(.62,.2,f);}
       o=vec4(c,1.);}`);
 
   const solido = HERO.programma(gl, `
@@ -120,7 +124,7 @@ HERO.scene.citta = gl => {
     uniform mat4 vp;out vec3 P,N;out vec2 K;flat out vec2 Z;out vec2 W;
     void main(){P=aP;N=aN;K=aU.xy;Z=aU.zw;W=aW;gl_Position=vp*vec4(aP,1.);}`, comune + `
     in vec3 P,N;in vec2 K;flat in vec2 Z;in vec2 W;out vec4 o;
-    uniform vec3 occhio,testa,dito;uniform float ora,capo,forzaCapo,onda,alba,neve;uniform int suolo;
+    uniform vec3 occhio,testa,dito;uniform vec4 prato,campi,chioma,tetti;uniform float ora,capo,forzaCapo,onda,alba,neve,nebbia;uniform int suolo;
     const vec3 CALDO=vec3(1.,.75,.25);
     float riq(vec2 f,vec2 m,vec2 a){vec2 d=abs(f)-m;return (1.-smoothstep(-a.x,a.x,d.x))*(1.-smoothstep(-a.y,a.y,d.y));}
     void main(){
@@ -132,14 +136,15 @@ HERO.scene.citta = gl => {
         vec3 a=mix(vec3(.040,.068,.165),vec3(.062,.098,.215),rum(P.xz*.11));
         vec2 campo=floor(P.xz*.085+rum(P.xz*.05)*1.6);float g=hash(campo);vec2 dir=vec2(cos(g*6.28),sin(g*6.28));float q=dot(P.xz,dir)*1.35,w=fwidth(q);
         float filari=smoothstep(.25,.42,abs(fract(q)-.5))*(1.-smoothstep(.25,.9,w))*step(.35,g);
+        a=mix(a,prato.rgb*(.65+.7*rum(P.xz*.11)),prato.a);a=mix(a,campi.rgb*(.55+.75*rum(P.xz*1.9))*(.7+.6*filari),campi.a*step(.60,hash(campo+7.))*(1.-W.y)*(1.-exp(-U.x*U.x*.16)));
         a*=.86+.26*g+filari*.24*(1.-W.y);
         a=mix(a,vec3(.200,.255,.480)*(.80+.30*rum(P.xz*.35)-filari*.20*(1.-W.y)),neve*(1.-.75*exp(-U.x*U.x*.9)));c=a*(.55+nl*1.15);
         float corsa=smoothstep(capo+.4,capo-1.8,U.y);luce+=CALDO*corsa*(.62*exp(-U.x*U.x*1.1)+.16*exp(-U.x*.62));
         float borgo=W.y*acceso;luce+=CALDO*borgo*(.13+.16*rum(P.xz*1.3))+CALDO*ditoL*.12;
       }else{
         float tipo=U.z;vec2 id=floor(U.xy),f=fract(U.xy)-.5,aa=fwidth(U.xy)*.75+.001;float seme=U.w;
-        if(tipo>2.5&&tipo<3.5){c=mix(vec3(.022,.042,.105),vec3(.045,.085,.17),su)*(.55+nl*1.25);float r=rum(vec2(atan(n.x,n.z)*5.,P.y*3.4+atan(n.x,n.z)*2.));c*=.62+.75*r;if(tipo>3.2)c=mix(vec3(.018,.085,.050),vec3(.040,.150,.085),su)*(.6+nl*1.2)*(.55+.8*r);c=mix(c,vec3(.30,.38,.66)*(.45+nl*.9),neve*smoothstep(.30,.72,n.y+(r-.5)*.75)*.85);}
-        else if(tipo>1.5&&tipo<2.5){c=mix(vec3(.075,.095,.225),vec3(.105,.12,.26),seme)*(.62+nl*1.05);c*=.93+.07*sin(U.x*22.);float r=rum(P.xz*2.3+seme*9.);c=mix(c,vec3(.34,.42,.72)*(.42+nl*.72),neve*smoothstep(.25,.5,n.y)*smoothstep(-.12,.10,U.y+.30-r*.42));luce+=vec3(1.,.52,.22)*acceso*(.075+.05*seme);}
+        if(tipo>2.5&&tipo<3.5){c=mix(mix(vec3(.022,.042,.105),vec3(.045,.085,.17),su),chioma.rgb*(.5+.5*su),chioma.a)*(.55+nl*1.25);float r=rum(vec2(atan(n.x,n.z)*5.,P.y*3.4+atan(n.x,n.z)*2.));c*=.62+.75*r;if(tipo>3.2)c=mix(vec3(.018,.085,.050),vec3(.040,.150,.085),su)*(.6+nl*1.2)*(.55+.8*r);c=mix(c,vec3(.30,.38,.66)*(.45+nl*.9),neve*smoothstep(.30,.72,n.y+(r-.5)*.75)*.85);}
+        else if(tipo>1.5&&tipo<2.5){c=mix(mix(vec3(.075,.095,.225),vec3(.105,.12,.26),seme),tetti.rgb*(.8+.4*seme),tetti.a)*(.62+nl*1.05);c*=.93+.07*sin(U.x*22.);float r=rum(P.xz*2.3+seme*9.);c=mix(c,vec3(.34,.42,.72)*(.42+nl*.72),neve*smoothstep(.25,.5,n.y)*smoothstep(-.12,.10,U.y+.30-r*.42));luce+=vec3(1.,.52,.22)*acceso*(.075+.05*seme);}
         else{
           c=mix(vec3(.095,.125,.285),vec3(.145,.165,.33),seme)*(.42+nl*.95+.18*su);
           float lampada=.35+.65*hash(vec2(seme*7.,1.));luce+=CALDO*acceso*(.60*lampada*exp(-max(W.y,0.)*.62)+.045);
@@ -160,7 +165,7 @@ HERO.scene.citta = gl => {
       }
       vec3 L=testa-P;float dl=length(L);luce+=(c*4.+.05)*CALDO*forzaCapo*(max(dot(n,L/dl),0.)*.75+.25)/(1.+dl*dl*.16);
       c+=luce;
-      float neb=exp(-max(P.y+.6,0.)*.62)*(1.-exp(-d*.016))*(.35+.65*rum(P.xz*.055+vec2(ora*.05,ora*.02)))*.62;
+      float neb=exp(-max(P.y+.6,0.)*.62)*(1.-exp(-d*.016))*(.35+.65*rum(P.xz*.055+vec2(ora*.05,ora*.02)))*.62*nebbia;
       c=mix(c,vec3(.13,.19,.46)+vec3(.34,.22,.05)*alba*exp(-length(P.xz)*.035),neb);
       float fog=1.-exp(-pow(d*.0068,1.7));c=mix(c,orizzonte(alba)*.92,fog);
       o=vec4(c,1.);}`);
@@ -186,7 +191,10 @@ HERO.scene.citta = gl => {
   const palla = HERO.programma(gl, 'uniform mat4 vp;uniform vec3 p;uniform float px;void main(){gl_Position=vp*vec4(p,1.);gl_Position.z-=.02*gl_Position.w;gl_PointSize=clamp(px/gl_Position.w,2.,400.);}',
     'out vec4 o;uniform float f;void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);o=vec4((vec3(1.,.80,.24)*exp(-d*7.)*.8+vec3(1.)*exp(-d*70.)*2.5)*f,1.);}');
 
-  const T = { corsa: [.25, 5.3], archi: festa ? 11 : 8.4 }, neve = festa ? 1 : 0, punta = [-4.8, alt(0, -2) + 15.6, -2.7];
+  /* Le quattro stagioni stanno in stagioni.js: cambiano cielo, campi e tetti e aggiungono alberi, fiori, uccelli, mongolfiere… */
+  const anno = !festa && HERO.stagione && HERO.stagioni ? HERO.stagioni(gl, HERO.stagione, { alt, punto, daStrada, porta, pPorta, camini, comune }) : null;
+  const tinte = { or1: [.095, .150, .40], or2: [.150, .185, .400], zenit: [.043, .067, .188], tram: [1, .66, .24, .34], largoT: 9, luna: [0, 0, 1, 0], lunaC: [1, 1, 1], falce: 0, cadenti: 0, prato: [0, 0, 0, 0], campi: [0, 0, 0, 0], chioma: [0, 0, 0, 0], tetti: [0, 0, 0, 0], nebbia: 1, ...(anno ? anno.tinte : {}) };
+  const T = { corsa: [.25, 5.3], archi: festa ? 11 : 8.4 }, neve = festa || (anno && anno.neve) ? 1 : 0, punta = [-4.8, alt(0, -2) + 15.6, -2.7];
   return {
     fine: festa ? 14.9 : 14, parole: [5.2],
     disegna(t, vista, post) {
@@ -206,17 +214,18 @@ HERO.scene.citta = gl => {
       const testa = punto(Math.min(capo, lung)), fc = 1.5 * (1 - morbido(capo, lung - 6, lung)); testa[1] += .35;
 
       post.inizia(); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
-      const u = { vp: cam.m, occhio: pos, testa, dito, ora: t, capo, forzaCapo: fc, onda, alba, neve, suolo: 1 }, Q = festa && festa.prepara(t, cam, pos, punta, pieno, vista.aspetto);
-      solido.usa(u); terra.disegna(gl.TRIANGLES); solido.usa({ suolo: 0 }); citta.disegna(gl.TRIANGLES); if (festa) festa.solidi(t, cam, pos, onda, Q);
-      gl.depthMask(false); gl.depthFunc(gl.LEQUAL); gl.bindVertexArray(vuoto); cielo.usa({ cx: cam.x, cy: cam.y, cz: cam.z, ob: [cam.tan * cam.aspetto, cam.tan, cam.sx, cam.sy], ora: t, alba }); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const u = { vp: cam.m, occhio: pos, testa, dito, ora: t, capo, forzaCapo: fc, onda, alba, neve, suolo: 1, ...tinte }, Q = festa && festa.prepara(t, cam, pos, punta, pieno, vista.aspetto);
+      solido.usa(u); terra.disegna(gl.TRIANGLES); solido.usa({ suolo: 0 }); citta.disegna(gl.TRIANGLES); if (festa) festa.solidi(t, cam, pos, onda, Q); if (anno) anno.solidi(u, cam, pos, post.h, vista);
+      gl.depthMask(false); gl.depthFunc(gl.LEQUAL); gl.bindVertexArray(vuoto); cielo.usa({ cx: cam.x, cy: cam.y, cz: cam.z, ob: [cam.tan * cam.aspetto, cam.tan, cam.sx, cam.sy], ora: t, alba, ...tinte }); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       const h = post.h; raggio.usa({ vp: cam.m, mis: [.34 * cam.f, cam.aspetto, 5 / h], ora: t, capo, t0: T.archi, arco: 0 }); fibra.disegna(gl.TRIANGLES);
       raggio.usa({ mis: [.42 * cam.f, cam.aspetto, 4.6 / h], arco: 1 }); fArchi.disegna(gl.TRIANGLES);
       lumi.usa({ vp: cam.m, ora: t, t0: T.archi, px: h / 620 }); fLuci.disegna(gl.POINTS);
       gl.bindVertexArray(vuoto); palla.usa({ vp: cam.m, p: testa, px: h * 2 * cam.f * .5, f: Math.min(1, fc) }); gl.drawArrays(gl.POINTS, 0, 1);
       if (festa) festa.luci(t, cam, pos, h, punta, onda, pieno, vista.aspetto, Q);
+      if (anno) anno.luci(u, cam, pos, h);
       gl.depthMask(true); gl.depthFunc(gl.LESS);
-      post.finisci({ forza: .62, soglia: .62, ora: t, velo: pieno ? [0, 1, 1, 0] : [.10, .52, .52, .62] });
+      post.finisci({ forza: .62, soglia: .62, ora: t, velo: pieno ? [0, 1, 1, 0] : [.10, .52, .52, anno ? .80 : .62] });
     }
   };
 };

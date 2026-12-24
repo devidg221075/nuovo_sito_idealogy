@@ -529,7 +529,7 @@
 <main id="contenuto">
 
 <!-- In evidenza: sette scene -->
-<section class="hero" id="hero" style="--durata:12s" aria-label="In evidenza" aria-roledescription="carousel" data-natale="2026-12-01/2027-01-06" data-hero3d="citta,punti:1,punti:2,punti:3,punti:4,punti:5,voce">
+<section class="hero" id="hero" style="--durata:12s" aria-label="In evidenza" aria-roledescription="carousel" data-natale="12-01/01-06" data-hero3d="citta,punti:1,punti:2,punti:3,punti:4,punti:5,voce">
   <div class="hero-dots" aria-hidden="true"></div>
   <div class="glow glow-b drift" aria-hidden="true"></div>
   <div class="glow glow-s drift2" aria-hidden="true"></div>
@@ -597,15 +597,17 @@
       </div>
 
 <script>
-/* Versione di Natale della prima scena: vale solo tra le due date di data-natale (ora italiana), poi sparisce da sola.
-   Per vederla in ogni momento: ?natale nell'indirizzo; ?natale=anno per gli auguri di fine anno; ?natale=no per la città normale. */
+/* La prima scena cambia da sola con il calendario (ora italiana):
+   dal 1° dicembre al 6 gennaio Natale, ogni anno (date in data-natale, mese-giorno); poi inverno, primavera dal 21 marzo, estate dal 21 giugno, autunno dal 23 settembre.
+   Per vederle in ogni momento, nell'indirizzo: ?stagione=primavera (estate, autunno, inverno, no) oppure ?natale (?natale=anno per gli auguri di fine anno, ?natale=no per toglierlo). */
 (()=>{
-  const h=document.getElementById('hero'), [da,a]=h.dataset.natale.split('/'), prova=new URLSearchParams(location.search).get('natale');
-  const oggi=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
-  if(prova==='no'||(prova===null&&(oggi<da||oggi>a))) return;
-  const anno=prova===null?oggi>da.slice(0,4)+'-12-26':prova==='anno';
-  h.dataset.auguri=anno?'Buon '+a.slice(0,4):'Buon Natale';
-  document.querySelector('#prima-etichetta span:last-child').textContent=h.dataset.auguri.toUpperCase()+' DA IDEALOGY';
+  const h=document.getElementById('hero'), [da,a]=h.dataset.natale.split('/'), q=new URLSearchParams(location.search), prova=q.get('natale'), stagione=q.get('stagione');
+  const oggi=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'}), g=oggi.slice(5), quale=g<'03-21'||g>='12-21'?'inverno':g<'06-21'?'primavera':g<'09-23'?'estate':'autunno';
+  if(stagione===null&&prova!=='no'&&(prova!==null||g>=da||g<=a)){
+    const nuovo=+oggi.slice(0,4)+(g>'06-30'?1:0), anno=prova===null||prova===''?g>'12-26'||g<=a:prova==='anno';
+    h.dataset.auguri=anno?'Buon '+nuovo:'Buon Natale';
+    document.querySelector('#prima-etichetta span:last-child').textContent=h.dataset.auguri.toUpperCase()+' DA IDEALOGY';
+  }else if(stagione!=='no') h.dataset.stagione=['primavera','estate','autunno','inverno'].includes(stagione)?stagione:quale;
 })();
 </script>
 
