@@ -300,6 +300,12 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Colori:** comuni in blu di toni diversi, blu più chiaro sotto il mouse, giallo solo per il comune scelto, per Arezzo (la sede) e per il filo di luce che li unisce.
 - **Testi:** la mappa non promette la copertura. Porta sempre al modulo con il comune già scritto. In basso resta la fonte dei confini (Istat, CC BY 3.0).
 
+### Datacenter da esplorare (Datacenter e cloud)
+- **Dove:** `datacenter-cloud/`. Elenco delle otto parti a sinistra, sala 3D a destra; sul telefono la sala sta sopra e sotto c'è la scheda della parte scelta con le frecce.
+- **Come si usa:** si gira trascinando (sul telefono in orizzontale, in verticale scorre la pagina), si sceglie toccando i punti gialli o l'elenco. La parte scelta viene avanti, quelle che la coprono si abbassano, «Torna a tutta la sala» riporta all'inizio.
+- **Colori:** armadi blu, giallo per i punti da toccare e per la fibra, rosso solo per il guasto simulato, verde per quello che è ripartito.
+- **Testi:** in basso resta scritto «Ricostruzione illustrativa».
+
 ### Testata delle pagine
 - Fondo blu notte con griglia di puntini ogni 28px e un alone blu in alto a destra.
 - Titoletto a pillola, titolo grande, introduzione 19px, pulsanti; a destra una **scena 3D animata** diversa per ogni pagina (`assets/hero3d/pagine/`), che occupa tutta la colonna. Sul telefono sta sopra al testo.
