@@ -32,10 +32,10 @@ const modulo=document.getElementById('contatti'), apriCt=document.getElementById
 function contatti(apri){
   modulo.hidden=!apri;
   if(apri){ mostraModulo(modulo); mobile(false); document.getElementById('dialogo').focus(); }
-  else apriCt.focus();
+  else if(apriCt) apriCt.focus();
 }
 if(modulo){
-  apriCt.addEventListener('click',e=>{ e.preventDefault(); contatti(true); });
+  if(apriCt) apriCt.addEventListener('click',e=>{ e.preventDefault(); contatti(true); });
   modulo.querySelectorAll('[data-chiudi]').forEach(b=>b.addEventListener('click',()=>contatti(false)));
 }
 
