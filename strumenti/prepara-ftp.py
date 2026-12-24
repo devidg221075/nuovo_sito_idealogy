@@ -131,9 +131,9 @@ def main():
     # Chiave per il controllo «sei una persona» dei moduli: nuova a ogni pacchetto, mai su GitHub
     (USCITA / 'lib' / 'segreto.php').write_text("<?php\nreturn '" + secrets.token_hex(32) + "';\n", encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'email', USCITA / 'assets' / 'email')
-    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto')
+    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura')
     for sezione in sezioni:
-        for stile in sorted((RADICE / sezione).rglob('*.css')):
+        for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js')):
             dest = USCITA / stile.relative_to(RADICE)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(stile, dest)
@@ -148,7 +148,9 @@ def main():
         html = pagina.read_text(encoding='utf-8')
         html = re.sub(r'(assets/sito\.css)"', r'\1?v=' + v_css + '"', html)
         html = re.sub(r'(assets/sito\.js)"', r'\1?v=' + v_js + '"', html)
-        html = re.sub(r'(assets/hero3d/regia\.js)"', r'\1?v=' + v_3d + '"', html)
+        html = re.sub(r'(assets/hero3d/(?:regia|stanza)\.js)"', r'\1?v=' + v_3d + '"', html)
+        # script di una sola pagina (es. verifica-copertura/mappa.js)
+        html = re.sub(r'<script src="([\w-]+\.js)"', lambda m: f'<script src="{m.group(1)}?v={versione(pagina.parent / m.group(1))}"', html)
         # fogli di stile delle sezioni (Suite, Wiki…): numero di versione anche per loro, dal contenuto del file
         def css_sezione(m):
             file = (pagina.parent / m.group(1)).resolve()

@@ -201,7 +201,7 @@
         o=vec4(c,(1.-om)*.62*exp(-d*d*.05)*entra);}`);
     const sfondo = HERO.programma(gl, 'out vec2 u;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);u=p*2.-1.;gl_Position=vec4(u,.9999,1.);}', 'in vec2 u;out vec4 o;uniform vec3 c;uniform float asp;void main(){vec2 d=(u-c.xy)*vec2(asp,1.);o=vec4(vec3(.043,.067,.188)+vec3(.085,.15,.50)*exp(-dot(d,d)*.95)*.46*c.z,1.);}');
     const R = rnd(5), pd = []; for (let i = 0; i < 150; i++) pd.push((R() - .5) * 11, R() * 5.4 - .4, -4.2 + R() * 8.6, R(), R(), R()); const polvere = HERO.maglia(gl, new Float32Array(pd), [3, 3]);
-    const aria = HERO.programma(gl, `layout(location=0) in vec3 aP;layout(location=1) in vec3 s;uniform mat4 vp;uniform float ora,px,z0;out vec3 C;out float A;void main(){vec3 p=aP+vec3(sin(ora*.11+s.x*30.),cos(ora*.13+s.y*30.),sin(ora*.09+s.z*30.))*.4;vec4 c=vp*vec4(p,1.);gl_Position=c;float k=abs(c.w-z0)/z0*4.;float z=2.+k*5.;gl_PointSize=z*px*4.3/c.w;A=.30/(1.+k*k*2.4)*(.6+.4*sin(ora*.7+s.x*40.));C=s.y<.3?vec3(1.,.80,.22):mix(vec3(.24,.40,1.),vec3(.8,.87,1.),s.z*.6);}`,
+    const aria = HERO.programma(gl, `layout(location=0) in vec3 aP;layout(location=1) in vec3 s;uniform mat4 vp;uniform float ora,px,z0;uniform vec3 c0;out vec3 C;out float A;void main(){vec3 p=aP+floor((c0-aP)/11.+.5)*vec3(11.,0.,11.)+vec3(sin(ora*.11+s.x*30.),cos(ora*.13+s.y*30.),sin(ora*.09+s.z*30.))*.4;vec4 c=vp*vec4(p,1.);gl_Position=c;float k=abs(c.w-z0)/z0*4.;float z=2.+k*5.;gl_PointSize=z*px*4.3/c.w;A=.30/(1.+k*k*2.4)*(.6+.4*sin(ora*.7+s.x*40.));C=s.y<.3?vec3(1.,.80,.22):mix(vec3(.24,.40,1.),vec3(.8,.87,1.),s.z*.6);}`,
       'in vec3 C;in float A;out vec4 o;void main(){float d=length(gl_PointCoord*2.-1.);o=vec4(C*A*smoothstep(1.,.72,d)*(.7+.3*smoothstep(.4,.95,d)),1.);}');
     const vuoto = gl.createVertexArray();
 
@@ -217,11 +217,14 @@
     const carica = () => { for (const f of forme) { const L = [...f.pieni, ...f.vetri]; if (!L.length) continue; if (f.dati.length < L.length * 28) f.dati = new Float32Array(L.length * 56); let i = 0; const d = f.dati; for (const n of L) { d.set(n.w, i); d.set(n.mis, i + 12); d.set(n.c, i + 16); d[i + 19] = n.e; d[i + 20] = n.ru; d[i + 21] = n.me; d[i + 22] = n.tipo; d[i + 23] = n.op; d.set(n.t, i + 24); i += 28; } gl.bindBuffer(gl.ARRAY_BUFFER, f.ib); gl.bufferData(gl.ARRAY_BUFFER, d.subarray(0, i), gl.DYNAMIC_DRAW); } };
     const passa = (prog, valori, vetri) => { prog.usa(valori); for (const f of forme) { const n = vetri ? f.vetri.length : f.pieni.length; if (!n || prog === scuro && f.pieni[0].senzaOmbra) continue; gl.bindVertexArray(f.vao); if (vetri) { gl.bindBuffer(gl.ARRAY_BUFFER, f.ib); for (let i = 0; i < 7; i++) gl.vertexAttribPointer(3 + i, 4, gl.FLOAT, false, 112, i * 16 + f.pieni.length * 112); } prog.usa({ forma: f.tipo }); gl.drawElementsInstanced(gl.TRIANGLES, f.n, gl.UNSIGNED_INT, 0, n); if (vetri) for (let i = 0; i < 7; i++) gl.vertexAttribPointer(3 + i, 4, gl.FLOAT, false, 112, i * 16); } };
 
-    const giroS = V.norm([-.507, .676, .535]), S0 = O.ombraR, vL = (() => { const z = giroS, x = V.norm(V.cross([0, 1, 0], z)), y = V.cross(z, x), c = O.mira, D = 9, m = new Float32Array(16); [x, y].forEach((a, i) => { for (let k = 0; k < 3; k++) m[k * 4 + i] = a[k] / S0; m[12 + i] = -V.dot(a, c) / S0; }); for (let k = 0; k < 3; k++) m[k * 4 + 2] = -z[k] / D; m[14] = V.dot(z, c) / D; m[15] = 1; return m; })();
+    /* Da dove si vedono le ombre: segue il punto inquadrato, a scatti di un puntino per non farle tremare */
+    const giroS = V.norm([-.507, .676, .535]), S0 = O.ombraR, luceDa = c => { const z = giroS, x = V.norm(V.cross([0, 1, 0], z)), y = V.cross(z, x), D = 9, q = 2 * S0 / SM, m = new Float32Array(16); [x, y].forEach((a, i) => { for (let k = 0; k < 3; k++) m[k * 4 + i] = a[k] / S0; m[12 + i] = -Math.round(V.dot(a, c) / q) * q / S0; }); for (let k = 0; k < 3; k++) m[k * 4 + 2] = -z[k] / D; m[14] = V.dot(z, c) / D; m[15] = 1; return m; }; let vL = luceDa(O.mira);
     const dito = { p: [0, 0, 0], c: HERO.tinta(HERO.C.sole), forza: 0, cade: 1.1 };
     return {
       fine: O.fine,
       disegna(t, vista, post) {
+        /* «riprende»: la scena decide a ogni istante dove guarda la camera (per esempio seguendo lo scorrimento) */
+        if (opz.riprende) { Object.assign(O, opz.riprende(t, vista)); vL = luceDa(O.mira); }
         const Q = vista.quadro, ora = vista.orologio || t, asp = vista.aspetto, tan = Math.tan(O.fov * Math.PI / 360), h = Q.pieno ? .87 : Math.min(1.02, Q.h * 1.16), w = Q.pieno ? .94 : Math.min(1, Q.w * 1.12);
         const z = Math.max(O.alto / (2 * tan * h), O.largo / (2 * tan * asp * w)) * (Q.pieno ? O.tel : 1) + 1.1, arrivo = 1 - HERO.posa(t, 0, 2.2);
         const g = O.giro + Math.sin(ora * .31) * O.dondola + vista.px * .30 + arrivo * .55, a = Math.max(.02, O.alza + Math.sin(ora * .23 + 1) * .025 + vista.py * .10 + arrivo * .10), M = O.mira;
@@ -229,7 +232,7 @@
         for (const f of forme) { f.pieni.length = 0; f.vetri.length = 0; }
         /* Il mouse sul pavimento: ci porta una luce */
         { const nx = (vista.mx - cam.sx) * cam.tan * asp, ny = (vista.my - cam.sy) * cam.tan, d = [0, 1, 2].map(k => cam.x[k] * nx + cam.y[k] * ny - cam.z[k]), k = d[1] < -.02 ? (cam.pos[1] - .5) / -d[1] : z; dito.p = [0, 1, 2].map(i => cam.pos[i] + d[i] * Math.min(k, z * 1.25)); dito.p[1] = Math.max(.35, dito.p[1]); dito.forza = vista.dentro * 1.5; }
-        const cz = { t, dt: vista.dt || .016, ora, cam, tel: Q.pieno, mouse: [vista.px, vista.py], dentro: vista.dentro, dito: dito.p, onda: 0 }; anima(t, cz); o.sospesi.forEach((n, i) => o.galleggia(n, ora, i)); visita(radice, I, t); carica();
+        const cz = { t, dt: vista.dt || .016, ora, cam, giro: g, alza: a, tel: Q.pieno && asp < 1.15, mouse: [vista.px, vista.py], dentro: vista.dentro, dito: dito.p, onda: 0 }; anima(t, cz); o.sospesi.forEach((n, i) => o.galleggia(n, ora, i)); visita(radice, I, t); carica();
         const lp = new Float32Array(24), lc = new Float32Array(18);[dito, ...luci].slice(0, 6).forEach((l, i) => { lp.set([...l.p, l.cade], i * 4); lc.set(l.c.map(c => c * l.forza), i * 3); });
         const comuni = { ora, vpL: vL, lp, lc, occhio: cam.pos, buia: 3, atl: 2 };
         gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, null);
@@ -244,7 +247,7 @@
         }
         gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); passa(corpo, { ...comuni, vp: cam.m, specchio: 0, vetro: 0 });
         gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); passa(corpo, { vetro: 1 }, true);
-        if (O.polvere) { gl.blendFunc(gl.ONE, gl.ONE); aria.usa({ vp: cam.m, ora, px: post.h / 300, z0: z }); polvere.disegna(gl.POINTS); } gl.depthMask(true);
+        if (O.polvere) { gl.blendFunc(gl.ONE, gl.ONE); aria.usa({ vp: cam.m, c0: opz.riprende ? M : [0, 0, 0], ora, px: post.h / 300, z0: z }); polvere.disegna(gl.POINTS); } gl.depthMask(true);
         post.finisci({ forza: O.bagliore, soglia: O.soglia, ora, velo: Q.pieno ? [0, .5, .5, 0] : [Math.max(.05, (Q.x + 1) / 2 - Q.w * .95), (Q.x + 1) / 2 - Q.w * .45, .5, .82] });
       }
     };

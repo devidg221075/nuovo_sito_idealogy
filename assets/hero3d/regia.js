@@ -14,7 +14,8 @@
   /* «failIfMajorPerformanceCaveat»: senza scheda grafica si resta sui disegni (con ?3d si forza, per le prove). */
   const gl = tela.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !q.has('3d') }); if (!gl) return;
   palco.append(tela);
-  const carica = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = base + f + '.js' + ver; s.onload = ok; s.onerror = no; document.head.append(s); });
+  /* I file già chiesti (anche da stanza.js) non si caricano due volte */
+  const file = window.FILE3D ||= {}, carica = f => file[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = base + f + '.js' + ver; s.onload = ok; s.onerror = no; document.head.append(s); });
   const riposo = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1500 }) : f => setTimeout(f, 200);
 
   const pronte = {}, v = { px: 0, py: 0, mx: 0, my: 0, dentro: 0, quadro: { x: .4, y: 0, w: .45, h: .7 }, slide: { y: 0 } };
