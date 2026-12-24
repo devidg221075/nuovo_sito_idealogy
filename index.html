@@ -260,6 +260,10 @@
 @media (max-width: 1240px){.tabs{flex-basis:100%}.tab{flex:1 1 0;min-width:0}.tab-t{font-size:13px}}
 @media (max-width: 640px){
   .hero-pad{padding:36px 16px 24px}
+  /* Le sette slide hanno l'altezza della più lunga: titoli su due righe e niente etichette (ripetono il testo), così sotto la prima non resta un vuoto */
+  .h-slide{font-size:clamp(30px,9.3vw,46px);line-height:1.08;letter-spacing:-1.4px}
+  .slide .chips{display:none}
+  .hero-ctl{margin-top:28px}
   .m-hide{display:none}
   .s3-chat{left:0;width:72%}
   .s3-reply{left:0;width:84%}

@@ -290,6 +290,7 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 
 ### Testata 3D della home
 - **Dove:** `assets/hero3d/`. Sette slide: la città che si accende, i cinque servizi fatti di punti di luce, una telefonata. Il testo sta a sinistra, la scena riempie tutta la testata dietro; sotto 1060px la scena sta sopra al testo.
+- **Sul telefono** (sotto 640px) le slide hanno tutte l'altezza della più lunga: titoli su due righe, testo di cinque righe al massimo e niente etichette `.chips`, così nessuna slide resta con un vuoto in fondo.
 - **Colori:** solo blu notte, blu vivo, blu chiaro, giallo e bianco, con bagliore sulle parti luminose. I valori sono scritti nelle scene in formato WebGL e corrispondono alle variabili di `assets/sito.css`.
 - **Natale:** il rosso `--natale` `#B3121D` esiste solo per questa versione (etichetta della prima slide, slitta, luci), sempre insieme all'oro. Fuori dalle date di `data-natale` non si usa.
 - **Stagioni:** negli altri giorni la città cambia con il calendario (`stagioni.js`). Ogni stagione ha un suo cielo e pochi elementi riconoscibili: primavera viola-rosa con alberi in fiore, papaveri e rondini; estate arancio con girasoli, lucciole e mongolfiere con il simbolo Idealogy; autunno ramato con foglie, stormo e luna grande; inverno blu con neve, luna piena, camini e pupazzo di neve. Finestre gialle, fibra e archi di luce restano **sempre uguali**: sono il marchio. Questi colori valgono solo dentro la scena, mai per testi, pulsanti o schede.
