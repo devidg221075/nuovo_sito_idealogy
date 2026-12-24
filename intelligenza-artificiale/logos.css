@@ -43,7 +43,10 @@ a.lg-pagina:hover{color:var(--sun);border-color:var(--sun)}
   .lg-in{padding-block:0}
   .logos:not(.tre-d) .lg-in{padding-block:80px}
   .tre-d .lg-in{grid-template:"testa palco" auto "chat palco" 1fr / minmax(0,1fr) minmax(0,1.02fr);min-height:clamp(700px,100vh,860px)}
-  .tre-d .lg-testa{padding-top:96px}.tre-d .lg-chat{padding-bottom:64px;justify-content:flex-start}
+  .tre-d .lg-testa{padding-top:clamp(48px,9vh,96px)}.tre-d .lg-chat{padding-bottom:40px;justify-content:flex-start}
+  /* La conversazione sta in un'altezza fissa: la sfera non si sposta quando la risposta è lunga */
+  .tre-d .lg-dialogo{max-height:clamp(195px,100vh - 602px,330px);margin-bottom:18px;padding-top:16px;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
+  .tre-d .lg-dialogo:not([hidden])+.lg-spunti button{font-size:15px;padding:9px 16px;min-height:42px}
   .tre-d .lg-palco{grid-area:palco;margin-right:calc((100vw - min(100vw,var(--wrap)))/-2 - 24px);margin-left:-60px}
   .tre-d .lg-palco canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
   .lg-stato{bottom:46px;padding-left:36px}
@@ -56,5 +59,9 @@ a.lg-pagina:hover{color:var(--sun);border-color:var(--sun)}
   .lg-stato{bottom:4px;font-size:14px}
   .lg-dialogo{max-height:none;overflow:visible;padding-right:0}
   .lg-spunti button{font-size:15px;padding:11px 17px}
+  /* Dopo una risposta i suggerimenti stanno su una riga che scorre: il campo resta vicino */
+  .lg-dialogo:not([hidden])+.lg-spunti{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:2px 20px 4px;scrollbar-width:none;margin-bottom:14px}
+  .lg-dialogo:not([hidden])+.lg-spunti::-webkit-scrollbar{display:none}
+  .lg-dialogo:not([hidden])+.lg-spunti button{flex:none}
 }
 @media (prefers-reduced-motion:reduce){.lg-spunti button,.lg-invia{transition:none}}

@@ -26,7 +26,14 @@
 - **La città segue il calendario** (script sotto la prima slide in `index.html`, ora italiana). Natale: date in `data-natale` (mese-giorno, comprese, ogni anno), file `natale.js`. Negli altri giorni `stagioni.js`: inverno, primavera dal 21/3, estate dal 21/6, autunno dal 23/9. Si carica solo il file che serve. Per provare: `?natale`, `?natale=anno`, `?natale=no`, `?stagione=primavera|estate|autunno|inverno|no`. Per provare il 3D su un computer senza scheda grafica: `?3d`.
 - **Mappa dei comuni** (`verifica-copertura/`): il disegno SVG nella pagina è l'unica fonte, la scena 3D lo legge da lì e senza 3D si usa quello. La mappa **non dice mai se la fibra c'è**: porta al modulo. Scene 3D dentro la pagina: `STANZA.apri(riquadro, 'pagine/nome')` di `assets/hero3d/stanza.js`.
 - **Datacenter da esplorare** (`datacenter-cloud/`): l'elenco nella pagina è l'unica fonte dei testi, la scena `assets/hero3d/pagine/esplora.js` mostra la parte scelta. Si sceglie dai punti gialli, dall'elenco o da tastiera; senza 3D resta l'elenco. La sala è una **ricostruzione illustrativa** e lo dice: niente numeri o macchine che non abbiamo.
-- **Prove non ancora nel sito** (`design/prove-…`): `prove-viaggio` (il viaggio di una chiamata) e `prove-logos` (Idealogylogòs che risponde davvero). Entrano nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
+- **La sfera di Idealogylogòs** (`intelligenza-artificiale/`, sezione `#prova`): è una **dimostrazione con risposte già scritte**, senza intelligenza artificiale, e la pagina lo dice. Le risposte stanno in `risposte.js`: vince la prima voce che corrisponde. **Se cambia il sito si aggiornano anche quelle**: solo cose scritte nel sito, niente prezzi né promesse. Quello che scrive il visitatore resta nel suo browser.
+- **Prove non ancora nel sito** (`design/prove-…`): `prove-viaggio` (il viaggio di una chiamata) e la parte con l'intelligenza artificiale vera di `prove-logos`. Entrano nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
+
+## Google e indirizzi
+
+- Ogni pagina ha **titolo** (30-65 caratteri) e **descrizione** (70-165) suoi, diversi da tutte le altre, e un solo `<h1>`. Dopo averli cambiati, o dopo aver aggiunto una pagina: `python3 strumenti/aggiorna-google.py`, che scrive indirizzo ufficiale, anteprime per le condivisioni e percorso.
+- L'indirizzo di una pagina pubblicata **non si cambia**. Se serve, il vecchio si aggiunge a `VECCHI` in `strumenti/prepara-ftp.py`, che crea il reindirizzamento.
+- Nel piede resta la nota del finanziamento europeo (POR FESR Toscana, progetto AR4Business), con i loghi e il poster: decisione di Idealogy, non si toglie senza il suo ok. Nella home resta il codice `google-site-verification`.
 
 ## Prezzi
 

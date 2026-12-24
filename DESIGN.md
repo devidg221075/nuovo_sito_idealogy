@@ -306,6 +306,11 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Colori:** armadi blu, giallo per i punti da toccare e per la fibra, rosso solo per il guasto simulato, verde per quello che è ripartito.
 - **Testi:** in basso resta scritto «Ricostruzione illustrativa».
 
+### La sfera di Idealogylogòs (Intelligenza artificiale)
+- **Dove:** `intelligenza-artificiale/`, sezione «Fagli una domanda.». Conversazione a sinistra, sfera blu con i pallini gialli del marchio a destra; sul telefono la sfera sta sopra.
+- **Come si comporta:** ascolta mentre scrivi, i pallini girano mentre pensa, si muovono mentre risponde. Le domande pronte sono pillole blu; dopo ogni risposta ne arrivano altre tre.
+- **Testi:** dice sempre che è una dimostrazione con risposte preparate. Senza 3D resta la conversazione.
+
 ### Testata delle pagine
 - Fondo blu notte con griglia di puntini ogni 28px e un alone blu in alto a destra.
 - Titoletto a pillola, titolo grande, introduzione 19px, pulsanti; a destra una **scena 3D animata** diversa per ogni pagina (`assets/hero3d/pagine/`), che occupa tutta la colonna. Sul telefono sta sopra al testo.
@@ -317,6 +322,7 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - La voce della pagina aperta ha una riga gialla sotto.
 - Tendine bianche con angoli 20px e icone nei cerchi.
 - Piede blu notte profondo, testi `--on-dark`, sei colonne che diventano 3, 2 e 1.
+- Sopra l'ultima riga del piede: loghi del finanziamento europeo su fondo bianco (angoli 10px, larghi 380px) con il testo accanto; sul telefono uno sotto l'altro.
 - Il menù e il piede si cambiano **solo** in `index.html`, poi `python3 strumenti/aggiorna-menu.py`.
 
 ### Fascia finale e banner del consenso

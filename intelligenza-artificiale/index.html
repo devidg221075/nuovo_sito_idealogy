@@ -31,7 +31,7 @@
   {
    "@type": "ListItem",
    "position": 2,
-   "name": "Intelligenza artificiale",
+   "name": "Idealogylogòs",
    "item": "https://www.idealogy.it/intelligenza-artificiale/"
   }
  ]
@@ -90,6 +90,7 @@
 <link rel="stylesheet" href="../assets/sito.css">
 <link rel="stylesheet" href="../assets/idealogylogos-hero.css">
 <link rel="stylesheet" href="../suite-ai/suite-ai.css?v=4">
+<link rel="stylesheet" href="logos.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -487,6 +488,33 @@
   </div>
 </section>
 
+<!-- La sfera a cui fare domande: dimostrazione con risposte già scritte (risposte.js) -->
+<section class="logos" id="prova" data-logos data-base="../" hidden aria-labelledby="logos-title">
+  <div class="lg-in">
+    <div class="lg-testa">
+      <p class="eyebrow lg-sopra"><span class="dots" aria-hidden="true">●●● </span>LA DIMOSTRAZIONE</p>
+      <h2 class="lg-titolo" id="logos-title">Fagli una domanda.</h2>
+      <p class="lg-sub">Un assaggio di Idealogylogòs, con le risposte già pronte. Tocca una domanda o scrivi la tua.</p>
+    </div>
+    <div class="lg-palco" aria-hidden="true"><p class="lg-stato"></p></div>
+    <div class="lg-chat">
+      <div class="lg-dialogo" role="log" aria-label="Conversazione con Idealogylogòs" tabindex="0" hidden></div>
+      <div class="lg-spunti">
+        <button type="button">Cosa sa fare Idealogylogòs?</button>
+        <button type="button">Ho uno studio medico: cosa mi consigli?</button>
+        <button type="button">Posso tenere il mio numero?</button>
+        <button type="button">Arriva la fibra da me?</button>
+      </div>
+      <form class="lg-form">
+        <label class="sr" for="logos-domanda">La tua domanda</label>
+        <textarea id="logos-domanda" rows="1" maxlength="400" placeholder="Scrivi la tua domanda" enterkeyhint="send" autocomplete="off"></textarea>
+        <button class="lg-invia" type="submit" aria-label="Invia la domanda"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="va" d="M12 19V5M6 11l6-6 6 6"/><path class="ferma" d="M7.500 7.500h9v9h-9z"/></svg></button>
+      </form>
+      <p class="lg-nota">È una dimostrazione: le risposte sono preparate da Idealogy e quello che scrivi resta nel tuo browser. Per parlare con una persona chiama lo <a href="tel:+390575403643">0575 403643</a>. <button type="button" class="lg-nuova" hidden>Ricomincia</button></p>
+    </div>
+  </div>
+</section>
+
 <!-- Esempi d'uso -->
 <section class="sec" aria-labelledby="usi-title">
   <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>PER CHI È</p>
@@ -631,6 +659,10 @@
       <p class="foot-p"><a href="mailto:assistenza@idealogy.it" class="w">assistenza@idealogy.it</a><br>Lun–Ven 9:00–12:30 · 15:00–18:00</p>
     </div>
   </div>
+  <div class="foot-fondi">
+    <a href="../assets/poster-ar4business.pdf"><img src="../assets/fondi-europei.jpg" alt="POR CreO FESR Toscana 2014–2020, Unione Europea, Repubblica Italiana, Regione Toscana: apri il poster del progetto (PDF)" width="500" height="61" loading="lazy"></a>
+    <p><strong>POR FESR Toscana 2014–2020</strong>, «Sostegno alle MPMI per l’acquisizione di servizi per l’innovazione». Progetto AR4Business – Idealogy Srl. Progetto finanziato, operazione CUP N° 16808.19102018.133000075.</p>
+  </div>
   <div class="foot-bar">
     <p>© 2026 Idealogy S.r.l. · P.IVA 02074470515 · Codice univoco KRRH6B9</p>
     <p class="foot-links"><a href="../privacy/">Privacy</a><a href="../cookie/">Cookie</a><button type="button" class="foot-btn" data-preferenze hidden>Preferenze cookie</button><a href="https://www.linkedin.com/company/idealogysrl">LinkedIn</a><a href="https://www.facebook.com/idealogyxdsl">Facebook</a></p>
@@ -639,5 +671,8 @@
 
 <script src="../assets/sito.js"></script>
 <script src="../assets/hero3d/regia.js"></script>
+<script src="../assets/hero3d/stanza.js"></script>
+<script src="risposte.js"></script>
+<script src="logos.js"></script>
 </body>
 </html>

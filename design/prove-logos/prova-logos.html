@@ -164,7 +164,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 /* Piede */
 .foot{background:var(--navy-deep);color:var(--on-dark);font-size:14px}
 .foot-grid{max-width:var(--wrap);margin:0 auto;padding:64px 24px 32px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
-.foot-logo img{display:block;height:40px;width:auto}
+.foot-logo img{display:block;max-width:100%;height:auto}
 .foot address{font-style:normal;margin-top:14px;line-height:1.8}
 .foot-h{margin:0 0 12px;color:#fff;font-weight:700}
 .foot ul{list-style:none;padding:0;margin:0;line-height:2.1}
@@ -173,6 +173,10 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .foot .w{color:#fff}
 .foot-bar{max-width:var(--wrap);margin:0 auto;padding:20px 24px 36px;border-top:1px solid var(--navy-line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px}
 .foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-fondi{max-width:var(--wrap);margin:0 auto;padding:0 24px 28px;display:flex;align-items:center;gap:14px 24px;font-size:13px;line-height:1.6}
+.foot-fondi a{flex:none;max-width:100%;background:#fff;border-radius:10px;overflow:hidden}
+.foot-fondi img{display:block;width:380px;max-width:100%;height:auto}
+.foot-fondi strong{color:#fff}
 
 /* Animazioni */
 @keyframes drop{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -186,6 +190,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 @media (min-width: 1101px) and (max-width: 1240px){.logo-img{height:36px}.hdr-wrap{column-gap:16px}.nav-a{padding:12px 12px}}
 @media (max-width: 1180px){.foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width: 760px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 760px){.foot-fondi{flex-direction:column;align-items:flex-start}}
 @media (max-width: 480px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width: 640px){
   .tb-tag{display:none}
@@ -526,7 +531,10 @@ a.lg-pagina:hover{color:var(--sun);border-color:var(--sun)}
   .lg-in{padding-block:0}
   .logos:not(.tre-d) .lg-in{padding-block:80px}
   .tre-d .lg-in{grid-template:"testa palco" auto "chat palco" 1fr / minmax(0,1fr) minmax(0,1.02fr);min-height:clamp(700px,100vh,860px)}
-  .tre-d .lg-testa{padding-top:96px}.tre-d .lg-chat{padding-bottom:64px;justify-content:flex-start}
+  .tre-d .lg-testa{padding-top:clamp(48px,9vh,96px)}.tre-d .lg-chat{padding-bottom:40px;justify-content:flex-start}
+  /* La conversazione sta in un'altezza fissa: la sfera non si sposta quando la risposta è lunga */
+  .tre-d .lg-dialogo{max-height:clamp(195px,100vh - 602px,330px);margin-bottom:18px;padding-top:16px;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
+  .tre-d .lg-dialogo:not([hidden])+.lg-spunti button{font-size:15px;padding:9px 16px;min-height:42px}
   .tre-d .lg-palco{grid-area:palco;margin-right:calc((100vw - min(100vw,var(--wrap)))/-2 - 24px);margin-left:-60px}
   .tre-d .lg-palco canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
   .lg-stato{bottom:46px;padding-left:36px}
@@ -539,6 +547,10 @@ a.lg-pagina:hover{color:var(--sun);border-color:var(--sun)}
   .lg-stato{bottom:4px;font-size:14px}
   .lg-dialogo{max-height:none;overflow:visible;padding-right:0}
   .lg-spunti button{font-size:15px;padding:11px 17px}
+  /* Dopo una risposta i suggerimenti stanno su una riga che scorre: il campo resta vicino */
+  .lg-dialogo:not([hidden])+.lg-spunti{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:2px 20px 4px;scrollbar-width:none;margin-bottom:14px}
+  .lg-dialogo:not([hidden])+.lg-spunti::-webkit-scrollbar{display:none}
+  .lg-dialogo:not([hidden])+.lg-spunti button{flex:none}
 }
 @media (prefers-reduced-motion:reduce){.lg-spunti button,.lg-invia{transition:none}}
 </style>
@@ -973,10 +985,10 @@ HERO.pezzi = o => {
 
   /* Cartellino bianco con icona, titolo e una riga sotto, come quelli delle testate disegnate */
   o.targa = (titolo, sotto, { ico = 'ok', tinta = C.notte, segno = C.sole, vivo = false, w = 0, s = 1 } = {}) => {
-    const a = largo(titolo, F(700, 38)), b = sotto ? largo(sotto, F(500, 31)) + (vivo ? 28 : 0) : 0, L = w ? w * K : Math.ceil(Math.max(a, b)) + 172, H = 136;
+    const a = largo(titolo, F(700, 38)), b = sotto ? largo(sotto, F(600, 31)) + (vivo ? 28 : 0) : 0, L = w ? w * K : Math.ceil(Math.max(a, b)) + 172, H = 136;
     const n = lastra(L / K, H / K, .07, .13, '#EEF1FF', { r: .42 }), t = disegno(L, H, (x, W, h) => {
       x.fillStyle = tinta; x.beginPath(); x.arc(68, h / 2, 42, 0, 7); x.fill(); icona(x, ico, 68, h / 2, 46, segno, 2.4);
-      testo(x, titolo, 130, sotto ? h / 2 - 22 : h / 2, 38, 700, C.nero); if (sotto) { if (vivo) { x.fillStyle = C.verde; x.beginPath(); x.arc(139, h / 2 + 25, 8, 0, 7); x.fill(); } testo(x, sotto, 130 + (vivo ? 28 : 0), h / 2 + 24, 31, 500, vivo ? '#126636' : '#343A56'); }
+      testo(x, titolo, 130, sotto ? h / 2 - 22 : h / 2, 38, 700, C.nero); if (sotto) { if (vivo) { x.fillStyle = C.verde; x.beginPath(); x.arc(139, h / 2 + 25, 8, 0, 7); x.fill(); } testo(x, sotto, 130 + (vivo ? 28 : 0), h / 2 + 24, 31, 600, vivo ? '#0C4F29' : '#1D2342'); }
     }); n.tipo = 2; n.t = t; n.e = .18; n.s = s; n.larga = L / K; return n;
   };
   /* Foglietto con titoletto blu, frase su più righe e barra gialla */
@@ -1143,7 +1155,7 @@ HERO.scene.sfera = gl => HERO.officina(gl, o => {
 }, { largo: 2.75, alto: 2.95, mira: [0, 1.30, 0], giro: 0, alza: .10, fov: 24, dondola: .10, bagliore: .62, ombraR: 2.4, polvere: 1 });
 
 </script>
-<script>window.FILE3D = Object.fromEntries(['motore', 'officina', 'pezzi', '../../design/prove-logos/sfera'].map(n => [n, Promise.resolve()]));</script>
+<script>window.FILE3D = Object.fromEntries(['motore', 'officina', 'pezzi', 'pagine/sfera'].map(n => [n, Promise.resolve()]));</script>
 <script>
 /* Scene 3D dentro la pagina (non in testata): si caricano quando stai per arrivarci e si fermano quando non si vedono.
      STANZA.apri(riquadro, 'pagine/mappa', { ogni: s => {…}, segue: 0.7 }).then(s => …)
@@ -1209,8 +1221,9 @@ window.LOGOS = (() => {
 
 </script>
 <script>
-/* Conversazione con Idealogylogòs. Chi risponde lo decide LOGOS.chiedi (nella prova: motore-prova.js; nel sito: il server), qui ci sono la pagina e la sfera.
+/* Conversazione con Idealogylogòs. Chi risponde lo decide LOGOS.chiedi: oggi risposte.js, la dimostrazione con le risposte già scritte. Qui ci sono la pagina e la sfera.
    LOGOS.chiedi(storia, { testo: s => …tutta la risposta fin qui…, signal }) → promessa con il testo finale
+   LOGOS.poi(storia) → le domande da suggerire dopo la risposta (facoltativo)
    Il testo della risposta entra sempre come testo, mai come codice della pagina. In fondo può esserci [[pagina]]: diventa un pulsante, solo se è nell'elenco qui sotto. */
 'use strict';
 (() => {
@@ -1218,11 +1231,14 @@ window.LOGOS = (() => {
   const $ = q => s.querySelector(q), log = $('.lg-dialogo'), form = $('.lg-form'), campo = form.querySelector('textarea'), spunti = $('.lg-spunti'), stato = $('.lg-stato'), nuova = $('.lg-nuova'), invia = $('.lg-invia'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PAGINE = { 'connettivita-fibra': 'Connettività in fibra', 'verifica-copertura': 'Verifica la copertura', 'telefonia-voip': 'Telefonia VoIP', 'centralino-cloud': 'Centralino in cloud', 'intelligenza-artificiale': 'Intelligenza artificiale', 'datacenter-cloud': 'Datacenter e cloud', 'siti-web-domini-email': 'Web, domini ed email', 'soluzioni-su-progetto': 'Soluzioni su progetto', 'suite-voce': 'Suite Voce', 'suite-ai': 'Suite AI', assistenza: 'Assistenza', contatti: 'Contatti', 'chi-siamo': 'Chi siamo', 'diventa-partner': 'Diventa partner' };
   const DICE = { fermo: 'Tocca una domanda o scrivi la tua', ascolta: 'Ti ascolta', pensa: 'Ci sta pensando', parla: 'Ti risponde' };
+  const inizio = [...spunti.children];
   let storia = [], ferma = null, scena = null, modo = '';
   const mostra = m => { if (m === modo) return; modo = m; stato.textContent = m === 'fermo' && storia.length ? 'Chiedi pure altro' : DICE[m]; scena && scena.stato(m); };
   const nodo = (tag, classe, testo) => { const n = document.createElement(tag); if (classe) n.className = classe; if (testo) n.textContent = testo; return n; };
   const pulita = t => { let pagina = ''; const p = t.replace(/\s*\[\[([a-z-]*)\]?\]?\s*$/, (_, x) => { if (t.includes(']]')) pagina = x; return ''; }).replace(/\s*\[$/, ''); return { p, pagina: PAGINE[pagina] ? pagina : '' }; };
   const inFondo = n => { if (getComputedStyle(log).overflowY === 'auto') log.scrollTop = log.scrollHeight; else { const r = n.getBoundingClientRect(), h = (window.visualViewport || {}).height || innerHeight; if (r.bottom > h - 116) scrollBy({ top: Math.min(r.bottom - h + 116, r.top - 70), behavior: quieto ? 'auto' : 'smooth' }); } };
+
+  const suggerisci = b => { spunti.replaceChildren(...b); spunti.hidden = !b.length; };
 
   const chiedi = async domanda => {
     domanda = domanda.trim().slice(0, 400); if (!domanda || ferma) return;
@@ -1240,7 +1256,7 @@ window.LOGOS = (() => {
     clearInterval(battito); r.removeAttribute('aria-busy'); r.classList.remove('attesa');
     const { pagina } = pulita(tutto);
     if (mia.signal.aborted && !detto) { r.remove(); d.remove(); storia.pop(); } else if (r.classList.contains('errore')) { storia.pop(); campo.value = domanda; } else { storia.push({ role: 'assistant', content: detto }); if (pagina && !mia.signal.aborted) { const base = s.dataset.base, b = nodo(base === undefined ? 'span' : 'a', 'lg-pagina', (base === undefined ? 'Nel sito: ' : 'Vai a ') + PAGINE[pagina]); if (base !== undefined) b.href = base + pagina + '/'; r.append(b); inFondo(r); } }
-    ferma = null; s.classList.remove('occupato'); invia.setAttribute('aria-label', 'Invia la domanda'); nuova.hidden = !storia.length; if (!log.children.length) { log.hidden = true; spunti.hidden = false; } mostra(campo.value ? 'ascolta' : 'fermo'); if (matchMedia('(hover:hover)').matches) campo.focus({ preventScroll: true });
+    ferma = null; s.classList.remove('occupato'); invia.setAttribute('aria-label', 'Invia la domanda'); nuova.hidden = !storia.length; if (!log.children.length) { log.hidden = true; suggerisci(inizio); } else if (LOGOS.poi && storia.length) { suggerisci(LOGOS.poi(storia).map(t => { const b = nodo('button', '', t); b.type = 'button'; return b; })); spunti.scrollLeft = 0; if (getComputedStyle(log).overflowY === 'auto') inFondo(r); else { const h = (window.visualViewport || {}).height || innerHeight, su = Math.min(form.getBoundingClientRect().bottom - h + 24, d.getBoundingClientRect().top - 80); if (su > 0) scrollBy({ top: su, behavior: quieto ? 'auto' : 'smooth' }); } } mostra(campo.value ? 'ascolta' : 'fermo'); if (matchMedia('(hover:hover)').matches) campo.focus({ preventScroll: true });
   };
   const guasto = (e, r, p, iniziata) => {
     r.classList.add('errore'); const T = { rate_limited: 'Troppe domande tutte insieme. Aspetta un minuto e riprova, oppure chiama lo ', tetto: 'Per oggi ha finito le risposte. Chiamaci allo ', not_granted: 'Per provarlo serve il tuo consenso: premi di nuovo Invia e accetta. Oppure chiama lo ' };
@@ -1255,10 +1271,10 @@ window.LOGOS = (() => {
   campo.addEventListener('input', () => { altezza(); if (!ferma) { mostra(campo.value ? 'ascolta' : 'fermo'); scena && scena.tocco(.42); } });
   campo.addEventListener('focus', () => { if (!ferma) { mostra('ascolta'); } }); campo.addEventListener('blur', () => { if (!ferma && !campo.value) mostra('fermo'); });
   spunti.addEventListener('click', e => { const b = e.target.closest('button'); if (b) chiedi(b.textContent); });
-  nuova.addEventListener('click', () => { storia = []; log.replaceChildren(); log.hidden = true; spunti.hidden = false; nuova.hidden = true; modo = ''; mostra('fermo'); campo.focus(); });
+  nuova.addEventListener('click', () => { storia = []; log.replaceChildren(); log.hidden = true; suggerisci(inizio); nuova.hidden = true; modo = ''; mostra('fermo'); campo.focus(); });
   mostra('fermo');
 
-  if (window.STANZA && !STANZA.quieto) { const palco = $('.lg-palco'); s.classList.add('tre-d'); STANZA.apri(palco, s.dataset.scena || '../../design/prove-logos/sfera', { segue: .55 }).then(x => { if (!x) return s.classList.remove('tre-d'); scena = x.scena; const m = modo; modo = ''; mostra(m); palco.addEventListener('spenta', () => { scena = null; s.classList.remove('tre-d'); }); window.SFERA = x; }); }
+  if (window.STANZA && !STANZA.quieto) { const palco = $('.lg-palco'); s.classList.add('tre-d'); STANZA.apri(palco, 'pagine/sfera', { segue: .55 }).then(x => { if (!x) return s.classList.remove('tre-d'); scena = x.scena; const m = modo; modo = ''; mostra(m); palco.addEventListener('spenta', () => { scena = null; s.classList.remove('tre-d'); }); window.SFERA = x; }); }
 })();
 
 </script>

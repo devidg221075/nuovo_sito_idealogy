@@ -1,7 +1,7 @@
 /* Sito Idealogy: comportamenti comuni a tutte le pagine (menù, menù a cassetto, modulo «Scrivi», invio dei moduli, Esc).
    Le icone sono <svg>: per nasconderle serve l'attributo hidden (la proprietà .hidden esiste solo sugli elementi HTML) */
 
-/* Menù a tendina (Servizi, Contatti): si aprono col clic, uno alla volta, e si chiudono uscendo col mouse */
+/* Menù a tendina (Servizi, Contatti): si aprono col clic, uno alla volta, e si chiudono scegliendo una voce o uscendo col mouse */
 const tendine=[...document.querySelectorAll('.has-drop')].map(li=>{
   const b=li.querySelector('button'); return {li,b,m:document.getElementById(b.getAttribute('aria-controls'))};
 });
@@ -9,6 +9,8 @@ function tendina(v,apri){ v.m.hidden=!apri; v.b.setAttribute('aria-expanded',apr
 tendine.forEach(v=>{
   v.b.addEventListener('click',()=>{ const apri=v.m.hidden; tendine.forEach(w=>tendina(w,false)); tendina(v,apri); });
   v.li.addEventListener('mouseleave',()=>tendina(v,false));
+  // scelta una voce il menù si chiude: serve quando porta a un punto della pagina già aperta (es. La nostra mission)
+  v.m.addEventListener('click',e=>{ if(e.target.closest('a')) tendina(v,false); });
 });
 
 /* Menù a cassetto (telefono e tablet) */
@@ -21,7 +23,7 @@ function mobile(apri){
   burger.querySelector('.ico-chiudi').toggleAttribute('hidden',!apri);
 }
 burger.addEventListener('click',()=>mobile(menuMob.hidden));
-menuMob.querySelector('.mob-cta').addEventListener('click',()=>mobile(false));
+menuMob.addEventListener('click',e=>{ if(e.target.closest('a')) mobile(false); });
 menuMob.querySelectorAll('.mob-btn').forEach(b=>{
   const sub=document.getElementById(b.getAttribute('aria-controls'));
   b.addEventListener('click',()=>{ sub.hidden=!sub.hidden; b.setAttribute('aria-expanded',!sub.hidden); });

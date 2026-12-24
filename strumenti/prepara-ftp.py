@@ -32,12 +32,13 @@ HTACCESS = """# Impostazioni del server (Apache). Ogni blocco si attiva solo se 
 DirectoryIndex index.html
 # Indirizzi inesistenti: la pagina «non trovata» del sito
 ErrorDocument 404 __BASE__404.html
+ErrorDocument 410 __BASE__404.html
 
 # I file nascosti (es. .git) non si possono scaricare
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule (^|/)\\.(?!well-known/) - [F]
-</IfModule>
+__INDIRIZZI__</IfModule>
 
 # Tipi di file
 <IfModule mod_mime.c>
@@ -85,6 +86,51 @@ ErrorDocument 404 __BASE__404.html
   </FilesMatch>
 __NOINDEX__</IfModule>
 """
+# Un solo indirizzo per pagina, e le pagine del sito precedente portano a quelle nuove.
+# Solo per il sito vero. Il passaggio da http a https lo fa già il server.
+INDIRIZZI = """
+  # Un indirizzo solo: sempre con www, e senza index.html in fondo
+  RewriteCond %{HTTP_HOST} ^idealogy\\.it$ [NC]
+  RewriteRule ^ https://www.idealogy.it%{REQUEST_URI} [R=301,L,NE]
+  RewriteCond %{THE_REQUEST} \\s/+(.*/)?index\\.(html|php)[\\s?]
+  RewriteRule ^(.*/)?index\\.(html|php)$ /$1 [R=301,L]
+
+  # Indirizzi del sito precedente: chi arriva da Google o da un vecchio link trova la pagina nuova
+__VECCHI__"""
+# vecchio indirizzo (espressione, senza barra iniziale) → pagina nuova; vale la prima riga che corrisponde
+VECCHI = [
+    ('chi-siamo-cosa-facciamo-come-lavoriamo-idealogy', 'chi-siamo/'),
+    ('valori-e-vision', 'chi-siamo/#valori'),
+    ('come-lavoriamo', 'chi-siamo/#cosa-facciamo'),
+    ('about-ver[45]', 'chi-siamo/'),
+    ('cosa-e-il-voip', 'telefonia-voip/'),
+    ('tecnologia-voice-over-ip-voip', 'telefonia-voip/'),
+    ('linea-(?:adsl|ftth|fttc-o-vdsl|hdsl-e-shdl|in-fibra-ottica-dedicata|dati-[a-z-]+)', 'connettivita-fibra/'),
+    ('centralino-cloud-idealogy-pbx/advanced-call-routing', 'suite-voce/instradamento/'),
+    ('centralino-cloud-idealogy-pbx/idealogy-fax-server', 'telefonia-voip/'),
+    ('centralino-cloud-idealogy-pbx(?:/.*)?', 'centralino-cloud/'),
+    ('servizi-per-aziende-[a-z-]+', 'aziende/'),
+    ('servizi-negozi-[a-z-]+', 'negozi-retail/'),
+    ('servizi-per-abitazioni-[a-z-]+', 'privati-condomini/'),
+    ('(?:invia-ticket|i-miei-ticket|registration|my-account(?:/.*)?|assistenza/(?:registrati|account))', 'assistenza/'),
+    ('blog/.*tecnologia-mesh', 'connettivita-fibra/'),
+    ('blog(?:/.*)?', 'wiki/'),
+    ('POSTER\\ A3_1\\.pdf', 'assets/poster-ar4business.pdf'),
+    ('(?:sitemap_index|wp-sitemap|(?:post|page|category|post_tag|author)-sitemap)\\.xml', 'sitemap.xml'),
+]
+# pagine di esempio del vecchio tema grafico: tolte per sempre, Google le cancella dai risultati
+TOLTE = '(?:message-module|google-map|social-networks)-shortcode|sample-page(?:-2)?'
+
+
+def regole_indirizzi():
+    righe = []
+    for vecchio, nuovo in VECCHI:
+        fine = '' if vecchio.endswith(('pdf', 'xml')) else '/?'
+        righe.append(f'  RewriteRule ^{vecchio}{fine}$ /{nuovo} [R=301,L,NE]')
+    righe.append(f'  RewriteRule ^(?:{TOLTE})/?$ - [G]')
+    return INDIRIZZI.replace('__VECCHI__', '\n'.join(righe) + '\n')
+
+
 NOINDEX = """  # Cartella di prova: i motori di ricerca non la mettono nei risultati
   Header always set X-Robots-Tag "noindex, nofollow"
 """
@@ -121,7 +167,7 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'logo-email.png', 'idealogylogos-hero.css'):
+    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
@@ -131,7 +177,7 @@ def main():
     # Chiave per il controllo «sei una persona» dei moduli: nuova a ogni pacchetto, mai su GitHub
     (USCITA / 'lib' / 'segreto.php').write_text("<?php\nreturn '" + secrets.token_hex(32) + "';\n", encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'email', USCITA / 'assets' / 'email')
-    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'datacenter-cloud')
+    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'datacenter-cloud', 'intelligenza-artificiale')
     for sezione in sezioni:
         for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js')):
             dest = USCITA / stile.relative_to(RADICE)
@@ -193,7 +239,7 @@ def main():
 
     # Nella cartella principale c'è già il .htaccess del sito attuale: non va sovrascritto, ma unito a mano
     nome_ht = '.htaccess' if PROVA else 'htaccess-da-unire.txt'
-    (USCITA / nome_ht).write_text(HTACCESS.replace('__NOINDEX__', NOINDEX if PROVA else '').replace('__BASE__', BASE), encoding='utf-8')
+    (USCITA / nome_ht).write_text(HTACCESS.replace('__INDIRIZZI__', regole_indirizzi() if BASE == '/' and not PROVA else '').replace('__NOINDEX__', NOINDEX if PROVA else '').replace('__BASE__', BASE), encoding='utf-8')
 
     zip_path = RADICE / 'pacchetto.zip'
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
