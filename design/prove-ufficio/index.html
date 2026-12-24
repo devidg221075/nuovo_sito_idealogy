@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Costruisci il tuo ufficio – prova Idealogy</title>
+<meta name="claude:search" content="Prova di un configuratore 3D per il sito Idealogy. Si scelgono persone, telefoni, altre sedi e servizi (centralino in cloud, linea di backup, cassa e POS, Wi-Fi) e un ufficio in miniatura si riempie e si allarga; trascinando si gira. In fondo c'è la richiesta con l'anteprima dell'email che arriverebbe. Fondo blu notte e giallo; anche detto configuratore d'ufficio o office builder 3D.">
+<link rel="stylesheet" href="../../assets/sito.css">
+<link rel="stylesheet" href="ufficio.css">
+</head>
+<body>
+<p class="uf-prova"><strong>Prova</strong> · non è sul sito e non manda email</p>
+<main>
+<section class="uf" aria-labelledby="uf-title" data-ufficio>
+  <div class="uf-in">
+    <div class="uf-testi">
+      <h1 class="h-sec" id="uf-title">Costruisci il tuo ufficio.</h1>
+      <p class="uf-sotto">Scegli quanti siete e cosa ti serve.<span class="solo-uf3d"> L'ufficio si riempie sotto i tuoi occhi.</span> Alla fine ce lo mandi e prepariamo la proposta.</p>
+    </div>
+
+    <div class="uf-palco solo-uf3d">
+      <div class="uf-tre"></div>
+      <p class="uf-conto" data-conto aria-hidden="true"></p>
+      <p class="uf-nota">Trascina per girarlo · disegno illustrativo</p>
+    </div>
+
+    <form class="uf-scelte" aria-label="Le tue scelte" onsubmit="return false">
+      <fieldset>
+        <legend>Parti da un esempio</legend>
+        <div class="uf-esempi">
+          <button type="button" data-esempio="studio">Studio</button>
+          <button type="button" data-esempio="negozio">Negozio</button>
+          <button type="button" data-esempio="azienda">Azienda</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Quanti siete</legend>
+        <div class="uf-num" data-num="persone" data-min="1" data-max="31">
+          <label for="uf-persone">Persone in ufficio</label>
+          <div class="uf-passi"><button type="button" data-passo="-1" aria-label="Una persona in meno">−</button><output for="uf-persone"></output><button type="button" data-passo="1" aria-label="Una persona in più">+</button></div>
+          <input id="uf-persone" type="range" min="1" max="31" step="1">
+        </div>
+        <div class="uf-num" data-num="telefoni" data-min="0" data-max="30">
+          <span class="uf-nome" id="uf-tel">Telefoni da tavolo<small data-app></small></span>
+          <div class="uf-passi" role="group" aria-labelledby="uf-tel"><button type="button" data-passo="-1" aria-label="Un telefono in meno">−</button><output aria-live="polite"></output><button type="button" data-passo="1" aria-label="Un telefono in più">+</button></div>
+        </div>
+        <div class="uf-num" data-num="sedi" data-min="0" data-max="6">
+          <span class="uf-nome" id="uf-sedi">Altre sedi da collegare</span>
+          <div class="uf-passi" role="group" aria-labelledby="uf-sedi"><button type="button" data-passo="-1" aria-label="Una sede in meno">−</button><output aria-live="polite"></output><button type="button" data-passo="1" aria-label="Una sede in più">+</button></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cosa ti serve</legend>
+        <ul class="uf-servizi" role="list">
+          <li><label><input type="checkbox" id="uf-centralino" data-si="centralino"><span class="uf-int" aria-hidden="true"></span><span><b>Centralino in cloud</b><small>Un numero solo, e ogni chiamata arriva al collega giusto</small></span></label></li>
+          <li><label><input type="checkbox" id="uf-ia" data-si="ia"><span class="uf-int" aria-hidden="true"></span><span><b>Idealogylogòs</b><small>L'intelligenza artificiale che risponde a ogni ora, insieme al centralino</small></span></label></li>
+          <li><label><input type="checkbox" id="uf-backup" data-si="backup"><span class="uf-int" aria-hidden="true"></span><span><b>Linea di backup</b><small>Se la fibra si ferma, subentra la seconda linea</small></span></label></li>
+          <li><label><input type="checkbox" id="uf-server" data-si="server"><span class="uf-int" aria-hidden="true"></span><span><b>Server e copie nel datacenter</b><small>Gestionale e backup dei dati nel datacenter Idealogy</small></span></label></li>
+          <li><label><input type="checkbox" id="uf-casa" data-si="casa"><span class="uf-int" aria-hidden="true"></span><span><b>Lavoro da casa</b><small>Con le app del centralino si risponde anche fuori ufficio</small></span></label></li>
+          <li><label><input type="checkbox" id="uf-cassa" data-si="cassa"><span class="uf-int" aria-hidden="true"></span><span><b>Cassa e POS</b><small>Una linea stabile per incassare</small></span></label></li>
+          <li><label><input type="checkbox" id="uf-wifi" data-si="wifi"><span class="uf-int" aria-hidden="true"></span><span><b>Wi-Fi per i clienti</b><small>Una rete separata da quella della cassa</small></span></label></li>
+        </ul>
+      </fieldset>
+
+      <div class="uf-fine">
+        <p class="uf-prof" data-profilo aria-live="polite"></p>
+        <a class="cta btn btn-sun" href="#richiesta" data-manda>Mandaci il tuo ufficio</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sec uf-richiesta" id="richiesta" aria-labelledby="ri-title">
+  <div class="ri-griglia" data-compila>
+    <div>
+      <h2 class="h-sec" id="ri-title">Ci pensiamo noi.</h2>
+      <p class="sec-sub">Ti rispondiamo entro 5 giorni lavorativi e prepariamo insieme la proposta.</p>
+      <div class="ri-foto" data-foto hidden><img alt="Il tuo ufficio in 3D, come l'hai costruito"></div>
+      <dl class="ri-dati" data-dati></dl>
+      <a class="more" href="#uf-title">Cambia qualcosa</a>
+    </div>
+    <form class="ct-form ri-form" data-richiesta novalidate>
+      <div class="field"><label for="r-nome">Nome e cognome <span class="req" aria-hidden="true">*</span></label><input id="r-nome" name="nome" type="text" autocomplete="name" required></div>
+      <div class="fields">
+        <div class="field f-email"><label for="r-email">Email <span class="req" aria-hidden="true">*</span></label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field f-tel"><label for="r-tel">Telefono</label><input id="r-tel" name="telefono" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="fields">
+        <div class="field f-email"><label for="r-azienda">Azienda</label><input id="r-azienda" name="azienda" type="text" autocomplete="organization"></div>
+        <div class="field f-tel"><label for="r-comune">Comune</label><input id="r-comune" name="comune" type="text" autocomplete="address-level2"></div>
+      </div>
+      <div class="field"><label for="r-note">Vuoi aggiungere qualcosa?</label><textarea id="r-note" name="note" rows="3"></textarea></div>
+      <div class="check"><input id="r-priv" name="privacy" type="checkbox" required><label for="r-priv">Ho letto l'informativa privacy e acconsento al trattamento dei dati per essere ricontattato. <span class="req" aria-hidden="true">*</span></label></div>
+      <p class="form-err" role="alert" hidden></p>
+      <button type="submit" class="cta btn-send">Manda la richiesta</button>
+      <p class="note">Nella prova puoi scrivere dati inventati: non parte niente.</p>
+    </form>
+  </div>
+
+  <div class="ri-esito" data-esito tabindex="-1" hidden>
+    <h2 class="h-sec">Ecco cosa ti arriva.</h2>
+    <p class="sec-sub">Questa è l'email che riceveresti a info@idealogy.it, con la foto dell'ufficio e tutte le scelte già in ordine. È solo un'anteprima: non è partito niente.</p>
+    <div class="ri-email" data-email></div>
+    <button type="button" class="btn-dark" data-ancora>Torna alla prova</button>
+  </div>
+</section>
+</main>
+<script src="../../assets/hero3d/stanza.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
