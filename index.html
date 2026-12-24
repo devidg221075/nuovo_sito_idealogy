@@ -125,12 +125,12 @@
 .tags .tag-ok{background:var(--ok-soft);color:var(--ok-ink)}
 .hero-ctl{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--navy-line);padding-top:22px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 600px}
-.tab{font:inherit;flex:1 1 180px;min-height:52px;background:transparent;border:0;color:#fff;text-align:left;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;gap:8px;opacity:.65;transition:opacity .2s}
+.tab{font:inherit;flex:1 1 0;min-width:0;min-height:52px;background:transparent;border:0;color:#fff;text-align:left;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;gap:8px;opacity:.65;transition:opacity .2s}
 .tab:hover,.tab.on{opacity:1}
 .tab.on .tnum{color:var(--sun)}
 .track{display:block;width:100%;height:3px;background:var(--navy-dot);border-radius:2px;overflow:hidden}
 .fill{display:block;height:100%;width:100%;background:var(--sun);transform:scaleX(0);transform-origin:left}
-.tab.on .fill{animation:prog 8s linear forwards}
+.tab.on .fill{animation:prog var(--durata,9s) linear forwards}
 .paused .tab.on .fill{animation-play-state:paused}
 .tab-t{font-size:14px;font-weight:600}
 .ctl{display:flex;gap:8px}
@@ -218,6 +218,34 @@
 
 @media (prefers-reduced-motion: reduce){.hero *,.marq *{animation:none!important}.hero .in{opacity:1}.hero .tab.on .fill{transform:scaleX(1)}.slide{transition:none}}
 
+/* Senza 3D: fibra e telefonata mostrano una foto della scena, sfumata nel fondo */
+.slide-art.foto img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+
+/* Una telefonata, con il 3D: le frasi stanno sopra e sotto la linea, i pulsanti in basso */
+.battute{position:absolute;inset:0;box-sizing:content-box;max-width:var(--wrap);margin:0 auto;padding:0 24px;pointer-events:none}
+.batt{position:absolute;margin:0;font-size:clamp(34px,4.9vw,68px);font-weight:700;line-height:1.06;letter-spacing:-2px;white-space:nowrap;opacity:0;transition:opacity .45s,transform .45s}
+.batt.on{opacity:1}.batt.via{transform:translateY(-14px)}
+.batt.b0{left:24px;top:126px;color:#FFE9A9}
+.batt.b1{right:24px;bottom:272px;text-align:right;color:#D5DFFF}
+.batt .p{display:inline-block;opacity:0;transform:translateY(.32em);transition:opacity .22s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.batt .p.on{opacity:1;transform:none}
+.batt small{display:block;font-size:16px;font-weight:400;letter-spacing:0;line-height:1.4;color:var(--on-dark-2);margin-top:12px;opacity:0;transition:opacity .5s .1s}
+.batt small.on{opacity:1}
+.batt.grande{font-size:clamp(42px,6.2vw,84px);font-weight:800;color:#fff}.batt.grande.b0{color:var(--sun)}
+@media (min-width: 1061px){
+  .tre-d .slide:first-child .lead{max-width:420px}
+  .tre-d .slide-voce{align-items:stretch}
+  .tre-d .slide-voce .slide-txt{display:flex;flex-direction:column;align-items:flex-start;flex-basis:100%}
+  .tre-d .slide-voce .slide-art{display:none}
+  .tre-d .slide-voce h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tre-d .slide-voce .lead{margin-top:auto;max-width:400px}
+  .tre-d .slide-voce .lead+.btns{margin-top:20px}
+}
+@media (max-width: 1060px){
+  .batt{font-size:clamp(25px,4.6vw,46px);letter-spacing:-1px}.batt.b0{left:16px;top:18px}.batt.b1{right:16px;bottom:76px}
+  .batt small{font-size:14px;margin-top:6px}.batt.grande{display:none}
+}
+
 /* Misure dello schermo */
 @media (max-width: 1080px){.who-grid,.prof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width: 1000px){.trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -226,7 +254,7 @@
 @media (max-width: 560px){.who-grid,.prof-grid{grid-template-columns:1fr}}
 @media (max-width: 520px){.trust-grid{grid-template-columns:1fr}}
 @media (max-width: 420px){.values{grid-template-columns:1fr}}
-/* Cinque schede: su schermi medi stanno tutte su una riga, i comandi vanno sotto */
+/* Sette schede: su schermi medi stanno tutte su una riga, i comandi vanno sotto */
 @media (max-width: 1240px){.tabs{flex-basis:100%}.tab{flex:1 1 0;min-width:0}.tab-t{font-size:13px}}
 @media (max-width: 640px){
   .hero-pad{padding:36px 16px 24px}
@@ -234,7 +262,7 @@
   .s3-chat{left:0;width:72%}
   .s3-reply{left:0;width:84%}
   .tab-l{display:none}
-  .tab{flex:1 1 0;min-width:44px}
+  .tabs{gap:4px}
 }
 </style>
 </head>
@@ -500,25 +528,27 @@
 
 <main id="contenuto">
 
-<!-- In evidenza: cinque scene -->
-<section class="hero" id="hero" aria-label="In evidenza" aria-roledescription="carousel">
+<!-- In evidenza: sette scene -->
+<section class="hero" id="hero" style="--durata:12s" aria-label="In evidenza" aria-roledescription="carousel" data-natale="2026-12-01/2027-01-06" data-hero3d="citta,punti:1,punti:2,punti:3,punti:4,punti:5,voce">
   <div class="hero-dots" aria-hidden="true"></div>
   <div class="glow glow-b drift" aria-hidden="true"></div>
   <div class="glow glow-s drift2" aria-hidden="true"></div>
+  <!-- Scene 3D (assets/hero3d/): se il browser non le regge restano i disegni qui sotto -->
+  <div class="palco" aria-hidden="true"></div>
 
   <div class="hero-pad">
     <div class="slides" id="scene" aria-live="off">
 
-      <!-- Scena 1 · Connettività -->
-      <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 di 5: Connettività">
+      <!-- Scena 1 · Idealogy: la città che si accende -->
+      <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 di 7: Idealogy">
         <div class="slide-txt">
-          <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>01 · CONNETTIVITÀ IN FIBRA</p>
-          <h1 class="h-hero" id="hero-title"><span class="in d1">Connessi.</span><span class="in d2"><span class="shine">Sempre.</span></span></h1>
+          <p class="kicker in d0" id="prima-etichetta"><span class="pulse live" aria-hidden="true"></span><span>01 · IDEALOGY, AREZZO</span></p>
+          <h1 class="h-hero" id="hero-title"><span class="in d1">Connessi.</span><span class="in d2"><span class="shine" data-accendi>Sempre.</span></span></h1>
           <p class="for in d3">Per <span class="sr">aziende, studi professionali, negozi e privati</span><span class="rot" aria-hidden="true"><span class="rot-track"><span>aziende</span><span>studi professionali</span><span>negozi e retail</span><span>privati e condomini</span><span>aziende</span></span></span></p>
-          <p class="lead in d4">Fibra FTTH fino a 10 Gbit/s, FTTC, FTTO e GBE simmetriche con banda minima garantita, telefonia VoIP, cloud e servizi web da un unico operatore.</p>
+          <p class="lead in d4">Fibra, telefonia, centralino, cloud e servizi web da un unico operatore. Siamo ad Arezzo e lavoriamo in tutta Italia.</p>
           <div class="btns in d5">
             <a href="#verifica" class="cta btn btn-sun">Verifica la copertura →</a>
-            <a href="connettivita-fibra/" class="btn btn-ghost">Connettività aziendale</a>
+            <a href="contatti/#modulo" class="btn btn-ghost">Chiedi un preventivo</a>
           </div>
         </div>
         <div class="slide-art in pop">
@@ -566,10 +596,40 @@
         </div>
       </div>
 
-      <!-- Scena 2 · Telefonia VoIP -->
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 di 5: Telefonia VoIP">
+<script>
+/* Versione di Natale della prima scena: vale solo tra le due date di data-natale (ora italiana), poi sparisce da sola.
+   Per vederla in ogni momento: ?natale nell'indirizzo; ?natale=anno per gli auguri di fine anno; ?natale=no per la città normale. */
+(()=>{
+  const h=document.getElementById('hero'), [da,a]=h.dataset.natale.split('/'), prova=new URLSearchParams(location.search).get('natale');
+  const oggi=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
+  if(prova==='no'||(prova===null&&(oggi<da||oggi>a))) return;
+  const anno=prova===null?oggi>da.slice(0,4)+'-12-26':prova==='anno';
+  h.dataset.auguri=anno?'Buon '+a.slice(0,4):'Buon Natale';
+  document.querySelector('#prima-etichetta span:last-child').textContent=h.dataset.auguri.toUpperCase()+' DA IDEALOGY';
+})();
+</script>
+
+      <!-- Scena 2 · Connettività in fibra -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 di 7: Connettività in fibra">
         <div class="slide-txt">
-          <p class="kicker kicker-b in d0"><span class="pulse live-b" aria-hidden="true"></span>02 · TELEFONIA VOIP</p>
+          <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>02 · CONNETTIVITÀ IN FIBRA</p>
+          <h2 class="h-slide"><span class="in d1">Fibra veloce,</span><span class="in d2">banda <span class="shine">garantita.</span></span></h2>
+          <p class="lead in d3">FTTH fino a 10 Gbit/s, FTTC, FTTO e GBE simmetriche con banda minima garantita e 4 IP statici. Per una sede sola o per tutte le sedi della tua azienda.</p>
+          <ul class="chips in d4">
+            <li>Fino a 10 Gbit/s</li><li>Banda minima garantita</li><li>4 IP statici</li><li>Monitoraggio 24/7</li>
+          </ul>
+          <div class="btns in d5">
+            <a href="#verifica" class="cta btn btn-sun">Verifica la copertura →</a>
+            <a href="connettivita-fibra/" class="btn btn-ghost">Connettività aziendale</a>
+          </div>
+        </div>
+        <div class="slide-art foto in pop"><img src="assets/hero3d/fibra.webp" width="1160" height="1000" loading="lazy" alt="L’Italia fatta di punti di luce, con le linee in fibra che partono da Arezzo"></div>
+      </div>
+
+      <!-- Scena 3 · Telefonia VoIP -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 di 7: Telefonia VoIP">
+        <div class="slide-txt">
+          <p class="kicker kicker-b in d0"><span class="pulse live-b" aria-hidden="true"></span>03 · TELEFONIA VOIP</p>
           <h2 class="h-slide"><span class="in d1">Chiamate chiare,</span><span class="in d2">numeri <span class="shine-b">tuoi.</span></span></h2>
           <p class="lead in d3">Linee VoIP in HD con i numeri che hai già, anche da ISDN. Numeri verdi, selezione passante, fax virtuale e telefoni configurati da noi. Flat o a consumo, come preferisci.</p>
           <ul class="chips in d4">
@@ -610,10 +670,10 @@
         </div>
       </div>
 
-      <!-- Scena 3 · Centralino -->
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 di 5: Centralino in cloud">
+      <!-- Scena 4 · Centralino -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 di 7: Centralino in cloud">
         <div class="slide-txt">
-          <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>03 · CENTRALINO IN CLOUD</p>
+          <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>04 · CENTRALINO IN CLOUD</p>
           <h2 class="h-slide"><span class="in d1">Il centralino</span><span class="in d2">che vive <span class="shine">nel cloud.</span></span></h2>
           <p class="lead in d3">Idealogy PBX: chiamate, chat e collaborazione in un'unica piattaforma, su qualsiasi dispositivo. Nessun apparato da gestire in sede, costi legati solo agli interni attivi.</p>
           <ul class="chips in d4">
@@ -660,10 +720,10 @@
         </div>
       </div>
 
-      <!-- Scena 4 · Intelligenza artificiale -->
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 di 5: Intelligenza artificiale">
+      <!-- Scena 5 · Intelligenza artificiale -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="5 di 7: Intelligenza artificiale">
         <div class="slide-txt">
-          <p class="kicker kicker-b in d0"><span class="pulse live-b" aria-hidden="true"></span>04 · INTELLIGENZA ARTIFICIALE</p>
+          <p class="kicker kicker-b in d0"><span class="pulse live-b" aria-hidden="true"></span>05 · INTELLIGENZA ARTIFICIALE</p>
           <h2 class="h-slide"><span class="in d1">Dalla voce</span><span class="in d2">al <span class="shine-b">significato.</span></span></h2>
           <p class="lead in d3">Idealogy<strong>logòs</strong> ascolta e comprende ogni conversazione, risponde a ogni ora e passa la chiamata al collega giusto con un riassunto, integrato con il centralino Idealogy PBX.</p>
           <ul class="chips in d4">
@@ -714,10 +774,10 @@
         </div>
       </div>
 
-      <!-- Scena 5 · Datacenter e cloud -->
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="5 di 5: Datacenter e cloud">
+      <!-- Scena 6 · Datacenter e cloud -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="6 di 7: Datacenter e cloud">
         <div class="slide-txt">
-          <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>05 · DATACENTER E CLOUD</p>
+          <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>06 · DATACENTER E CLOUD</p>
           <h2 class="h-slide"><span class="in d1">Server al sicuro,</span><span class="in d2"><span class="shine">in Italia.</span></span></h2>
           <p class="lead in d3">Server virtuali, backup con ripartenza in caso di guasto e housing per i tuoi server, nel datacenter Idealogy: alimentazione e rete ridondate, sicurezza fisica e monitoraggio 24/7.</p>
           <ul class="chips in d4">
@@ -761,16 +821,32 @@
         </div>
       </div>
 
+      <!-- Scena 7 · Una telefonata: con il 3D le frasi compaiono sulla linea, parola per parola -->
+      <div class="slide slide-voce" role="group" aria-roledescription="slide" aria-label="7 di 7: Una telefonata">
+        <div class="slide-txt">
+          <p class="kicker kicker-b in d0"><span class="pulse live-b" aria-hidden="true"></span>07 · UNA TELEFONATA</p>
+          <h2 class="h-slide"><span class="in d1">Le parole sono tue.</span><span class="in d2">La linea è <span class="shine-b">nostra.</span></span></h2>
+          <p class="lead in d3">Voce in HD, con i numeri che hai già. Per aziende, studi e negozi, in tutta Italia.</p>
+          <div class="btns in d5">
+            <a href="telefonia-voip/" class="cta btn btn-blue">Scopri la telefonia VoIP →</a>
+            <a href="contatti/#modulo" class="btn btn-ghost">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <div class="slide-art foto in pop"><img src="assets/hero3d/voce.webp" width="1160" height="1000" loading="lazy" alt="Due voci che viaggiano sulla stessa linea"></div>
+      </div>
+
     </div>
 
     <!-- Comandi delle scene -->
     <div class="hero-ctl">
       <div class="tabs">
-        <button type="button" class="tab on" aria-current="true" aria-label="Mostra Connettività in fibra"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">01</span> <span class="tab-l">Connettività in fibra</span></span></button>
-        <button type="button" class="tab" aria-current="false" aria-label="Mostra Telefonia VoIP"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">02</span> <span class="tab-l">Telefonia VoIP</span></span></button>
-        <button type="button" class="tab" aria-current="false" aria-label="Mostra Centralino in cloud"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">03</span> <span class="tab-l">Centralino in cloud</span></span></button>
-        <button type="button" class="tab" aria-current="false" aria-label="Mostra Intelligenza artificiale"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">04</span> <span class="tab-l">Intelligenza artificiale</span></span></button>
-        <button type="button" class="tab" aria-current="false" aria-label="Mostra Datacenter e cloud"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">05</span> <span class="tab-l">Datacenter e cloud</span></span></button>
+        <button type="button" class="tab on" aria-current="true" aria-label="Mostra Idealogy"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">01</span> <span class="tab-l">Idealogy</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Connettività in fibra"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">02</span> <span class="tab-l">Fibra</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Telefonia VoIP"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">03</span> <span class="tab-l">Telefonia</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Centralino in cloud"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">04</span> <span class="tab-l">Centralino</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Intelligenza artificiale"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">05</span> <span class="tab-l">Assistente IA</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Datacenter e cloud"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">06</span> <span class="tab-l">Datacenter</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Una telefonata"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">07</span> <span class="tab-l">La telefonata</span></span></button>
       </div>
       <div class="ctl">
         <button type="button" class="round" id="scena-prec" aria-label="Slide precedente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1025,18 +1101,22 @@
 
 <script src="assets/sito.js"></script>
 <script>
-/* In evidenza: una scena ogni 8 secondi; si ferma col pulsante pausa, col mouse sopra o con «Riduci movimento» */
+/* In evidenza: 12 secondi la città (18 a Natale), 9 i servizi, 16 e mezzo la telefonata; si ferma col pulsante pausa, col mouse sopra o con «Riduci movimento» */
 const hero=document.getElementById('hero');
 const scene=[...hero.querySelectorAll('.slide')];
+const durate=[hero.dataset.auguri?18000:12000,9000,9000,9000,9000,9000,16500];
 const schede=[...hero.querySelectorAll('.tab')];
 const pausa=document.getElementById('scena-pausa');
 const fermo=matchMedia('(prefers-reduced-motion: reduce)');
 let ora=0, trascorso=0, inPausa=false, sopra=false;
+hero.style.setProperty('--durata',durate[0]+'ms');
 function vai(n){
   ora=(n+scene.length)%scene.length; trascorso=0;
   scene.forEach((s,k)=>s.classList.toggle('on',k===ora));
   schede.forEach((t,k)=>{ t.classList.toggle('on',k===ora); t.setAttribute('aria-current',k===ora); });
   // la barra riparte da capo anche se si sceglie la scena già aperta
+  hero.style.setProperty('--durata',durate[ora]+'ms');
+  hero.dispatchEvent(new CustomEvent('scena',{detail:ora}));
   const f=schede[ora].querySelector('.fill'); f.style.animation='none'; void f.offsetWidth; f.style.animation='';
 }
 function aggiornaPausa(){
@@ -1055,8 +1135,9 @@ hero.addEventListener('mouseleave',()=>{ sopra=false; aggiornaPausa(); });
 setInterval(()=>{
   if(fermo.matches||inPausa||sopra) return;
   trascorso+=250;
-  if(trascorso>=8000) vai(ora+1);
+  if(trascorso>=durate[ora]) vai(ora+1);
 },250);
 </script>
+<script src="assets/hero3d/regia.js"></script>
 </body>
 </html>

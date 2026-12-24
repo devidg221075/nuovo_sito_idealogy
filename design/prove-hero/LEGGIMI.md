@@ -1,6 +1,6 @@
 # Tre prove di hero
 
-Prove per la parte alta della home. **La hero attuale in `index.html` non è stata toccata** e questa cartella non va online: `prepara-ftp.py` copia solo i file del sito.
+Prove per la parte alta della home, fatte prima di toccare il sito. **Le tre idee sono state approvate e ora sono nella home**: le scene vere stanno in `assets/hero3d/`. Questa cartella resta come archivio e non va online: `prepara-ftp.py` copia solo i file del sito.
 
 Per vederle: apri `prove-hero.html` con un doppio clic. È un file unico, funziona anche senza connessione.
 

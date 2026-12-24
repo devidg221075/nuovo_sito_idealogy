@@ -20,6 +20,8 @@
 ## Stile
 
 - Colori, caratteri, forme e componenti sono descritti in `DESIGN.md`; la tavola grafica è in `design/tavola-grafica.html` (con lo screenshot `design/tavola-grafica.png`). Leggili prima di toccare l'aspetto del sito.
+- **Home, sette slide in 3D** (`data-hero3d` sulla sezione `#hero`, una scena per slide nello stesso ordine): 1 città, 2 fibra, 3 telefonia, 4 centralino, 5 intelligenza artificiale, 6 datacenter (dalla 2 alla 6 sono i «punti di luce», `punti:1`-`punti:5`), 7 una telefonata. Se aggiungi o togli una slide aggiorna anche schede, `durate`, etichette «n di 7» e `data-hero3d`. I disegni dentro `.slide-art` restano: li vede chi non ha il 3D.
+- **Versione di Natale** della città: date in `data-natale` (inizio/fine, comprese). Fuori da quelle date `natale.js` non viene nemmeno caricato. Per provarla: `?natale`, `?natale=anno`, `?natale=no`. Per provare il 3D su un computer senza scheda grafica: `?3d`.
 - Colori sempre con le variabili di `assets/sito.css` (`var(--sun)`), mai con il codice. Se cambi un colore, un raggio o un componente, aggiorna anche `DESIGN.md` e rigenera lo screenshot della tavola.
 
 ## Come comunicare con l'utente

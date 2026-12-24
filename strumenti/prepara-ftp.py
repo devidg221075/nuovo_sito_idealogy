@@ -124,6 +124,7 @@ def main():
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
+    shutil.copytree(RADICE / 'assets' / 'hero3d', USCITA / 'assets' / 'hero3d')
     shutil.copy(RADICE / 'invia.php', USCITA / 'invia.php')
     shutil.copytree(RADICE / 'lib', USCITA / 'lib')
     sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto')
@@ -134,6 +135,8 @@ def main():
             shutil.copy(stile, dest)
 
     v_css, v_js = versione(USCITA / 'assets' / 'sito.css'), versione(USCITA / 'assets' / 'sito.js')
+    # Testata 3D: un numero solo per motore e scene, che regia.js riusa per caricare gli altri file
+    v_3d = hashlib.sha256(b''.join(f.read_bytes() for f in sorted((USCITA / 'assets' / 'hero3d').glob('*.js')))).hexdigest()[:8]
     pagine = [RADICE / 'index.html'] + sorted(p for p in RADICE.glob('*/index.html') if USCITA not in p.parents)
     for sezione in sezioni:
         pagine.extend(sorted((RADICE / sezione).glob('*/index.html')))
@@ -141,6 +144,7 @@ def main():
         html = pagina.read_text(encoding='utf-8')
         html = re.sub(r'(assets/sito\.css)"', r'\1?v=' + v_css + '"', html)
         html = re.sub(r'(assets/sito\.js)"', r'\1?v=' + v_js + '"', html)
+        html = re.sub(r'(assets/hero3d/regia\.js)"', r'\1?v=' + v_3d + '"', html)
         # indirizzi completi (pagina ufficiale, condivisioni, dati per Google): nella cartella del sito sul server
         html = html.replace(DOMINIO + '/', DOMINIO + BASE)
         if PROVA:

@@ -26,6 +26,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `assets/fonts/` | Font Poppins (300–800) serviti dal sito, con la licenza `OFL.txt` |
 | `assets/logo-idealogy.svg`, `logo-idealogy-breve.svg` | Logo ufficiale in negativo (bianco e giallo, per fondo scuro): completo e senza sottotitolo (telefono e schermi medi) |
 | `assets/condivisione.jpg` | Immagine per le condivisioni (WhatsApp, LinkedIn, Facebook), 1200×630, uguale per tutte le pagine. Nelle pagine l'indirizzo è `https://www.idealogy.it/assets/…`: `prepara-ftp.py` lo adatta alla cartella sul server |
+| `assets/hero3d/` | Testata 3D della home: `motore.js` (motore WebGL2 senza librerie), `regia.js` (segue il carosello), una scena per file (`citta.js`, `punti.js`, `voce.js`), `natale.js` (versione di Natale della città) e due immagini di riserva per chi non ha il 3D |
 | `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icona del sito (scheda del browser, schermata Home del telefono) |
 | `invia.php` | Invio dei moduli per e-mail |
 | `strumenti/aggiorna-menu.py` | Copia menù e piede della home in tutte le altre pagine |

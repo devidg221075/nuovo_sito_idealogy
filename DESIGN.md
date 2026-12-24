@@ -40,6 +40,7 @@ colors:
   ok-ink: "#165A2E"
   ok-soft: "#DDF3E4"
   req: "#B42318"
+  natale: "#B3121D"   # solo versione di Natale della home, dal 1° dicembre al 6 gennaio
 typography:
   fontFamily: "Poppins, system-ui, sans-serif"
   fontFiles: "assets/fonts/ (woff2 300-800, serviti dal sito, nessuna chiamata a Google)"
@@ -286,6 +287,12 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 ### Titoletto con i pallini
 - `●●●` gialli + testo in MAIUSCOLO 13px peso 700, blu link su chiaro e giallo su scuro (`.eyebrow`).
 - Variante a pillola con bordo (`.kicker`): sulle testate, con il pallino che pulsa.
+
+### Testata 3D della home
+- **Dove:** `assets/hero3d/`. Sette slide: la città che si accende, i cinque servizi fatti di punti di luce, una telefonata. Il testo sta a sinistra, la scena riempie tutta la testata dietro; sotto 1060px la scena sta sopra al testo.
+- **Colori:** solo blu notte, blu vivo, blu chiaro, giallo e bianco, con bagliore sulle parti luminose. I valori sono scritti nelle scene in formato WebGL e corrispondono alle variabili di `assets/sito.css`.
+- **Natale:** il rosso `--natale` `#B3121D` esiste solo per questa versione (etichetta della prima slide, slitta, luci), sempre insieme all'oro. Fuori dalle date di `data-natale` non si usa.
+- **Movimento ridotto:** la scena resta ferma sul fotogramma finale. Senza scheda grafica restano i disegni SVG.
 
 ### Testata delle pagine
 - Fondo blu notte con griglia di puntini ogni 28px e un alone blu in alto a destra.
