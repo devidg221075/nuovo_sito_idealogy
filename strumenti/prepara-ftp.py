@@ -149,6 +149,11 @@ def main():
         html = re.sub(r'(assets/sito\.css)"', r'\1?v=' + v_css + '"', html)
         html = re.sub(r'(assets/sito\.js)"', r'\1?v=' + v_js + '"', html)
         html = re.sub(r'(assets/hero3d/regia\.js)"', r'\1?v=' + v_3d + '"', html)
+        # fogli di stile delle sezioni (Suite, Wiki…): numero di versione anche per loro, dal contenuto del file
+        def css_sezione(m):
+            file = (pagina.parent / m.group(1)).resolve()
+            return f'href="{m.group(1)}?v={versione(file)}"' if file.is_file() else m.group(0)
+        html = re.sub(r'href="((?!https?:)[^"?]+(?<!assets/sito)\.css)(?:\?v=[^"]*)?"', css_sezione, html)
         # indirizzi completi (pagina ufficiale, condivisioni, dati per Google): nella cartella del sito sul server
         html = html.replace(DOMINIO + '/', DOMINIO + BASE)
         if PROVA:

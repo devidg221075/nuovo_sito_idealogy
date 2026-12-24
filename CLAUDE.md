@@ -11,17 +11,25 @@
 - Il menù è **uguale in tutte le pagine**: barra dei contatti in alto, menù principale (con «Servizi» a tendina), menù a cassetto per telefono e tablet, piede.
 - Il menù si modifica **solo nella home** (`index.html`), poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le pagine. Quando si aggiunge, si toglie o si rinomina una pagina, si aggiorna il menù così, nello stesso commit.
 - In ogni pagina la voce della pagina aperta è evidenziata (`aria-current="page"`).
+- «Scrivi» apre la finestra (`id="apri-contatti"`) solo nelle pagine che contengono `.modal-wrap#contatti`: ci pensa lo strumento. Dopo ogni modifica al menù provare il clic su «Scrivi» in una pagina di ogni sezione.
 
 ## Testata di ogni pagina
 
-- **Ogni pagina** ha una testata animata come la home: testo a sinistra (etichetta, titolo, frase, pulsanti) e a destra un'illustrazione animata **sul tema della pagina**, con schede che galleggiano. Classi comuni in `assets/sito.css` (`pg-hero`, `pg-split`, `pg-art`, `float`, `pg-card` e le animazioni); posizione delle schede nel `<style>` della pagina.
+- **Ogni pagina** ha una testata animata come la home: testo a sinistra (etichetta, titolo, frase, pulsanti) e a destra una **scena 3D sul tema della pagina**. La sezione ha `data-hero3d="pagine/nome"`, un `<div class="palco"></div>` e la scena in `assets/hero3d/pagine/nome.js`, fatta con le forme di `officina.js` e gli oggetti di `pezzi.js`.
+- Sotto la scena resta il disegno animato con le schede che galleggiano: lo vede chi non ha il 3D. Classi comuni in `assets/sito.css` (`pg-hero`, `pg-split`, `pg-art`, `float`, `pg-card` e le animazioni); posizione delle schede nel `<style>` della pagina.
 - Le schede non coprono le parti importanti del disegno; sotto i 640 px restano nascoste. Con «Riduci movimento» le animazioni si fermano e il testo resta visibile.
 
 ## Stile
 
 - Colori, caratteri, forme e componenti sono descritti in `DESIGN.md`; la tavola grafica è in `design/tavola-grafica.html` (con lo screenshot `design/tavola-grafica.png`). Leggili prima di toccare l'aspetto del sito.
 - **Home, sette slide in 3D** (`data-hero3d` sulla sezione `#hero`, una scena per slide nello stesso ordine): 1 città, 2 fibra, 3 telefonia, 4 centralino, 5 intelligenza artificiale, 6 datacenter (dalla 2 alla 6 sono i «punti di luce», `punti:1`-`punti:5`), 7 una telefonata. Se aggiungi o togli una slide aggiorna anche schede, `durate`, etichette «n di 7» e `data-hero3d`. I disegni dentro `.slide-art` restano: li vede chi non ha il 3D.
-- **Versione di Natale** della città: date in `data-natale` (inizio/fine, comprese). Fuori da quelle date `natale.js` non viene nemmeno caricato. Per provarla: `?natale`, `?natale=anno`, `?natale=no`. Per provare il 3D su un computer senza scheda grafica: `?3d`.
+- **La città segue il calendario** (script sotto la prima slide in `index.html`, ora italiana). Natale: date in `data-natale` (mese-giorno, comprese, ogni anno), file `natale.js`. Negli altri giorni `stagioni.js`: inverno, primavera dal 21/3, estate dal 21/6, autunno dal 23/9. Si carica solo il file che serve. Per provare: `?natale`, `?natale=anno`, `?natale=no`, `?stagione=primavera|estate|autunno|inverno|no`. Per provare il 3D su un computer senza scheda grafica: `?3d`.
+
+## Prezzi
+
+- Sul sito, per ora, **nessun prezzo**: ovunque «su richiesta». Il repository è pubblico: le cifre non vanno scritte in nessun file, commit o PR finché l'utente non decide di pubblicarle.
+
+## Colori del sito
 - Colori sempre con le variabili di `assets/sito.css` (`var(--sun)`), mai con il codice. Se cambi un colore, un raggio o un componente, aggiorna anche `DESIGN.md` e rigenera lo screenshot della tavola.
 
 ## Come comunicare con l'utente

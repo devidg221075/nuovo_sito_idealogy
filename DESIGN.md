@@ -9,7 +9,7 @@ source:
   - wiki/wiki.css
   - soluzioni-su-progetto/progetto.css
   - lib/email-moduli.php
-generatedAt: "2026-12-09"
+generatedAt: "2026-12-24"
 colors:
   navy: "#0B1130"
   navy-2: "#1A2350"
@@ -292,11 +292,14 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Dove:** `assets/hero3d/`. Sette slide: la città che si accende, i cinque servizi fatti di punti di luce, una telefonata. Il testo sta a sinistra, la scena riempie tutta la testata dietro; sotto 1060px la scena sta sopra al testo.
 - **Colori:** solo blu notte, blu vivo, blu chiaro, giallo e bianco, con bagliore sulle parti luminose. I valori sono scritti nelle scene in formato WebGL e corrispondono alle variabili di `assets/sito.css`.
 - **Natale:** il rosso `--natale` `#B3121D` esiste solo per questa versione (etichetta della prima slide, slitta, luci), sempre insieme all'oro. Fuori dalle date di `data-natale` non si usa.
+- **Stagioni:** negli altri giorni la città cambia con il calendario (`stagioni.js`). Ogni stagione ha un suo cielo e pochi elementi riconoscibili: primavera viola-rosa con alberi in fiore, papaveri e rondini; estate arancio con girasoli, lucciole e mongolfiere con il simbolo Idealogy; autunno ramato con foglie, stormo e luna grande; inverno blu con neve, luna piena, camini e pupazzo di neve. Finestre gialle, fibra e archi di luce restano **sempre uguali**: sono il marchio. Questi colori valgono solo dentro la scena, mai per testi, pulsanti o schede.
 - **Movimento ridotto:** la scena resta ferma sul fotogramma finale. Senza scheda grafica restano i disegni SVG.
 
 ### Testata delle pagine
 - Fondo blu notte con griglia di puntini ogni 28px e un alone blu in alto a destra.
-- Titoletto a pillola, titolo grande, introduzione 19px, pulsanti; a destra un'illustrazione SVG animata con 1-3 schede bianche che galleggiano (`.float`, `.pg-card`).
+- Titoletto a pillola, titolo grande, introduzione 19px, pulsanti; a destra una **scena 3D animata** diversa per ogni pagina (`assets/hero3d/pagine/`), che occupa tutta la colonna. Sul telefono sta sopra al testo.
+- **Stile delle scene:** oggetti morbidi e tondeggianti, materiale opaco, colori del marchio (blu notte, blu vivo, blu chiaro, giallo, bianco), una sola cosa protagonista, luce calda gialla per ciò che «funziona» e fili di luce per i collegamenti. Entrata in circa 2 secondi, poi un movimento lento e continuo.
+- **Riserva:** senza scheda grafica resta l'illustrazione SVG animata con 1-3 schede bianche che galleggiano (`.float`, `.pg-card`).
 
 ### Menù e piede
 - Barra gialla dei contatti in alto, poi menù blu notte con logo, voci a pillola e pulsante giallo «Scrivici».
@@ -310,7 +313,10 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - Banner del consenso: scheda bianca in basso, angoli 20px, tre pulsanti a pillola con bordo blu notte (`.cs-b`).
 
 ### Email dei moduli
-- `lib/email-moduli.php` usa gli stessi colori: testata blu notte con logo, dettagli giallo, fondo `#F4F5F9`, bordi `#E3E6F0`, link `#2F5BE0`.
+- `lib/email-moduli.php` usa gli stessi colori: testata blu notte con logo, dettagli giallo, fondo `#F4F5F9`, bordi `#E3E6F0`, link `#2F5BE0`. Ogni modulo ha la sua immagine in testa (`assets/email/`, si rifanno da `design/email/`).
+
+### Controllo «sei una persona»
+- Riquadro sopra il pulsante d'invio dei moduli (`.umano`): un tocco, tre stati (da toccare; sta controllando, con i pallini del simbolo che si accendono; fatto, blu notte con testo bianco). Mai immagini da riconoscere.
 
 ## Icone
 

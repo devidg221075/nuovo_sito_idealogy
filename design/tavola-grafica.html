@@ -317,8 +317,8 @@ body{background:var(--bg)}
 <!-- TESTATA -->
 <section class="tv-sec">
   <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>TESTATA DELLE PAGINE</p>
-  <h2 class="tv-h">Blu notte, puntini, illustrazione che si muove</h2>
-  <p class="tv-p">Ogni pagina si apre così: titoletto a pillola, titolo grande, introduzione, pulsanti, e a destra un'illustrazione animata con schede che galleggiano. Con «meno movimento» tutto resta fermo.</p>
+  <h2 class="tv-h">Blu notte, puntini, scena 3D che si muove</h2>
+  <p class="tv-p">Ogni pagina si apre così: titoletto a pillola, titolo grande, introduzione, pulsanti, e a destra una scena 3D sul tema della pagina. Con «meno movimento» tutto resta fermo; senza scheda grafica resta il disegno animato con le schede che galleggiano (qui sotto).</p>
   <div class="mini pg-hero" style="margin-top:24px">
     <div class="pg-hero-in">
       <p class="kicker"><span class="pulse" aria-hidden="true"></span>CONTATTI</p>
@@ -328,7 +328,7 @@ body{background:var(--bg)}
     </div>
     <div class="float" aria-hidden="true">
       <span class="float-ico bg-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <span class="float-txt"><strong>Risposta entro</strong><span>un giorno lavorativo</span></span>
+      <span class="float-txt"><strong>Risposta entro</strong><span>5 giorni lavorativi</span></span>
     </div>
     <div class="pg-card" aria-hidden="true">
       <p class="card-k">LINEA ATTIVA</p>
@@ -337,6 +337,17 @@ body{background:var(--bg)}
       <span class="prog"><i></i></span>
     </div>
   </div>
+</section>
+
+<!-- SCENE 3D -->
+<section class="tv-sec">
+  <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>SCENE 3D</p>
+  <h2 class="tv-h">Una scena diversa per ognuna delle 43 pagine</h2>
+  <p class="tv-p">Oggetti morbidi, colori del marchio, una sola cosa protagonista. La luce gialla segna ciò che funziona, i fili di luce i collegamenti.</p>
+  <img src="testate-3d.jpg" alt="Le 43 scene 3D delle pagine interne" style="display:block;width:100%;border-radius:20px;margin-top:24px">
+  <h2 class="tv-h" style="margin-top:56px">La città della home cambia con le stagioni</h2>
+  <p class="tv-p">Cambiano cielo, campi e tetti. Finestre, fibra e archi di luce restano sempre uguali: sono il marchio. Dal 1° dicembre al 6 gennaio c'è la versione di Natale.</p>
+  <img src="stagioni.jpg" alt="La città in primavera, estate, autunno e inverno" style="display:block;width:100%;border-radius:20px;margin-top:24px">
 </section>
 
 <!-- FASCIA FINALE -->
@@ -369,6 +380,7 @@ body{background:var(--bg)}
         <tr><td>Entrate</td><td>salgono e compaiono, .9s, <code>cubic-bezier(.2,.7,.2,1)</code></td></tr>
         <tr><td>Passaggio del mouse</td><td>si alza di 1–2px in .2s</td></tr>
         <tr><td>Tendine</td><td>.22s <code>ease-out</code></td></tr>
+        <tr><td>Scene 3D</td><td>entrata in circa 2s, poi movimento lento e continuo</td></tr>
         <tr><td>Illustrazioni</td><td>cicli continui <code>ease-in-out</code></td></tr>
         <tr><td>Meno movimento</td><td>tutto fermo e già visibile</td></tr>
       </table>
@@ -376,7 +388,7 @@ body{background:var(--bg)}
   </div>
 </section>
 
-<p class="tv-foot">Tavola generata dal CSS del sito il 9 dicembre 2026 · descrizione completa e differenze note in <code>DESIGN.md</code> · questa pagina non va online (non è tra i file copiati da <code>strumenti/prepara-ftp.py</code>).</p>
+<p class="tv-foot">Tavola generata dal CSS del sito il 24 dicembre 2026 · descrizione completa e differenze note in <code>DESIGN.md</code> · questa pagina non va online (non è tra i file copiati da <code>strumenti/prepara-ftp.py</code>).</p>
 </main>
 </body>
 </html>
