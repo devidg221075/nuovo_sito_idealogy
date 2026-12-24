@@ -25,7 +25,7 @@ HERO.pezzi = o => {
     const a = largo(titolo, F(700, 38)), b = sotto ? largo(sotto, F(500, 31)) + (vivo ? 28 : 0) : 0, L = w ? w * K : Math.ceil(Math.max(a, b)) + 172, H = 136;
     const n = lastra(L / K, H / K, .07, .13, '#EEF1FF', { r: .42 }), t = disegno(L, H, (x, W, h) => {
       x.fillStyle = tinta; x.beginPath(); x.arc(68, h / 2, 42, 0, 7); x.fill(); icona(x, ico, 68, h / 2, 46, segno, 2.4);
-      testo(x, titolo, 130, sotto ? h / 2 - 22 : h / 2, 38, 700, C.nero); if (sotto) { if (vivo) { x.fillStyle = C.verde; x.beginPath(); x.arc(139, h / 2 + 25, 8, 0, 7); x.fill(); } testo(x, sotto, 130 + (vivo ? 28 : 0), h / 2 + 24, 31, 500, vivo ? '#177D43' : '#4A5068'); }
+      testo(x, titolo, 130, sotto ? h / 2 - 22 : h / 2, 38, 700, C.nero); if (sotto) { if (vivo) { x.fillStyle = C.verde; x.beginPath(); x.arc(139, h / 2 + 25, 8, 0, 7); x.fill(); } testo(x, sotto, 130 + (vivo ? 28 : 0), h / 2 + 24, 31, 500, vivo ? '#126636' : '#343A56'); }
     }); n.tipo = 2; n.t = t; n.e = .18; n.s = s; n.larga = L / K; return n;
   };
   /* Foglietto con titoletto blu, frase su più righe e barra gialla */

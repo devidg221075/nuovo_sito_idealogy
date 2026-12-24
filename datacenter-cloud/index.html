@@ -88,6 +88,7 @@
 <link rel="preload" href="../assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/sito.css">
+<link rel="stylesheet" href="esplora.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -434,17 +435,33 @@
   </div>
 </section>
 
-<!-- Il datacenter -->
-<section class="dc" aria-labelledby="dc-title">
-  <div class="sec">
-    <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>IL DATACENTER IDEALOGY</p>
-    <h2 class="h-sec" id="dc-title">Costruito per non fermarsi.</h2>
-    <p class="sec-sub">Il datacenter Idealogy è in Italia.</p>
+<!-- Il datacenter: con il 3D è una sala da girare e toccare, senza 3D resta l'elenco -->
+<section class="dc" aria-labelledby="dc-title" data-datacenter>
+  <div class="sec dc-in">
+    <div class="dc-testi">
+      <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>IL DATACENTER IDEALOGY</p>
+      <h2 class="h-sec" id="dc-title">Costruito per non fermarsi.</h2>
+      <p class="sec-sub">Il datacenter Idealogy è in Italia.<span class="solo-3d"> Giralo e tocca i punti gialli per scoprire cosa fa ogni parte.</span></p>
+    </div>
+    <div class="dc-palco solo-3d">
+      <div class="dc-tre"></div>
+      <button type="button" class="dc-tutto" hidden>Torna a tutta la sala</button>
+      <p class="dc-nota">Ricostruzione illustrativa</p>
+    </div>
+    <div class="dc-scheda solo-3d">
+      <button type="button" class="dc-fr" data-passo="-1" aria-label="Parte precedente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div aria-live="polite"><p class="dc-scheda-n"></p><p class="dc-scheda-t"></p></div>
+      <button type="button" class="dc-fr" data-passo="1" aria-label="Parte successiva"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
     <ul class="dc-list">
-      <li><span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0B1130" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><h3>Alimentazione e rete ridondate</h3><p>Gruppi di continuità, generatori e più collegamenti in fibra: se un elemento si ferma, ne subentra un altro.</p></div></li>
-      <li><span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Sicurezza fisica</h3><p>Accessi controllati, videosorveglianza e antincendio.</p></div></li>
-      <li><span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><h3>Monitoraggio 24/7</h3><p>Server e servizi controllati in modo continuo, giorno e notte.</p></div></li>
-      <li><span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><h3>Dati in Italia e GDPR</h3><p>I tuoi dati restano in Italia, nel rispetto del GDPR.</p></div></li>
+      <li data-parte="iaas" class="solo-3d"><span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M18 10a5 5 0 0 0-9.7-1.5A4 4 0 1 0 7 18h11a4 4 0 0 0 0-8z"/></svg></span><div><h3>Server virtuali</h3><p>Dedicati alla tua azienda, per gestionale, file e applicazioni. Niente hardware da comprare.</p></div></li>
+      <li data-parte="backup" class="solo-3d"><span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/><path d="M12 8v4l3 2"/></svg></span><div><h3>Backup e disaster recovery</h3><p>Copie di sicurezza dei server in cloud: se un server si guasta, riparte in cloud e torni operativo.</p></div></li>
+      <li data-parte="housing" class="solo-3d"><span class="info-ico bg-navy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h8"/></svg></span><div><h3>Housing e colocation</h3><p>Il tuo server ospitato qui, con alimentazione, rete, sicurezza e controllo di un vero datacenter.</p></div></li>
+      <li data-parte="energia"><span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0B1130" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><h3>Alimentazione ridondata</h3><p>Gruppi di continuità e generatori: se un elemento si ferma, ne subentra un altro.</p></div></li>
+      <li data-parte="rete"><span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c6 0 5 12 11 12M4 18h5c2.5 0 3.700-2 4.600-4.300M20 6c-2.600 0-3.900 1.800-4.900 4"/></svg></span><div><h3>Rete ridondata</h3><p>Più collegamenti in fibra: se una linea si ferma, ne subentra un'altra.</p></div></li>
+      <li data-parte="sicurezza"><span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Sicurezza fisica</h3><p>Accessi controllati, videosorveglianza e antincendio.</p></div></li>
+      <li data-parte="controllo"><span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><h3>Monitoraggio 24/7</h3><p>Server e servizi controllati in modo continuo, giorno e notte.</p></div></li>
+      <li data-parte="dati"><span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><h3>Dati in Italia e GDPR</h3><p>I tuoi dati restano in Italia, nel rispetto del GDPR.</p></div></li>
     </ul>
   </div>
 </section>
@@ -605,5 +622,7 @@
 
 <script src="../assets/sito.js"></script>
 <script src="../assets/hero3d/regia.js"></script>
+<script src="../assets/hero3d/stanza.js"></script>
+<script src="esplora.js"></script>
 </body>
 </html>
