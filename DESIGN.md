@@ -306,6 +306,12 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Colori:** armadi blu, giallo per i punti da toccare e per la fibra, rosso solo per il guasto simulato, verde per quello che è ripartito.
 - **Testi:** in basso resta scritto «Ricostruzione illustrativa».
 
+### Il viaggio di una chiamata (Centralino in cloud)
+- **Dove:** `centralino-cloud/`, sezione «Il viaggio di una chiamata.». La scena resta ferma sullo schermo e lo scorrimento fa avanzare la telefonata: cliente, risponditore, coda, collega, report. Tornando indietro torna indietro anche la chiamata.
+- **Testi:** a sinistra le cinque tappe, grande solo quella in corso; sul telefono la tappa in corso sta in basso. Una riga gialla in fondo dice a che punto sei. «Salta il viaggio» porta alla sezione dopo.
+- **Colori:** giallo per il cliente e per la chiamata che si muove, verde per chi è libero, rosso per chi è occupato e per la chiamata da richiamare.
+- **Senza 3D o con movimento ridotto:** le cinque tappe scritte, una accanto all'altra sul computer.
+
 ### La sfera di Idealogylogòs (Intelligenza artificiale)
 - **Dove:** `intelligenza-artificiale/`, sezione «Fagli una domanda.». Conversazione a sinistra, sfera blu con i pallini gialli del marchio a destra; sul telefono la sfera sta sopra.
 - **Come si comporta:** ascolta mentre scrivi, i pallini girano mentre pensa, si muovono mentre risponde. Le domande pronte sono pillole blu; dopo ogni risposta ne arrivano altre tre.

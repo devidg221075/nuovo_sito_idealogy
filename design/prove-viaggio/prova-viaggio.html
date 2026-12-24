@@ -164,7 +164,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 /* Piede */
 .foot{background:var(--navy-deep);color:var(--on-dark);font-size:14px}
 .foot-grid{max-width:var(--wrap);margin:0 auto;padding:64px 24px 32px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
-.foot-logo img{display:block;height:40px;width:auto}
+.foot-logo img{display:block;max-width:100%;height:auto}
 .foot address{font-style:normal;margin-top:14px;line-height:1.8}
 .foot-h{margin:0 0 12px;color:#fff;font-weight:700}
 .foot ul{list-style:none;padding:0;margin:0;line-height:2.1}
@@ -173,6 +173,10 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .foot .w{color:#fff}
 .foot-bar{max-width:var(--wrap);margin:0 auto;padding:20px 24px 36px;border-top:1px solid var(--navy-line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px}
 .foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-fondi{max-width:var(--wrap);margin:0 auto;padding:0 24px 28px;display:flex;align-items:center;gap:14px 24px;font-size:13px;line-height:1.6}
+.foot-fondi a{flex:none;max-width:100%;background:#fff;border-radius:10px;overflow:hidden}
+.foot-fondi img{display:block;width:380px;max-width:100%;height:auto}
+.foot-fondi strong{color:#fff}
 
 /* Animazioni */
 @keyframes drop{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -186,6 +190,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 @media (min-width: 1101px) and (max-width: 1240px){.logo-img{height:36px}.hdr-wrap{column-gap:16px}.nav-a{padding:12px 12px}}
 @media (max-width: 1180px){.foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width: 760px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 760px){.foot-fondi{flex-direction:column;align-items:flex-start}}
 @media (max-width: 480px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width: 640px){
   .tb-tag{display:none}
@@ -499,6 +504,12 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .vg-tappe .n-sun{background:var(--sun);color:var(--navy)}.vg-tappe .n-blue{background:var(--blue);color:#fff}.vg-tappe .n-ok{background:var(--ok);color:#fff}
 .vg-tappe h3{font-size:20px;line-height:1.3;font-weight:700;margin:8px 0 4px}
 .vg-tappe p{color:var(--on-dark);font-size:16px}
+/* Senza 3D, sul computer: le cinque tappe una accanto all'altra */
+@media (min-width: 1061px){
+  .viaggio:not(.tre-d) .vg-titolo,.viaggio:not(.tre-d) .vg-tappe{max-width:none}
+  .viaggio:not(.tre-d) .vg-tappe{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:40px}
+  .viaggio:not(.tre-d) .vg-tappe li{flex-direction:column;gap:8px}
+}
 /* Con il 3D si vede bene solo la tappa in corso; le altre restano piccole, per capire a che punto sei */
 .tre-d .vg-tappe{gap:6px}
 .tre-d .vg-tappe li{opacity:.5;transition:opacity .35s}
@@ -514,6 +525,10 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .vg-scorri{display:none}
 .tre-d .vg-scorri{display:block;margin-top:26px;font-size:14px;font-weight:600;color:var(--sun);transition:opacity .4s}
 .tre-d .vg-scorri.via{opacity:0}
+/* Per chi ha fretta: porta subito alla sezione dopo */
+.vg-salta{display:none}
+.tre-d .vg-salta{display:flex;align-items:center;position:absolute;left:24px;bottom:14px;min-height:44px;font-size:14px;font-weight:600;color:#fff;pointer-events:auto}
+.tre-d .vg-salta:focus-visible{outline:3px solid var(--sun);outline-offset:0;border-radius:8px}
 .vg-barra{display:none}
 .tre-d .vg-barra{display:block;position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--navy-2)}
 .vg-barra i{display:block;height:100%;background:var(--sun);transform-origin:0 50%;transform:scaleX(0)}
@@ -524,7 +539,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
   .tre-d .vg-sopra{margin-bottom:4px;font-size:12px}
   .tre-d .vg-titolo{font-size:26px;max-width:none}
   /* Sul telefono: titolo in alto, scena in mezzo, in basso solo la tappa in corso */
-  .tre-d .vg-tappe{position:absolute;left:20px;right:20px;bottom:44px;margin:0;display:grid;max-width:560px}
+  .tre-d .vg-tappe{position:absolute;left:20px;right:20px;bottom:62px;margin:0;display:grid;max-width:560px}
   .tre-d .vg-tappe li{grid-area:1/1;opacity:0;align-self:end;visibility:hidden;transition:opacity .14s,visibility 0s .14s}
   .tre-d .vg-tappe li.on{visibility:visible;transition:opacity .3s .16s,visibility 0s .16s}
   .tre-d .vg-tappe li>div{grid-template-rows:auto 1fr;transition:none}
@@ -534,13 +549,24 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
   .tre-d .vg-tappe li p{opacity:1}
   .tre-d .vg-tappe li.on h3{font-size:22px}
   .tre-d .vg-tappe li.on p{padding-bottom:0}
-  .tre-d .vg-scorri{position:absolute;left:20px;bottom:14px;margin:0;font-size:13px}
+  .tre-d .vg-scorri{position:absolute;left:20px;bottom:21px;margin:0;font-size:13px}
+  .tre-d .vg-salta{left:auto;right:20px;bottom:10px;font-size:13px}
+}
+@media (max-width: 380px){.tre-d .vg-scorri,.tre-d .vg-salta{font-size:12px}}
+/* Telefono coricato: come sul computer, testo a sinistra e scena a destra */
+@media (max-width: 1060px) and (max-height: 500px) and (orientation: landscape){
+  .tre-d .vg-quadro::after{background:linear-gradient(90deg,rgba(11,17,48,.94) 28%,rgba(11,17,48,.55) 38%,rgba(11,17,48,0) 50%)}
+  .tre-d .vg-titolo{font-size:22px;max-width:270px}
+  .tre-d .vg-tappe{right:auto;width:300px}
+  .tre-d .vg-tappe .n{width:34px;height:34px;font-size:15px}
+  .tre-d .vg-tappe h3,.tre-d .vg-tappe li.on h3{font-size:18px}
+  .tre-d .vg-tappe p{font-size:14px;line-height:1.5}
 }
 </style>
 </head>
 <body>
 <main>
-<section class="viaggio" data-viaggio aria-labelledby="viaggio-title">
+<section class="viaggio" data-viaggio data-scena="pagine/viaggio" aria-labelledby="viaggio-title">
   <div class="vg-quadro">
     <div class="vg-palco"></div>
     <div class="vg-in">
@@ -961,10 +987,10 @@ HERO.pezzi = o => {
 
   /* Cartellino bianco con icona, titolo e una riga sotto, come quelli delle testate disegnate */
   o.targa = (titolo, sotto, { ico = 'ok', tinta = C.notte, segno = C.sole, vivo = false, w = 0, s = 1 } = {}) => {
-    const a = largo(titolo, F(700, 38)), b = sotto ? largo(sotto, F(500, 31)) + (vivo ? 28 : 0) : 0, L = w ? w * K : Math.ceil(Math.max(a, b)) + 172, H = 136;
+    const a = largo(titolo, F(700, 38)), b = sotto ? largo(sotto, F(600, 31)) + (vivo ? 28 : 0) : 0, L = w ? w * K : Math.ceil(Math.max(a, b)) + 172, H = 136;
     const n = lastra(L / K, H / K, .07, .13, '#EEF1FF', { r: .42 }), t = disegno(L, H, (x, W, h) => {
       x.fillStyle = tinta; x.beginPath(); x.arc(68, h / 2, 42, 0, 7); x.fill(); icona(x, ico, 68, h / 2, 46, segno, 2.4);
-      testo(x, titolo, 130, sotto ? h / 2 - 22 : h / 2, 38, 700, C.nero); if (sotto) { if (vivo) { x.fillStyle = C.verde; x.beginPath(); x.arc(139, h / 2 + 25, 8, 0, 7); x.fill(); } testo(x, sotto, 130 + (vivo ? 28 : 0), h / 2 + 24, 31, 500, vivo ? '#177D43' : '#4A5068'); }
+      testo(x, titolo, 130, sotto ? h / 2 - 22 : h / 2, 38, 700, C.nero); if (sotto) { if (vivo) { x.fillStyle = C.verde; x.beginPath(); x.arc(139, h / 2 + 25, 8, 0, 7); x.fill(); } testo(x, sotto, 130 + (vivo ? 28 : 0), h / 2 + 24, 31, 600, vivo ? '#0C4F29' : '#1D2342'); }
     }); n.tipo = 2; n.t = t; n.e = .18; n.s = s; n.larga = L / K; return n;
   };
   /* Foglietto con titoletto blu, frase su più righe e barra gialla */
@@ -1142,7 +1168,7 @@ HERO.scene.viaggio = gl => {
 };
 
 </script>
-<script>window.FILE3D = Object.fromEntries(['motore', 'officina', 'pezzi', '../../design/prove-viaggio/viaggio'].map(n => [n, Promise.resolve()]));</script>
+<script>window.FILE3D = Object.fromEntries(['motore', 'officina', 'pezzi', 'pagine/viaggio'].map(n => [n, Promise.resolve()]));</script>
 <script>
 /* Scene 3D dentro la pagina (non in testata): si caricano quando stai per arrivarci e si fermano quando non si vedono.
      STANZA.apri(riquadro, 'pagine/mappa', { ogni: s => {…}, segue: 0.7 }).then(s => …)
@@ -1193,14 +1219,22 @@ window.STANZA = (() => {
 'use strict';
 (() => {
   const s = document.querySelector('[data-viaggio]'); if (!s || !window.STANZA || STANZA.quieto) return;
-  const tappe = [...s.querySelectorAll('.vg-tappe li')], barra = s.querySelector('.vg-barra i'), scorri = s.querySelector('.vg-scorri'), soglie = [0, .165, .395, .605, .80], largo = matchMedia('(min-width: 1061px)'); let p = 0, ora = -1;
+  const tappe = [...s.querySelectorAll('.vg-tappe li')], barra = s.querySelector('.vg-barra i'), scorri = s.querySelector('.vg-scorri'), soglie = [0, .165, .395, .605, .80], largo = matchMedia('(min-width: 1061px), (orientation: landscape) and (max-height: 500px)'); let p = 0, ora = -1;
   const quanto = () => { const r = s.getBoundingClientRect(), h = s.querySelector('.vg-quadro').offsetHeight; return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - h))); };
-  STANZA.apri(s.querySelector('.vg-palco'), s.dataset.scena || '../../design/prove-viaggio/viaggio', { segue: .45, ogni: x => {
+  /* Con il 3D la sezione diventa molto più alta. Chi l'ha già passata non deve accorgersene; se il 3D si spegne a metà viaggio, si torna all'inizio della sezione */
+  const altezza = acceso => {
+    const radice = document.documentElement, r = s.getBoundingClientRect(), passata = r.top < 0 && r.bottom < innerHeight / 2;
+    radice.style.overflowAnchor = 'none'; s.classList.toggle('tre-d', acceso);
+    const y = passata ? s.getBoundingClientRect().bottom - r.bottom : !acceso && r.top < 0 ? s.getBoundingClientRect().top : 0;
+    if (y) scrollBy({ top: y, behavior: 'instant' });
+    requestAnimationFrame(() => requestAnimationFrame(() => { radice.style.overflowAnchor = ''; }));
+  };
+  STANZA.apri(s.querySelector('.vg-palco'), s.dataset.scena, { segue: .45, ogni: x => {
     x.v.quadro = largo.matches ? { x: .33, y: 0, w: .58, h: .86, libero: true } : { x: 0, y: .08, w: .80, h: .50, libero: true };
     /* La scena insegue lo scorrimento con dolcezza: anche a scatti di rotella il viaggio resta fluido */
     p += (quanto() - p) * (1 - Math.exp(-(x.v.dt || .016) * 6)); x.scena.vai(p); barra.style.transform = `scaleX(${p})`; scorri.classList.toggle('via', p > .03);
     let i = tappe.length - 1; while (i && p < soglie[i]) i--; if (i !== ora) { ora = i; tappe.forEach((t, k) => { t.classList.toggle('on', k === i); t.toggleAttribute('aria-current', k === i); }); }
-  } }).then(x => { if (!x) return; s.classList.add('tre-d'); s.querySelector('.vg-palco').addEventListener('spenta', () => s.classList.remove('tre-d')); s.dispatchEvent(new CustomEvent('pronto', { detail: x })); window.VIAGGIO = x; });
+  } }).then(x => { if (!x) return; altezza(true); s.querySelector('.vg-palco').addEventListener('spenta', () => altezza(false)); s.dispatchEvent(new CustomEvent('pronto', { detail: x })); window.VIAGGIO = x; });
 })();
 
 </script>

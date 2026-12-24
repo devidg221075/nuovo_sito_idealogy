@@ -177,7 +177,7 @@ def main():
     # Chiave per il controllo «sei una persona» dei moduli: nuova a ogni pacchetto, mai su GitHub
     (USCITA / 'lib' / 'segreto.php').write_text("<?php\nreturn '" + secrets.token_hex(32) + "';\n", encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'email', USCITA / 'assets' / 'email')
-    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'datacenter-cloud', 'intelligenza-artificiale')
+    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'centralino-cloud', 'datacenter-cloud', 'intelligenza-artificiale')
     for sezione in sezioni:
         for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js')):
             dest = USCITA / stile.relative_to(RADICE)
