@@ -1,0 +1,7 @@
+# Pannello Idealogy: non va su Google, non si apre dentro altre pagine, non resta nella memoria del browser
+DirectoryIndex index.html
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "same-origin"
+</IfModule>

@@ -14,7 +14,7 @@
 @font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/poppins-800-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/poppins-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
-  --navy:#0B1130; --navy-2:#1A2350; --navy-3:#151D45; --navy-line:#1E2858; --navy-dot:#26306A; --navy-edge:#3A4680;--natale:#B3121D; --navy-deep:#070B22;
+  --navy:#0B1130; --navy-2:#1A2350; --navy-3:#151D45; --navy-line:#1E2858; --navy-dot:#26306A; --navy-edge:#3A4680;--natale:#B3121D; --befana:#6A2BB0; --navy-deep:#070B22;
   --ink:#0E1430; --ink-2:#4A5068; --bg:#F4F5F9; --surface:#FFFFFF; --line:#E3E6F0; --field:#C9CEE0; --chip:#EEF0F6;
   --sun:#F2C94C; --sun-dot:#E0B232; --sun-soft:#FCF1D2;
   --blue:#3D6BF5; --link:#2F5BE0; --link-hover:#1C3FAF; --blue-soft:#E6EAF7; --blue-light:#7F98F5; --blue-pale:#9DB2FF;
@@ -112,9 +112,16 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .check input{flex:0 0 20px;width:20px;height:20px;margin:2px 0 0}
 .btn-send{font:inherit;margin-top:6px;background:var(--navy);color:#fff;font-weight:700;font-size:16px;padding:16px;border:0;border-radius:var(--pill);cursor:pointer}
+.prezzo-att{display:block;font-size:.8em;font-weight:500;opacity:.8}
 .note{font-size:13px;color:var(--ink-2)}
 .todo{color:var(--req)}
 .form-err{font-size:14px;font-weight:500;color:var(--req)}
+/* Rete di sicurezza: l'invio è stato bloccato, il messaggio si può mandare dalla propria posta */
+.salva{background:var(--sun-soft);border-radius:16px;padding:18px 20px;font-size:15px}
+.salva-t{font-size:17px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.salva-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0 10px}
+.salva .btn-dark{margin:0}
+.salva-c{font:inherit;font-weight:600;min-height:44px;padding:8px 0;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* «Confermo che sono una persona»: i punti del logo si accendono durante il controllo */
 .um-b{font:inherit;width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;border:1.5px solid var(--field);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
 .um-b:hover{border-color:var(--navy)}
@@ -234,6 +241,17 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .info-dark .info-big,.info-dark .info-big:hover,.info .info-dark .info-val{color:#fff}
 
 /* Pagine interne: fascia finale */
+/* Lancio di «Costruiscilo in 3D» nella home: tutto il riquadro è un link */
+.lancio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;margin-top:28px;border-radius:28px;overflow:hidden;background:var(--navy);color:#fff;text-decoration:none}
+.lancio:hover{color:#fff}
+.lancio-t{display:grid;gap:16px;justify-items:start;padding:40px 8px 40px 44px;font-size:17px;color:var(--on-dark)}
+.lancio-t strong{font-size:clamp(30px,3.4vw,44px);line-height:1.08;font-weight:800;letter-spacing:-1px;color:#fff}
+.lancio-t .btn{margin-top:6px}
+.lancio:hover .btn{transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,201,76,.35)}
+.lancio img{display:block;width:100%;height:100%;min-height:340px;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.lancio:hover img{transform:scale(1.03)}
+@media (max-width:820px){.lancio{grid-template-columns:minmax(0,1fr)}.lancio-t{order:2;padding:4px 22px 28px}.lancio-t .btn{width:100%;box-sizing:border-box;text-align:center}.lancio img{min-height:0;height:auto;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}}
+@media (prefers-reduced-motion:reduce){.lancio img{transition:none}.lancio:hover img{transform:none}}
 .band{background:var(--sun);color:var(--navy)}
 .band-in{max-width:var(--wrap);margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 .band p{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.5px}
@@ -459,8 +477,28 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
   align-items: center;
 }
 
-/* Giorni di festa: l'etichetta della prima scena diventa rossa e oro (data-auguri lo mette index.html) */
+/* Giorni di festa: l'etichetta della prima scena diventa rossa e oro, viola e oro il giorno della Befana (data-auguri lo mette index.html) */
 [data-auguri] #prima-etichetta{background:var(--natale);border-color:var(--sun);color:#fff}
+[data-auguri="Buona Befana"] #prima-etichetta{background:var(--befana)}
+/* Le altre feste: ognuna ha il colore dell'etichetta, intonato alla scena 3D (assets/hero3d/feste). Il testo bianco si legge su tutti. */
+[data-festa] #prima-etichetta{background:var(--festa);border-color:var(--sun);color:#fff}
+[data-festa="carnevale"]{--festa:#6D28B8}
+[data-festa="sanvalentino"]{--festa:#B8123F}
+[data-festa="conforto"]{--festa:#3B4080}
+[data-festa="donna"]{--festa:#5B3A9E}
+[data-festa="papa"]{--festa:#1D4FB8}
+[data-festa="pasqua"]{--festa:#0E6A78}
+[data-festa="pasquetta"]{--festa:#2E6B22}
+[data-festa="aprile25"]{--festa:#1B6B35}
+[data-festa="maggio1"]{--festa:#A8321A}
+[data-festa="mamma"]{--festa:#A8275C}
+[data-festa="giugno2"]{--festa:#1B6B35}
+[data-festa="sandonato"]{--festa:#1D3F8F}
+[data-festa="ferragosto"]{--festa:#0B6488}
+[data-festa="halloween"]{--festa:#9C3D05}
+[data-festa="ognissanti"]{--festa:#4A3F6B}
+[data-festa="immacolata"]{--festa:#2A55AC}
+[data-festa="compleanno"]{--festa:#8A1F7A}
 
 /* Testata 3D: la tela sta dietro ai testi. La classe .tre-d arriva da assets/hero3d/regia.js solo se il 3D funziona */
 .palco{display:none}

@@ -1,10 +1,11 @@
-/* La città a Natale. Si carica solo nei giorni di festa (vedi data-natale in index.html) e aggiunge alla scena della città:
+/* La città a Natale. Si carica solo nei giorni di festa (le date sono in assets/calendario.js) e aggiunge alla scena della città:
    neve che cade, lucine rosse e oro, un albero e un pupazzo di neve davanti alla porta, la stella sul campanile e
-   Babbo Natale sulla slitta, che scrive gli auguri nel cielo con la sua scia e poi gira intorno alla città. */
+   Babbo Natale sulla slitta, che scrive gli auguri nel cielo con la sua scia e poi gira intorno alla città.
+   Il 6 gennaio si carica anche befana.js: al posto della slitta vola la Befana e al posto del pupazzo di neve ci sono le calze. */
 'use strict';
 HERO.natale = (gl, parole, { alt, faccia, strada }) => {
-  const { V, rnd, lim, morbido } = HERO, R = rnd(2512), bulbi = [];
-  const ORO = [1, .74, .26], CALDA = [1, .88, .62], ROSSA = [1, .045, .03];
+  const { V, rnd, lim, morbido } = HERO, R = rnd(2512), bulbi = [], sera = !!HERO.befana; /* sera: è il giorno della Befana, il rosso diventa viola */
+  const ORO = [1, .74, .26], CALDA = [1, .88, .62], ROSSA = sera ? [.62, .10, 1] : [1, .045, .03];
   const bulbo = (p, g, quando, c = [ORO, CALDA, ROSSA, ORO, ROSSA][R() * 5 | 0]) => bulbi.push(...p, g, quando, R(), ...c);
 
   /* Lucine sotto la gronda, sul lato che guarda verso di noi. */
@@ -37,10 +38,11 @@ HERO.natale = (gl, parole, { alt, faccia, strada }) => {
       scatola(x, y, z, a, b, e, c, g) { for (const [n, u, v] of [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [0, 1, 0], [1, 0, 0]]]) quad([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [x + (n[0] + u[0] * i + v[0] * j) * a, y + (n[1] + u[1] * i + v[1] * j) * b, z + (n[2] + u[2] * i + v[2] * j) * e]), [n, n, n, n], c, g); }
     }; return O;
   };
-  const ROSSO = [.86, .055, .05, .16], SCURO = [.52, .03, .04, .06], BIANCO = [.95, .95, .98, .16], PELLE = [.95, .62, .46, .08], DORO = [1, .68, .18, .34], NERO = [.05, .05, .07, 0], PELO = [.50, .29, .15, .05], PELO2 = [.66, .46, .30, .05], CORNA = [.78, .62, .42, .10], BLU = [.24, .42, .96, .12], NEVE = [.80, .87, 1, .06], CAROTA = [1, .42, .08, .15];
+  const ROSSO = sera ? [.52, .13, .86, .20] : [.86, .055, .05, .16], SCURO = sera ? [.27, .07, .48, .10] : [.52, .03, .04, .06], BIANCO = [.95, .95, .98, .16], PELLE = [.95, .62, .46, .08], DORO = [1, .68, .18, .34], NERO = [.05, .05, .07, 0], PELO = [.50, .29, .15, .05], PELO2 = [.66, .46, .30, .05], CORNA = [.78, .62, .42, .10], BLU = [.24, .42, .96, .12], NEVE = [.80, .87, 1, .06], CAROTA = [1, .42, .08, .15];
 
+  const befana = HERO.befana ? HERO.befana(officina, { alt, AX, AZ, tinte: { ROSSO, SCURO, BIANCO, PELLE, DORO, NERO, BLU } }) : null;
   const slitta = officina();
-  { const S = slitta, su = [[-1.32, 1.42], [-1.1, 1.3], [-.8, 1.08], [-.45, .86], [0, .78], [.45, .82], [.8, 1.0], [1.05, 1.24]], giu = [[-1.05, .42], [-.9, .36], [-.65, .33], [-.3, .32], [.05, .32], [.4, .33], [.72, .42], [.98, .66]], L = .5;
+  if (!befana) { const S = slitta, su = [[-1.32, 1.42], [-1.1, 1.3], [-.8, 1.08], [-.45, .86], [0, .78], [.45, .82], [.8, 1.0], [1.05, 1.24]], giu = [[-1.05, .42], [-.9, .36], [-.65, .33], [-.3, .32], [.05, .32], [.4, .33], [.72, .42], [.98, .66]], L = .5;
     for (let i = 0; i < 7; i++) { for (const l of [1, -1]) { const q = [[...giu[i], l * L], [...giu[i + 1], l * L], [...su[i + 1], l * L], [...su[i], l * L]]; S.d.length; const n = [0, 0, l]; for (const t of [[0, 1, 2], [0, 2, 3]]) for (const k of t) S.d.push(...q[k], ...n, ...ROSSO, 0, 0, 0, 0); }
       const n = V.norm([giu[i + 1][1] - giu[i][1], giu[i][0] - giu[i + 1][0], 0]); for (const k of [0, 1, 2, 0, 2, 3]) { const p = [[...giu[i], L], [...giu[i + 1], L], [...giu[i + 1], -L], [...giu[i], -L]][k]; S.d.push(...p, ...n, ...SCURO, 0, 0, 0, 0); } }
     for (const [a, b, n] of [[giu[0], su[0], [-1, .2, 0]], [giu[7], su[7], [1, -.1, 0]]]) for (const k of [0, 1, 2, 0, 2, 3]) S.d.push(...[[...a, L], [...a, -L], [...b, -L], [...b, L]][k], ...V.norm(n), ...ROSSO, 0, 0, 0, 0);
@@ -60,10 +62,11 @@ HERO.natale = (gl, parole, { alt, faccia, strada }) => {
         for (const [hx, fase, a] of [[.36, 0, 1], [-.38, 2.5, -1]]) { const g = [x + hx, 1.0, f + fase + l * .35, 1]; S.asta(w([hx, 1.02, l * .12]), w([hx + .04 * a, .58, l * .12]), .085, .05, PELO, g); S.asta(w([hx + .04 * a, .58, l * .12]), w([hx - .14, .16, l * .12]), .05, .035, PELO, g); S.uovo(...w([hx - .14, .13, l * .12]), .06, .05, .045, NERO, g); } } }
     for (const l of [1, -1]) S.filo([[.95, 1.12, l * .26], [2.0, 1.16, l * .40], [2.9, 1.34, l * .5], [4.3, 1.34, l * .5], [5.75, 1.34, l * .5]], .022, DORO);
   }
-  /* Davanti alla porta: pupazzo di neve e regali sotto l'albero. */
+  /* Davanti alla porta: pupazzo di neve (o le calze della Befana) e regali sotto l'albero. */
   const cortile = officina();
-  { const C = cortile, x = AX - 4.9, z = AZ + 1.6, y = alt(x, z) - .1; C.uovo(x, y + .62, z, .78, .72, .78, NEVE); C.uovo(x, y + 1.62, z, .56, .52, .56, NEVE); C.uovo(x, y + 2.38, z, .4, .38, .4, NEVE); C.asta([x, y + 2.02, z], [x, y + 2.14, z], .46, .42, ROSSO, undefined, 12); C.asta([x + .26, y + 2.04, z + .4], [x + .34, y + 1.42, z + .62], .13, .15, ROSSO); C.asta([x - .02, y + 2.36, z + .36], [x + .1, y + 2.32, z + .92], .08, .01, CAROTA); for (const l of [1, -1]) { C.uovo(x + l * .15, y + 2.48, z + .35, .05, .05, .04, NERO); C.asta([x + l * .5, y + 1.7, z], [x + l * 1.15, y + 2.2, z + .1], .05, .025, PELO); } for (const q of [1.45, 1.75]) C.uovo(x, y + q, z + .55, .06, .06, .05, NERO);
-    C.asta([x, y + 2.68, z], [x, y + 2.74, z], .52, .52, SCURO, undefined, 14); C.asta([x, y + 2.7, z], [x, y + 3.22, z], .34, .32, SCURO, undefined, 14); C.uovo(x, y + 3.22, z, .32, .03, .32, SCURO); C.asta([x, y + 2.76, z], [x, y + 2.88, z], .36, .355, DORO, undefined, 14);
+  if (befana) befana.calze(cortile); else { const C = cortile, x = AX - 4.9, z = AZ + 1.6, y = alt(x, z) - .1; C.uovo(x, y + .62, z, .78, .72, .78, NEVE); C.uovo(x, y + 1.62, z, .56, .52, .56, NEVE); C.uovo(x, y + 2.38, z, .4, .38, .4, NEVE); C.asta([x, y + 2.02, z], [x, y + 2.14, z], .46, .42, ROSSO, undefined, 12); C.asta([x + .26, y + 2.04, z + .4], [x + .34, y + 1.42, z + .62], .13, .15, ROSSO); C.asta([x - .02, y + 2.36, z + .36], [x + .1, y + 2.32, z + .92], .08, .01, CAROTA); for (const l of [1, -1]) { C.uovo(x + l * .15, y + 2.48, z + .35, .05, .05, .04, NERO); C.asta([x + l * .5, y + 1.7, z], [x + l * 1.15, y + 2.2, z + .1], .05, .025, PELO); } for (const q of [1.45, 1.75]) C.uovo(x, y + q, z + .55, .06, .06, .05, NERO);
+    C.asta([x, y + 2.68, z], [x, y + 2.74, z], .52, .52, SCURO, undefined, 14); C.asta([x, y + 2.7, z], [x, y + 3.22, z], .34, .32, SCURO, undefined, 14); C.uovo(x, y + 3.22, z, .32, .03, .32, SCURO); C.asta([x, y + 2.76, z], [x, y + 2.88, z], .36, .355, DORO, undefined, 14); }
+  { const C = cortile;
     for (const [a, r, s, c, n] of [[1.1, 3.3, .62, ROSSO, DORO], [1.75, 3.7, .52, DORO, ROSSO], [.5, 3.5, .46, BLU, DORO], [2.35, 3.4, .56, ROSSO, BIANCO]]) { const gx = AX + Math.cos(a) * r, gz = AZ + Math.sin(a) * r, gy = alt(gx, gz) + s * .8; C.scatola(gx, gy, gz, s, s * .8, s, c); C.scatola(gx, gy, gz, s * .16, s * .82, s * 1.02, n); C.scatola(gx, gy, gz, s * 1.02, s * .82, s * .16, n); for (const l of [1, -1]) C.uovo(gx + l * s * .2, gy + s * .95, gz, s * .24, s * .13, s * .12, n, undefined, l * .4); } }
 
   /* Gli auguri: si disegna la scritta con il carattere del sito e se ne prendono i punti. */
@@ -108,7 +111,9 @@ HERO.natale = (gl, parole, { alt, faccia, strada }) => {
   const pPezzi = HERO.programma(gl, `
     layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aC;layout(location=3) in vec4 aG;uniform mat4 vp,M;uniform float ora,corre;out vec3 N,P;out vec4 C;
     void main(){vec3 p=aP,n=aN;float a=0.;
-      if(aG.w>1.5){a=.28*sin(ora*7.);float c=cos(a),s=sin(a);vec2 q=p.yz-vec2(aG.y,.34);p.yz=vec2(aG.y,.34)+vec2(q.x*c-q.y*s,q.x*s+q.y*c);n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
+      if(aG.w>3.5){a=.07*sin(ora*1.7+aG.z);float c=cos(a),s=sin(a);vec2 q=p.xy-aG.xy;p.xy=aG.xy+vec2(q.x*c-q.y*s,q.x*s+q.y*c);}
+      else if(aG.w>2.5){float k=clamp(aG.x-p.x,0.,1.4)*aG.y;p.y+=.12*k*sin(ora*8.+p.x*4.+aG.z);p.z+=.07*k*sin(ora*6.3+p.x*3.+aG.z*2.);}
+      else if(aG.w>1.5){a=.28*sin(ora*7.);float c=cos(a),s=sin(a);vec2 q=p.yz-vec2(aG.y,.34);p.yz=vec2(aG.y,.34)+vec2(q.x*c-q.y*s,q.x*s+q.y*c);n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
       else if(aG.w>.5){a=.62*sin(ora*8.5+aG.z);float c=cos(a),s=sin(a);vec2 q=p.xy-aG.xy;p.xy=aG.xy+vec2(q.x*c-q.y*s,q.x*s+q.y*c);n.xy=vec2(n.x*c-n.y*s,n.x*s+n.y*c);}
       p.y+=corre*.07*sin(ora*5.-floor(p.x*.7)*1.1)*smoothstep(1.2,2.4,p.x);vec4 w=M*vec4(p,1.);P=w.xyz;N=mat3(M)*n;C=aC;gl_Position=vp*w;}`, `
     in vec3 N,P;in vec4 C;out vec4 o;uniform vec3 occhio;uniform float luce;
@@ -118,24 +123,24 @@ HERO.natale = (gl, parole, { alt, faccia, strada }) => {
   const vuoto = gl.createVertexArray(), sVao = gl.createVertexArray(), sBuf = gl.createBuffer(), QUANTE = 420, sDati = new Float32Array(QUANTE * 8), caso = Array.from({ length: 97 }, R);
   gl.bindVertexArray(sVao); gl.bindBuffer(gl.ARRAY_BUFFER, sBuf); for (const i of [0, 1]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16); } gl.bindVertexArray(null);
   let S, mB, mF, mS, mC;
-  const ARRIVA = 7.7, DURA = 2.3, GIRO = 12.1;
+  const ARRIVA = 7.7, DURA = 2.3, GIRO = 12.1, lunga = befana ? 5.9 : 7.4, giu = befana ? .19 : .035, coda = befana ? 2.1 : 0; /* quello che vola: quanto è lungo, quanto sta sotto la scritta, da quanto indietro parte la polvere */
 
   return {
-    gronda, albero,
-    chiudi() { mB = HERO.maglia(gl, new Float32Array(bulbi), [3, 3, 3]); mF = HERO.maglia(gl, new Float32Array(3600 * 4).map(() => R()), [4]); mS = HERO.maglia(gl, new Float32Array(slitta.d), [3, 3, 4, 4]); mC = HERO.maglia(gl, new Float32Array(cortile.d), [3, 3, 4, 4]); S = scritta(); },
+    neve: 1, tinte: {}, gronda, albero,
+    chiudi() { mB = HERO.maglia(gl, new Float32Array(bulbi), [3, 3, 3]); mF = HERO.maglia(gl, new Float32Array(3600 * 4).map(() => R()), [4]); mS = HERO.maglia(gl, new Float32Array((befana ? befana.volo : slitta).d), [3, 3, 4, 4]); mC = HERO.maglia(gl, new Float32Array(cortile.d), [3, 3, 4, 4]); S = scritta(); },
     /* Dove va la scritta e dove passa la slitta, in base allo spazio libero nel cielo. */
     prepara(t, cam, pos, punta, pieno, aspetto) {
       const m = cam.m, w = m[3] * punta[0] + m[7] * punta[1] + m[11] * punta[2] + m[15], s = [(m[0] * punta[0] + m[4] * punta[1] + m[8] * punta[2] + m[12]) / w, (m[1] * punta[0] + m[5] * punta[1] + m[9] * punta[2] + m[13]) / w], [a, b] = S.larghe, sp = .30; let ex, o0, o1;
       if (pieno) { ex = Math.min((s[0] - .09 + .94) / a, (.94 - s[0] - .09) / b, .36 / aspetto); const y = Math.min(s[1] - .10, .90 - ex * aspetto * .74); o0 = [s[0] - .09 - a * ex, y]; o1 = [s[0] + .09, y]; }
       else { const x1 = .94; ex = Math.min((x1 - s[0] - .07) / (a + b + sp), .26 / aspetto); const y = .92 - ex * aspetto * .74, x = x1 - (a + b + sp) * ex; o0 = [x, y]; o1 = [x + (a + sp) * ex, y]; }
-      const capi = [o0[0], o1[0] + b * ex], rotta = o0[1] + ex * aspetto * .30, D = 46, largo = pieno ? .50 : .34, ampia = cam.tan * cam.aspetto, sc = largo * D * ampia / 7.4, z = [-cam.z[0], -cam.z[1], -cam.z[2]];
+      const capi = [o0[0], o1[0] + b * ex], rotta = o0[1] + ex * aspetto * .30, D = 46, largo = pieno ? .50 : .34, ampia = cam.tan * cam.aspetto, sc = largo * D * ampia / lunga, z = [-cam.z[0], -cam.z[1], -cam.z[2]];
       const nelCielo = (nx, ny, d) => { const i = (nx - cam.sx) * ampia * d, j = (ny - cam.sy) * cam.tan * d; return [0, 1, 2].map(k => pos[k] + cam.x[k] * i + cam.y[k] * j + z[k] * d); };
       const rotto = q => {
         const p = (q - ARRIVA) / DURA;
-        if (q < GIRO) { const lontana = Math.max(0, -p), d = D * (1 + 5 * lontana * lontana * 1.6); return nelCielo(capi[0] + (capi[1] - capi[0]) * p, rotta - .035 - .30 * Math.pow(lontana, 1.6) + .16 * Math.pow(Math.max(0, p - 1), 1.4) + .012 * Math.sin(q * 3), d); }
+        if (q < GIRO) { const lontana = Math.max(0, -p), d = D * (1 + 5 * lontana * lontana * 1.6); return nelCielo(capi[0] + (capi[1] - capi[0]) * p, rotta - giu - .30 * Math.pow(lontana, 1.6) + .16 * Math.pow(Math.max(0, p - 1), 1.4) + .012 * Math.sin(q * 3), d); }
         const g = (GIRO - q) * .58, r = 1 + 1.3 * (1 - morbido(q, GIRO, GIRO + 2.6)), l = pieno ? 1.12 : 1; return [3 + 17 * l * r * Math.cos(g), 19.5 + 6.5 * Math.sin(g) + .4 * Math.sin(q * 2), -2 - 19 * Math.sin(g)];
       };
-      return { o0, o1, ex, capi, rotta, rotto, sc: t < GIRO ? sc : pieno ? 1.25 : .92, vola: t > ARRIVA - DURA * .72 };
+      return { o0, o1, ex, capi, rotta, rotto, sc: (t < GIRO ? sc : pieno ? 1.25 : .92) * (t < GIRO ? 1 : 7.4 / lunga), vola: t > ARRIVA - DURA * .72 };
     },
     /* Slitta e cortile sono solidi: si disegnano insieme alla città. */
     solidi(t, cam, pos, onda, Q) {
@@ -152,8 +157,8 @@ HERO.natale = (gl, parole, { alt, faccia, strada }) => {
       const pt = Math.max(1.6, h / 460); if (t > ARRIVA) { gl.disable(gl.DEPTH_TEST); pAuguri.usa({ o0: Q.o0, o1: Q.o1, em: [Q.ex, Q.ex * aspetto], capi: Q.capi, t: t - ARRIVA, ora: t, px: pt, peso: Math.min(.5, .00026 * Math.pow(Q.ex * aspetto * h / 2 / pt, 2)), asp: aspetto, dura: DURA, rotta: Q.rotta }); S.maglia.disegna(gl.POINTS); gl.enable(gl.DEPTH_TEST); }
       if (Q.vola) {
         const passo = 1 / 170, n0 = Math.floor(t / passo); let n = 0;
-        for (let j = 0; j < QUANTE; j++) { const i = n0 - j, q = i * passo, eta = t - q; if (q < ARRIVA - DURA * .72 || eta > 2.4 || (t >= GIRO) !== (q >= GIRO)) continue; const p = Q.rotto(q), r = f => caso[(i * f) % 97] - .5, k = Q.sc, v = 1 - eta / 2.4, br = .5 + .5 * Math.sin(t * 9 + i), rosso = i % 6 === 0, l = v * v * (.35 + .75 * br);
-          sDati.set([p[0] + r(7) * k * (.7 + eta * 1.3), p[1] - k * .8 + r(13) * k * (.6 + eta * 1.1) - eta * eta * .35 * k, p[2] + r(29) * k * (.7 + eta), (.16 + .3 * caso[(i * 41) % 97]) * k * (.5 + v), l, l * (rosso ? .16 : .72), l * (rosso ? .1 : .28), 1], n * 8); n++; }
+        for (let j = 0; j < QUANTE; j++) { const i = n0 - j, q = i * passo, eta = t - q; if (q < ARRIVA - DURA * .72 || eta > 2.4 || (t >= GIRO) !== (q >= GIRO)) continue; const p = Q.rotto(q), dir = coda ? V.norm(V.sub(Q.rotto(q + .05), Q.rotto(q - .05))) : [0, 0, 0], r = f => caso[(i * f) % 97] - .5, k = Q.sc, v = 1 - eta / 2.4, br = .5 + .5 * Math.sin(t * 9 + i), rosso = i % 6 === 0, l = v * v * (.35 + .75 * br);
+          sDati.set([p[0] - dir[0] * coda * k + r(7) * k * (.7 + eta * 1.3), p[1] - dir[1] * coda * k - k * (coda ? .45 : .8) + r(13) * k * (.6 + eta * 1.1) - eta * eta * .35 * k, p[2] - dir[2] * coda * k + r(29) * k * (.7 + eta), (.16 + .3 * caso[(i * 41) % 97]) * k * (.5 + v), rosso && sera ? l * .6 : l, l * (rosso ? .16 : .72), l * (rosso ? sera ? 1 : .1 : .28), 1], n * 8); n++; }
         if (n) { gl.bindVertexArray(sVao); gl.bindBuffer(gl.ARRAY_BUFFER, sBuf); gl.bufferData(gl.ARRAY_BUFFER, sDati, gl.DYNAMIC_DRAW); pScia.usa({ vp: cam.m, px }); gl.drawArrays(gl.POINTS, 0, n); }
       }
       pNeve.usa({ vp: cam.m, centro: [pos[0] - cam.z[0] * 46, pos[1] - cam.z[1] * 46, pos[2] - cam.z[2] * 46], occhio: pos, ora: t + 40, px }); mF.disegna(gl.POINTS);

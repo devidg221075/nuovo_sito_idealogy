@@ -1,0 +1,91 @@
+/* Costruisci il tuo ufficio: a sinistra le scelte, a destra la stanza che si riempie. Sul telefono la stanza resta ferma in alto mentre si sceglie. */
+.uf-prova{padding:8px 16px;background:var(--sun);color:var(--navy);font-size:14px;text-align:center}
+.uf{background:var(--navy);color:#fff}
+.uf-in{display:grid;grid-template-columns:minmax(0,404px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;max-width:1480px;margin:0 auto;padding:40px 24px 56px max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.uf-testi{grid-column:1;grid-row:1}
+.uf-testi .h-sec{font-size:clamp(34px,3.4vw,46px)}
+.uf-sotto{margin-top:14px;font-size:17px;color:var(--on-dark)}
+.uf:not(.tre-d) .solo-uf3d{display:none}
+.uf:not(.tre-d) .uf-in{grid-template-columns:minmax(0,640px);justify-content:center}
+
+/* La stanza */
+.uf-palco{position:sticky;top:16px;grid-column:2;grid-row:1/3;align-self:start;height:min(880px,calc(100vh - 96px));height:min(880px,calc(100svh - 96px));min-height:520px}
+.uf-tre{position:absolute;inset:0}
+.uf-tre canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.uf-tre canvas.gira{cursor:grabbing}
+.uf-tre.accesa{-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 86%,transparent),linear-gradient(transparent,#000 13%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 15%,#000 86%,transparent),linear-gradient(transparent,#000 13%,#000 88%,transparent);mask-composite:intersect}
+.uf-conto{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);padding:9px 20px;border:1px solid var(--navy-edge);border-radius:var(--pill);background:var(--navy-2);font-size:15px;font-weight:600;white-space:nowrap}
+.uf-nota{position:absolute;left:0;right:0;bottom:12px;font-size:13px;color:var(--on-dark-2);text-align:center}
+
+/* Le scelte */
+.uf-scelte{grid-column:1;grid-row:2;display:grid;gap:26px;align-content:start;margin-top:28px}
+.uf-scelte fieldset{min-width:0;margin:0;padding:0;border:0}
+.uf-scelte legend{padding:0;margin-bottom:10px;font-size:17px;font-weight:700}
+.uf-esempi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.uf-esempi button{min-height:46px;padding:0 8px;border:1.5px solid var(--navy-edge);border-radius:var(--pill);background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.uf-esempi button:hover{border-color:var(--sun);color:var(--sun)}
+.uf-esempi button[aria-pressed=true]{border-color:var(--sun);background:var(--sun);color:var(--navy)}
+.uf-num{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--navy-line)}
+.uf-num:last-child{border-bottom:1px solid var(--navy-line)}
+.uf-num label,.uf-nome{font-size:16px;font-weight:600}
+.uf-num small,.uf-servizi small{display:block;font-size:14px;font-weight:400;line-height:1.4;color:var(--on-dark-2)}
+.uf-passi{display:grid;grid-template-columns:44px 58px 44px;align-items:center;text-align:center}
+.uf-passi button{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--navy-edge);color:#fff;font:inherit;font-size:22px;font-weight:600;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.uf-passi button:hover:not(:disabled){background:var(--sun);color:var(--navy)}
+.uf-passi button:disabled{opacity:.35;cursor:default}
+.uf-passi output{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.uf-num input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer}
+.uf-num input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--sun) var(--pieno,0%),var(--navy-edge) var(--pieno,0%))}
+.uf-num input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:var(--navy-edge)}
+.uf-num input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--sun)}
+.uf-num input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border:4px solid var(--navy);border-radius:50%;background:#fff}
+.uf-num input[type=range]::-moz-range-thumb{width:20px;height:20px;border:4px solid var(--navy);border-radius:50%;background:#fff}
+.uf-servizi{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.uf-servizi label{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;min-height:60px;padding:8px 12px;margin:0 -12px;border-radius:16px;cursor:pointer;transition:background .2s}
+.uf-servizi label:hover,.uf-servizi label:has(:checked){background:var(--navy-2)}
+.uf-servizi b{font-size:16px;font-weight:600}
+.uf-servizi input{position:absolute;opacity:0;width:1px;height:1px}
+.uf-int{position:relative;width:48px;height:28px;border-radius:28px;background:var(--navy-edge);transition:background .2s}
+.uf-int::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s}
+input:checked+.uf-int{background:var(--sun)}
+input:checked+.uf-int::after{transform:translateX(20px);background:var(--navy)}
+input:focus-visible+.uf-int{outline:3px solid var(--sun);outline-offset:3px}
+.uf-fine{display:grid;gap:18px;justify-items:start}
+.uf-prof{font-size:15px;color:var(--on-dark)}
+.uf-prof strong{color:#fff;white-space:nowrap}
+
+/* La richiesta */
+.uf-richiesta{scroll-margin-top:0;padding-top:72px;padding-bottom:88px}
+.ri-griglia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.ri-foto{margin-top:26px;border-radius:22px;overflow:hidden;background:var(--navy);aspect-ratio:8/5}
+.ri-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.ri-dati{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;margin:20px 0 0;font-size:16px}
+.ri-dati>div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;padding:10px 0;border-bottom:1px solid var(--line)}
+.ri-dati dt{color:var(--ink-2)}
+.ri-dati dd{margin:0;font-weight:600}
+.ri-form{padding:30px;border-radius:28px;background:var(--surface)}
+.ri-form .field{min-width:0}
+.ri-form .field input,.ri-form .field textarea{min-width:0;color:var(--ink);background:var(--surface)}
+.ri-form .f-email{flex:1 1 220px}
+.ri-form .f-tel{flex:1 1 150px}
+.ri-esito{outline:0}
+.ri-email{margin-top:28px;border-radius:26px;overflow:hidden;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink);line-height:normal}
+
+@media (max-width:1060px){
+  .uf-in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:28px 16px 40px;column-gap:0}
+  .uf-testi,.uf-scelte{grid-column:1;grid-row:auto}
+  .uf-palco{top:0;grid-column:1;grid-row:auto;z-index:2;height:44vh;height:44svh;min-height:290px;max-height:560px;margin:10px -16px 0;background:var(--navy);box-shadow:0 14px 18px -10px var(--navy)}
+  .uf-tre.accesa{-webkit-mask:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+  .uf-conto{bottom:10px;font-size:14px;padding:6px 16px}
+  .uf-nota{position:absolute;inset:8px 0 auto;font-size:12px}
+  .uf-scelte{margin-top:22px}
+  .uf-num,.uf-servizi label,.uf-esempi button{scroll-margin-top:calc(44vh + 24px)}
+  .uf-fine .btn{width:100%;box-sizing:border-box;text-align:center}
+  .ri-griglia{grid-template-columns:minmax(0,1fr);gap:32px}
+  .uf-richiesta{padding:48px 16px 56px}
+  .ri-form{padding:22px 18px}
+}
+@media (min-width:621px) and (max-width:1060px){.uf-nota{left:16px;text-align:left}}
+/* Telefono coricato: la stanza non resta ferma, coprirebbe le scelte */
+@media (max-width:1060px) and (max-height:520px){.uf-palco{position:relative;height:86vh;height:86svh}}
+@media (prefers-reduced-motion:reduce){.uf *,.uf *::after{transition:none!important}}

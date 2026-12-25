@@ -13,6 +13,13 @@
 - In ogni pagina la voce della pagina aperta è evidenziata (`aria-current="page"`).
 - «Scrivi» apre la finestra (`id="apri-contatti"`) solo nelle pagine che contengono `.modal-wrap#contatti`: ci pensa lo strumento. Dopo ogni modifica al menù provare il clic su «Scrivi» in una pagina di ogni sezione.
 
+## Collegamenti: tutto coerente (richiesta dell'utente)
+
+- **Stessa scritta, stessa pagina.** Due pulsanti o voci di menù con le stesse parole portano sempre alla stessa pagina; se portano a cose diverse, le parole devono essere diverse (per esempio «Assistenza» è la pagina dell'assistenza, la guida della Wiki si chiama «Primi controlli»).
+- **«Verifica copertura»**, da qualunque punto del sito, porta a `verifica-copertura/`, la pagina con la mappa 3D. Niente moduli di copertura diversi in altre pagine.
+- Quando una cosa bella (mappa, assistente, 3D) esiste già, si riusa quella dappertutto invece di farne una seconda versione più semplice.
+- Dopo ogni modifica a pulsanti, menù o pagine: `python3 strumenti/controlla-collegamenti.py` deve dire «0 da sistemare».
+
 ## Testata di ogni pagina
 
 - **Ogni pagina** ha una testata animata come la home: testo a sinistra (etichetta, titolo, frase, pulsanti) e a destra una **scena 3D sul tema della pagina**. La sezione ha `data-hero3d="pagine/nome"`, un `<div class="palco"></div>` e la scena in `assets/hero3d/pagine/nome.js`, fatta con le forme di `officina.js` e gli oggetti di `pezzi.js`.
@@ -23,12 +30,56 @@
 
 - Colori, caratteri, forme e componenti sono descritti in `DESIGN.md`; la tavola grafica è in `design/tavola-grafica.html` (con lo screenshot `design/tavola-grafica.png`). Leggili prima di toccare l'aspetto del sito.
 - **Home, sette slide in 3D** (`data-hero3d` sulla sezione `#hero`, una scena per slide nello stesso ordine): 1 città, 2 fibra, 3 telefonia, 4 centralino, 5 intelligenza artificiale, 6 datacenter (dalla 2 alla 6 sono i «punti di luce», `punti:1`-`punti:5`), 7 una telefonata. Se aggiungi o togli una slide aggiorna anche schede, `durate`, etichette «n di 7» e `data-hero3d`. I disegni dentro `.slide-art` restano: li vede chi non ha il 3D.
-- **La città segue il calendario** (script sotto la prima slide in `index.html`, ora italiana). Natale: date in `data-natale` (mese-giorno, comprese, ogni anno), file `natale.js`. Negli altri giorni `stagioni.js`: inverno, primavera dal 21/3, estate dal 21/6, autunno dal 23/9. Si carica solo il file che serve. Per provare: `?natale`, `?natale=anno`, `?natale=no`, `?stagione=primavera|estate|autunno|inverno|no`. Per provare il 3D su un computer senza scheda grafica: `?3d`.
+- **La città segue il calendario** (ora italiana). **Le date stanno solo in `assets/calendario.js`**, che serve sia alla prima slide sia al logo. Natale e Capodanno: `natale.js`. **Il 6 gennaio** si aggiunge `befana.js`: la Befana sulla scopa al posto di Babbo Natale, «Buona Befana» nel cielo e le calze al posto del pupazzo di neve (`?natale=befana` per vederla). Negli altri giorni `stagioni.js`: inverno, primavera dal 21/3, estate dal 21/6, autunno dal 23/9. Si carica solo il file che serve. Le altre feste: `festa.js` (motore comune) più `feste/nome.js` (vedi «Feste comandate»). Per provare: `?festa=nome`, `?festa=no`, `?giorno=2027-03-28` (il sito com'è quel giorno), `?natale`, `?natale=anno`, `?natale=no`, `?stagione=primavera|estate|autunno|inverno|no`. Per provare il 3D su un computer senza scheda grafica: `?3d`.
 - **Mappa dei comuni** (`verifica-copertura/`): il disegno SVG nella pagina è l'unica fonte, la scena 3D lo legge da lì e senza 3D si usa quello. La mappa **non dice mai se la fibra c'è**: porta al modulo. Scene 3D dentro la pagina: `STANZA.apri(riquadro, 'pagine/nome')` di `assets/hero3d/stanza.js`.
+  La stessa mappa sta nella home, nella fascia «Tre passi per essere connessi»: si modifica **solo** in `verifica-copertura/index.html` (tra «Mappa dei comuni: inizio» e «fine»), poi `python3 strumenti/aggiorna-mappa.py`.
 - **Datacenter da esplorare** (`datacenter-cloud/`): l'elenco nella pagina è l'unica fonte dei testi, la scena `assets/hero3d/pagine/esplora.js` mostra la parte scelta. Si sceglie dai punti gialli, dall'elenco o da tastiera; senza 3D resta l'elenco. La sala è una **ricostruzione illustrativa** e lo dice: niente numeri o macchine che non abbiamo.
 - **La sfera di Idealogylogòs** (`intelligenza-artificiale/`, sezione `#prova`): è una **dimostrazione con risposte già scritte**, senza intelligenza artificiale, e la pagina lo dice. Le risposte stanno in `risposte.js`: vince la prima voce che corrisponde. **Se cambia il sito si aggiornano anche quelle**: solo cose scritte nel sito, niente prezzi né promesse. Quello che scrive il visitatore resta nel suo browser.
 - **Il viaggio di una chiamata** (`centralino-cloud/`): lo scorrimento della pagina fa avanzare la telefonata in cinque tappe. La scena è `assets/hero3d/pagine/viaggio.js`, il legame con lo scorrimento `centralino-cloud/viaggio.js`. I testi delle tappe stanno solo nella pagina; senza 3D restano quelli. «Salta il viaggio» resta sempre visibile: la sezione è lunga e chi ha fretta deve poterla passare.
+- **Costruiscilo in 3D** (`costruisci-in-3d/`, e con un tipo solo in `aziende/`, `studi-professionali/`, `negozi-retail/` e `privati-condomini/`, subito dopo «Cosa ti proponiamo»): si sceglie quanti si è (o com'è fatto il palazzo) e cosa serve, la scena si riempie e la richiesta parte come preventivo.
+  - La sezione si modifica **solo in `costruisci-in-3d/index.html`**, tra «inizio» e «fine», poi `python3 strumenti/aggiorna-3d.py` la copia nelle altre quattro, con le sole domande che servono (`data-per`, `data-stanza`: `ufficio` o `condominio`). È lei la testata della pagina unica: lì non c'è un'altra scena.
+  - Le scene sono `assets/hero3d/pagine/ufficio.js` (azienda, negozio, studio) e `assets/hero3d/pagine/palazzo.js` (condominio), con la stessa ripresa e gli stessi cartellini: se si corregge una si guarda anche l'altra. Scelte, parole e modulo in `costruisci-in-3d/costruisci.js`.
+  - Quello che si è costruito sta in un codice corto, `?ufficio=negozio-2-1-1-backup.cassa.wifi` (tipo, persone, telefoni, altre sedi, servizi) o `?ufficio=condominio-12-2-4-fibra.citofono` (tipo, appartamenti, scale, telecamere, servizi), uguale nel link, nel modulo e nelle email. Lo leggono sia `costruisci.js` sia `invia.php` (`leggi_3d`): se cambia, cambia in tutti e due, e **i link già mandati ai clienti devono continuare ad aprirsi**.
+  - `?tipo=negozio` (studio, azienda, condominio) apre la pagina unica già su quel tipo. L'anteprima per WhatsApp è `assets/condivisione-3d.jpg`.
+  - Mai prezzi. I profili della linea sono quelli di `connettivita-fibra/` e restano «da confermare». Idealogylogòs e il lavoro da casa accendono anche il centralino.
+- **Wi-Fi aziendale** (`wifi-aziendale/`, voce nel menù Servizi; ci portano anche `costruisci-in-3d/` e un riquadro in Aziende, Studi, Negozi, Privati e condomini con `?tipo=…`): cinque passi (spazi, muri, rete, persone, risultato), la piantina in 3D e una stima degli apparati. Serve ai clienti **e ai commerciali**, che possono disegnare o caricare la piantina e spostare gli apparati a mano.
+  - `calcolo.js` fa solo conti, `wifi.js` i passi e la richiesta, la scena è `assets/hero3d/pagine/wifi.js`. Senza 3D c'è la stessa piantina piatta, con gli stessi attrezzi.
+  - È **una stima e va sempre detto**: «circa», «da 3 a 4», mai un numero come promessa. Le coperture dei modelli (U7 Lite, U7 Long Range, U7 Outdoor) sono quelle dichiarate da Ubiquiti su techspecs.ui.com: si cambiano solo guardando lì. Quanto fermano i muri e quante persone regge un apparato sono valori medi in cima a `calcolo.js`: si correggono confrontando le stime con gli impianti fatti davvero.
+  - Ogni tipo di attività (`TIPI` in `wifi.js`, `TIPI_WIFI` in `invia.php`: stesse chiavi) porta i suoi valori di partenza e un consiglio. Non toccano mai quello che il cliente ha già cambiato.
+  - Il progetto sta in un codice dopo `#p=`, com'è fatto è scritto in cima a `wifi.js`. Lo legge anche `invia.php` (`leggi_wifi`): se cambia, cambia in tutti e due, e **i link già mandati devono continuare ad aprirsi**. Nel codice non vanno mai nomi, recapiti o indirizzo.
+  - Le piantine (una per piano) arrivano allegate all'email e restano nel pannello, con la richiesta. Le foto si riducono nel browser e si ridisegnano in `invia.php`; i PDF con comandi dentro si scartano e l'email lo dice.
+- **Neve sul logo** (`assets/neve.js`), in tutte le pagine dal 1° dicembre al 6 gennaio, ora italiana. Il logo non si tocca: è uno strato sopra. Nelle altre feste il logo ha un vestito suo (`assets/logo-festa.js`, una riga per festa). Li carica `sito.js` leggendo `calendario.js`. Se cambia il disegno del logo vanno rifatti il profilo in `neve.js` e le misure in `logo-festa.js`.
 - **Prove non ancora nel sito** (`design/prove-…`): la parte con l'intelligenza artificiale vera di `prove-logos`. Entra nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
+
+## Pulsanti verso Contatti
+
+- I pulsanti dicono da dove si arriva, così l'email che riceve Idealogy lo riporta nell'oggetto («Preventivo – Negozi e retail – Nome»): `contatti/?preventivo=cartella#modulo` per «Chiedi un preventivo», `contatti/?info=cartella#modulo` per «Scrivici» e «Chiedi informazioni». Il «Scrivi» del menù resta senza.
+- I nomi stanno in due elenchi che devono restare **uguali**: `data-da` in `contatti/index.html` e `INTERESSI` in `invia.php`. Una pagina nuova si aggiunge in tutti e due.
+
+## Privacy e cookie, a ogni aggiunta
+
+Richiesta di Idealogy: **ogni volta che si aggiunge qualcosa** si controlla che banner (`bannerConsenso` in `assets/sito.js`), `privacy/` e `cookie/` lo dicano, nello stesso commit. Le domande da farsi:
+- raccoglie un dato nuovo, o lo manda in un'email o a qualcuno di nuovo?
+- salva qualcosa nel browser o sul server, e per quanto?
+- carica qualcosa da fuori? Se sì, solo dopo il consenso, e va nominato nel banner.
+- manda qualcosa ad Analytics? Mai nomi, email o testi scritti da chi visita. A Google va solo la pagina: quello che sta dopo il «?» lo toglie `soloPagina` in `assets/sito.js`, tranne i codici delle campagne.
+
+Se i testi cambiano si aggiorna la data in fondo. «Accetta tutti» vale solo per gli strumenti nominati nel banner: quando si attiva Google Ads il consenso si richiede da capo (lo fa già il codice) e nelle due pagine si toglie «per ora non è attivo».
+
+## Pannello (back office, `pannello/`)
+
+Serve solo a chi lavora in Idealogy: richieste ricevute e risposte, statistiche, prezzi, impianti Wi-Fi, risposte pronte, impostazioni.
+
+- **Dati separati dal sito**: stanno in un database MySQL. Le chiavi per aprirlo le scrive il pannello stesso in `lib/dati.php` alla prima apertura. Quel file **non va mai su GitHub né nello zip**: caricare un sito nuovo non tocca né le richieste né gli accessi.
+- **Senza database il sito funziona lo stesso**: i moduli mandano le email come sempre, le visite non si contano, i prezzi restano «su richiesta». Ogni modifica a `invia.php`, `conta.php` e `prezzi.php` va provata anche con il database spento e senza `lib/dati.php`.
+- **I dati dei clienti non escono dal pannello**: mai in file, commit, esempi o foto. Per le prove si usano nomi inventati.
+- **Dove stanno le cose**: pagina unica `pannello/index.html`; `pannello.js` (ingresso e navigazione), `viste.js` (le pagine), `grafici.js` (disegni e numeri), `wifi.js` (la barra «Salva nel pannello» in `wifi-aziendale/?pannello=numero`). Dal server risponde solo `pannello/api.php`; il lavoro sta in `lib/pannello/`, un file per argomento.
+- **Accessi**: ognuno ha il suo, con password e codice sul telefono. I ruoli sono amministratore e collaboratore: quello che un collaboratore non può fare si controlla **sul server**, in `api.php`, non solo nascondendo il pulsante.
+- **Tempi**: cinque giorni lavorativi, senza festivi e senza le chiusure scritte in Impostazioni. Il promemoria parte quando mancano 2 giorni, l'ultimo giorno e ogni giorno lavorativo se è scaduta.
+- **Statistiche**: senza cookie, solo totali del giorno (`lib/pannello/conteggi.php`). Non si aggiunge niente che permetta di riconoscere una persona. Se si conta una cosa nuova, prima si aggiorna `privacy/`.
+- **Prezzi**: si scrivono solo nel pannello e il sito li legge da `prezzi.php`. Nelle pagine il posto è segnato con `data-prezzo`, il testo di partenza resta «su richiesta».
+- **Tabelle nuove o cambiate**: si alza `VERSIONE_TABELLE` in `lib/pannello/base.php` e si scrive il passaggio dalla versione vecchia. Mai cancellare colonne con dati dentro.
+- Il codice PHP resta compatibile con **PHP 7.4**.
 
 ## Google e indirizzi
 
@@ -39,6 +90,18 @@
 ## Prezzi
 
 - Sul sito, per ora, **nessun prezzo**: ovunque «su richiesta». Il repository è pubblico: le cifre non vanno scritte in nessun file, commit o PR finché l'utente non decide di pubblicarle.
+
+## Feste comandate (richiesta dell'utente, vale anche per il futuro)
+
+- A ogni festa «rossa» o ricorrenza importante (Carnevale, San Valentino, Madonna del Conforto, 8 marzo, papà, Pasqua, Pasquetta, 25 aprile, 1° maggio, mamma, 2 giugno, San Donato, Ferragosto, Halloween, Ognissanti, Immacolata, Natale, Capodanno, Befana, compleanno dell'azienda) il sito si veste a festa: **prima slide della home**, **messaggio di auguri** ed eventualmente **logo**.
+- Tutto coordinato: personaggio, scritta nel cielo, etichetta e colori parlano della stessa festa (il 6 gennaio niente rosso di Natale, ma viola e oro).
+- Parte e finisce da sola con la data italiana; si può vedere in anticipo con un'aggiunta all'indirizzo, come `?festa=pasqua`. Pasqua cambia giorno ogni anno: la calcola `calendario.js`.
+- **Già nel sito, tutte:** Capodanno, Befana, Carnevale, San Valentino, Madonna del Conforto (15/2), 8 marzo, papà (19/3), Pasqua, Pasquetta, compleanno di Idealogy (22/4), 25 aprile, 1° maggio, mamma (2ª domenica di maggio), 2 giugno, San Donato (6 e 7/8), Ferragosto (14 e 15/8), Halloween (30 e 31/10), Ognissanti (1/11), Immacolata (8/12), Natale. Una festa nuova prima si mostra all'utente, poi va nel sito.
+- **Idealogy è nata il 22 aprile 2011:** «16 anni insieme», l'etichetta e le candeline sulla torta li calcola `calendario.js` dall'anno, non vanno aggiornati a mano.
+- **La Giostra del Saracino no:** è un evento cittadino, non una festa (deciso dall'utente). Niente auguri.
+- **Una festa nuova si fa in quattro punti:** la riga in `assets/calendario.js`, la scena in `assets/hero3d/feste/nome.js`, il colore `--festa` in `assets/sito.css`, il vestito in `assets/logo-festa.js`. I personaggi a terra vanno tenuti tra x 4 e 14 e z 16 e 20: più avanti finiscono fuori dallo schermo dei portatili.
+- Le feste religiose restano sobrie: niente personaggi buffi né colori accesi.
+- Attrezzi comuni in `festa.js` da riusare, non da riscrivere: `persona`, `bandiera`, `festone`, `colomba`, `chioma`, `zucca`, `cuore`, `sagoma`. In estate le mongolfiere coprono la scritta: nelle feste si tolgono con `senzaPalloni`.
 
 ## Colori del sito
 - Colori sempre con le variabili di `assets/sito.css` (`var(--sun)`), mai con il codice. Se cambi un colore, un raggio o un componente, aggiorna anche `DESIGN.md` e rigenera lo screenshot della tavola.

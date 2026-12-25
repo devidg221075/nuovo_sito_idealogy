@@ -95,6 +95,7 @@ function email_cliente(array $c): array
         . $sotto . '</table></td></tr>'
         . '<tr><td class="lati" style="padding:38px 40px 34px"><h2 style="margin:0 0 24px;' . FONT_EMAIL . ';font-size:24px;line-height:30px;letter-spacing:-.4px;color:#0E1430">Cosa succede adesso</h2>'
         . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0">' . $passi . '</table>'
+        . (!empty($c['pulsante']) ? '<div style="padding:28px 0 0">' . pulsante_email($c['pulsante'][0], $c['pulsante'][1], '#0B1130', '#FFFFFF', '#0B1130') . '</div>' : '')
         . ($c['nota'] !== '' ? '<p style="margin:28px 0 0;font-size:16px;line-height:25px;color:#4A5068">' . escape_email($c['nota']) . '</p>' : '') . '</td></tr>'
         . '<tr><td class="lati" bgcolor="#F2C94C" style="background:#F2C94C;padding:30px 40px 24px;color:#0B1130">'
         . '<p style="margin:0;font-size:22px;line-height:29px;font-weight:bold;letter-spacing:-.3px">' . escape_email($c['giallo'][0]) . '</p>'
@@ -109,7 +110,7 @@ function email_cliente(array $c): array
     foreach ($c['passi'] as $i => $p) {
         $testo .= ($i + 1) . ". {$p[0]}: {$p[1]}\n";
     }
-    $testo .= ($c['nota'] !== '' ? "\n{$c['nota']}\n" : '')
+    $testo .= (!empty($c['pulsante']) ? "\n{$c['pulsante'][1]}: {$c['pulsante'][0]}\n" : '') . ($c['nota'] !== '' ? "\n{$c['nota']}\n" : '')
         . "\n{$c['giallo'][0]}\n{$c['giallo'][1]} dal lunedì al venerdì: 9:00–12:30 e 15:00–18:00.\n0575 403643\n"
         . "\nIdealogy S.r.l.\nVia XXV Aprile 12, 52100 Arezzo\ninfo@idealogy.it\n\nRicevi questa email perché il tuo indirizzo è stato scritto nel modulo {$c['modulo']} di idealogy.it. Se la richiesta non è tua, ignorala.\n";
     return [guscio_email($c['oggetto'], $c['testo'], $righe), $testo];
@@ -118,13 +119,14 @@ function email_cliente(array $c): array
 /*
  * Email per Idealogy.
  * $c: quando, tipo, nome, prima, frase [testo, evidenza], telefono, email, oggetto_risposta, avviso [segno, titolo, testo, urgente],
- *     messaggio, dati [voce => valore o [valore, link, scritta]], coda, oggetto
+ *     messaggio, pannello (link, se il pannello è acceso), dati [voce => valore o [valore, link, scritta]], coda, oggetto
  */
 function email_interna(array $c): array
 {
     $e = 'escape_email';
     $pulsanti = ($c['telefono'] !== '' ? pulsante_email('tel:' . preg_replace('/(?!^\+)[^0-9]/', '', $c['telefono']), 'Chiama ' . $c['telefono'], '#0B1130', '#FFFFFF', '#0B1130') : '')
-        . ($c['email'] !== '' ? pulsante_email('mailto:' . $c['email'] . '?subject=' . rawurlencode($c['oggetto_risposta']), $c['prima'] !== '' ? 'Scrivi a ' . $c['prima'] : 'Rispondi', '#F2C94C', '#0B1130', '#0B1130') : '');
+        . ($c['email'] !== '' ? pulsante_email('mailto:' . $c['email'] . '?subject=' . rawurlencode($c['oggetto_risposta']), $c['prima'] !== '' ? 'Scrivi a ' . $c['prima'] : 'Rispondi', '#F2C94C', '#0B1130', '#0B1130') : '')
+        . (($c['pannello'] ?? '') !== '' ? pulsante_email($c['pannello'], 'Rispondi dal pannello', '#F2C94C', '#0B1130', '#0B1130') : '');
     list($segno, $avviso, $sotto, $urgente) = $c['avviso'];
     $tinta = $urgente ? '#B42318' : '#0B1130';
     $righe = '<tr><td bgcolor="#0B1130" style="background:#0B1130"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>'
@@ -138,12 +140,16 @@ function email_interna(array $c): array
         . '<td width="60" style="width:60px;padding:16px 0 16px 16px"><table role="presentation" width="56" cellspacing="0" cellpadding="0" style="width:56px"><tr><td width="56" height="56" align="center" bgcolor="' . $tinta . '" style="width:56px;height:56px;background:' . $tinta
         . ';border-radius:14px;color:' . ($urgente ? '#FFFFFF' : '#F2C94C') . ';font-size:30px;line-height:56px;font-weight:bold">' . $e($segno) . '</td></tr></table></td>'
         . '<td style="padding:16px 18px;font-size:15px;line-height:22px;color:#4A5068"><strong style="font-size:18px;line-height:25px;color:' . ($urgente ? '#8E1B12' : '#0E1430') . '">' . $e($avviso) . '</strong><br>' . $e($sotto) . '</td></tr></table></td></tr>';
+    // Costruiscilo in 3D: la foto di quello che è stato costruito, che si tocca per riaprirlo
+    if (!empty($c['foto'])) {
+        $righe .= '<tr><td class="lati" style="padding:16px 40px 0;font-size:0;line-height:0"><a href="' . $e($c['foto'][0]) . '"><img src="cid:foto" width="520" alt="' . $e($c['foto'][1]) . '" style="display:block;width:100%;height:auto;border:0;border-radius:16px;background:#0B1130;color:#FFFFFF;font-size:16px;line-height:24px"></a></td></tr>';
+    }
     if ($c['messaggio'] !== '') {
         $righe .= '<tr><td class="lati" style="padding:16px 40px 0"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td bgcolor="#E6EAF7" style="background:#E6EAF7;border-radius:18px 18px 18px 4px;padding:18px 22px;font-size:17px;line-height:26px;color:#0E1430;overflow-wrap:anywhere;word-break:break-word">'
             . nl2br($e($c['messaggio']), false) . '</td></tr></table><p style="margin:8px 0 0 4px;font-size:14px;line-height:20px;color:#4A5068">Scritto ' . ($c['prima'] !== '' ? 'da ' . $e($c['prima']) . ' ' : '') . 'nel modulo</p></td></tr>';
     }
     $righe .= '<tr><td class="lati" style="padding:20px 40px 0"><table role="presentation" width="100%" cellspacing="0" cellpadding="0">';
-    $testo = "{$c['tipo']}\n{$c['nome']}\n{$c['frase'][0]} {$c['frase'][1]}\n\n$avviso\n$sotto\n" . ($c['messaggio'] !== '' ? "\nMessaggio:\n{$c['messaggio']}\n" : '') . "\n";
+    $testo = "{$c['tipo']}\n{$c['nome']}\n{$c['frase'][0]} {$c['frase'][1]}\n\n$avviso\n$sotto\n" . ($c['messaggio'] !== '' ? "\nMessaggio:\n{$c['messaggio']}\n" : '') . (($c['pannello'] ?? '') !== '' ? "\nRispondi dal pannello: {$c['pannello']}\n" : '') . "\n";
     $n = count($c['dati']);
     foreach ($c['dati'] as $voce => $dato) {
         $bordo = --$n > 0 ? 'border-bottom:1px solid #E3E6F0;' : '';
@@ -154,7 +160,7 @@ function email_interna(array $c): array
         }
         $righe .= '<tr><td class="voce" width="150" valign="top" style="width:150px;padding:13px 0;' . $bordo . 'font-size:15px;line-height:23px;color:#4A5068">' . $e($voce)
             . '</td><td class="dato" valign="top" style="padding:13px 0;' . $bordo . 'font-size:16px;line-height:23px;color:#0E1430;overflow-wrap:anywhere;word-break:break-word">' . $html . '</td></tr>';
-        $testo .= "$voce: " . str_replace("\n", ', ', $valore) . "\n";
+        $testo .= "$voce: " . str_replace("\n", ', ', $valore) . (is_array($dato) && $dato[2] !== '' ? " – {$dato[1]}" : '') . "\n";
     }
     $righe .= '</table></td></tr><tr><td class="lati" style="padding:28px 40px 30px;font-size:13px;line-height:21px;color:#4A5068">' . $e($c['coda']) . '</td></tr>';
     return [guscio_email($c['oggetto'], $c['frase'][0] . ' ' . $c['frase'][1] . '. ' . $avviso . '.', $righe), $testo . "\n{$c['coda']}\n"];
@@ -181,8 +187,9 @@ function posta_con_password(): array
 /*
  * Spedisce. Con la password usa il server di posta; se non risponde, prova con il programma di posta dell'hosting.
  * $immagini: nome cid => file in assets/
+ * $copia: copia nascosta (le risposte mandate dal pannello, che così restano anche nella casella)
  */
-function invia_email_modulo(string $destinatario, string $oggetto, string $html, string $testo, string $rispondiA, string $nomeRisposta, string $daNome, array $immagini, bool $automatica = false): bool
+function invia_email_modulo(string $destinatario, string $oggetto, string $html, string $testo, string $rispondiA, string $nomeRisposta, string $daNome, array $immagini, bool $automatica = false, array $allegati = [], string $copia = ''): bool
 {
     $conPassword = posta_con_password();
     foreach ($conPassword ? [$conPassword, []] : [[]] as $posta) {
@@ -206,6 +213,9 @@ function invia_email_modulo(string $destinatario, string $oggetto, string $html,
                 $mailer->UseSendmailOptions = PARAMETRI_MAIL !== '';
             }
             $mailer->addAddress($destinatario);
+            if ($copia !== '') {
+                $mailer->addBCC($copia);
+            }
             if ($rispondiA !== '') {
                 $mailer->addReplyTo($rispondiA, $nomeRisposta);
             }
@@ -215,7 +225,16 @@ function invia_email_modulo(string $destinatario, string $oggetto, string $html,
                 $mailer->addCustomHeader('X-Auto-Response-Suppress', 'All');
             }
             foreach ($immagini as $cid => $file) {
+                // Un nome è un'immagine del sito; [nome, contenuto] è una foto arrivata con il modulo
+                if (is_array($file)) {
+                    $mailer->addStringEmbeddedImage($file[1], $cid, $file[0], PHPMailer::ENCODING_BASE64, 'image/jpeg');
+                    continue;
+                }
                 $mailer->addEmbeddedImage(__DIR__ . '/../assets/' . $file, $cid, basename($file), PHPMailer::ENCODING_BASE64, 'image/png');
+            }
+            // [nome, contenuto, tipo]: le piantine del modulo Wi-Fi
+            foreach ($allegati as $file) {
+                $mailer->addStringAttachment($file[1], $file[0], PHPMailer::ENCODING_BASE64, $file[2]);
             }
             $mailer->isHTML();
             $mailer->Subject = $oggetto;

@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi aziendale in 3D: quanti apparati servono – Idealogy</title>
+<meta name="description" content="Carica la piantina o disegna gli spazi: vedi in 3D dove arriva il segnale e quanti apparati Wi-Fi 7 servono, dentro e fuori. Per aziende, negozi e studi.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Idealogy">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Wi-Fi aziendale in 3D: quanti apparati servono – Idealogy">
+<meta property="og:description" content="Carica la piantina o disegna gli spazi: vedi in 3D dove arriva il segnale e quanti apparati Wi-Fi 7 servono, dentro e fuori. Per aziende, negozi e studi.">
+<meta property="og:image" content="https://www.idealogy.it/assets/condivisione-wifi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un ufficio in 3D visto dall'alto, con gli apparati Wi-Fi e il segnale colorato sul pavimento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.idealogy.it/wifi-aziendale/">
+<meta property="og:url" content="https://www.idealogy.it/wifi-aziendale/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://www.idealogy.it/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Wi-Fi aziendale",
+   "item": "https://www.idealogy.it/wifi-aziendale/"
+  }
+ ]
+}
+</script>
+<link rel="preload" href="../assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/sito.css">
+<link rel="stylesheet" href="../costruisci-in-3d/costruisci.css">
+<link rel="stylesheet" href="wifi.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1130">
+<style>
+/* Come si parte */
+.passi{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.passi li{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.passi h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.passi p{color:var(--ink-2);font-size:15px}
+.passi .n{flex:0 0 44px;height:44px;border-radius:50%;font-weight:800;display:flex;align-items:center;justify-content:center}
+.n-sun{background:var(--sun);color:var(--navy)}.n-blue{background:var(--blue);color:#fff}.n-ok{background:var(--ok);color:#fff}
+@media (max-width: 960px){.passi{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a href="#contenuto" class="skip">Salta al contenuto</a>
+
+<!-- Barra dei contatti -->
+<div class="topbar" role="region" aria-label="Contatti rapidi">
+  <div class="tb-wrap">
+    <p class="tb-tag">Fibra, telefonia e cloud per le aziende · <strong>Arezzo</strong>, clienti in tutta Italia</p>
+    <div class="tb-act">
+      <a href="tel:+390575403643" class="tb-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="sr">Telefono: </span>0575 403643</a>
+      <a href="../contatti/#modulo" class="tb-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>SCRIVI</a>
+      <a href="../assistenza/" class="tb-btn tb-support"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1m0 4c0 3-3 4-6 4h-2"/><rect x="3" y="12" width="4" height="6" rx="1"/><rect x="17" y="12" width="4" height="6" rx="1"/></svg>ASSISTENZA</a>
+    </div>
+  </div>
+</div>
+
+<!-- Intestazione -->
+<header class="hdr">
+  <div class="hdr-wrap">
+    <a href="../" class="logo" aria-label="Idealogy, torna alla home">
+      <picture><source media="(max-width: 640px), (min-width: 1101px) and (max-width: 1240px)" srcset="../assets/logo-idealogy-breve.svg"><img src="../assets/logo-idealogy.svg" alt="" width="248" height="48" class="logo-img"></picture>
+    </a>
+    <nav class="nav-desk" aria-label="Menu principale">
+      <ul>
+        <li><a href="../" class="nav-a">Home</a></li>
+        <li class="has-drop" id="voce-chi">
+          <button type="button" class="nav-a" id="btn-chi" aria-expanded="false" aria-controls="menu-chi">Chi siamo<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop drop-1" id="menu-chi" hidden>
+            <ul>
+              <li><a href="../chi-siamo/" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>Chi è Idealogy</strong><span class="sub">Nati ad Arezzo, 1500+ clienti</span></span></a></li>
+              <li><a href="../chi-siamo/#mission" class="drop-a"><span class="ico bg-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#FFFFFF"/></svg></span><span><strong>La nostra mission</strong><span class="sub">Qualità, fiducia, semplicità</span></span></a></li>
+              <li><a href="../chi-siamo/#valori" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><strong>I nostri valori</strong><span class="sub">Integrità, impegno, innovazione</span></span></a></li>
+              <li><a href="../chi-siamo/#cosa-facciamo" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/></svg></span><span><strong>Cosa facciamo</strong><span class="sub">Comunicazione, IT e cloud</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-drop" id="voce-servizi">
+          <button type="button" class="nav-a nav-on" id="btn-servizi" aria-expanded="false" aria-controls="menu-servizi">Servizi<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop" id="menu-servizi" hidden>
+            <ul>
+              <li><a href="../connettivita-fibra/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/></svg></span><span><strong>Connettività in fibra</strong><span class="sub">FTTH, FTTC, FTTO e GBE</span></span></a></li>
+              <li><a href="../wifi-aziendale/" class="drop-a" aria-current="page"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 20v-4M8 20h8M8.5 12.5a5 5 0 0 1 7 0M5.5 9.5a9.2 9.2 0 0 1 13 0M2.5 6.5a13.4 13.4 0 0 1 19 0"/></svg></span><span><strong>Wi-Fi aziendale</strong><span class="sub">Progettalo in 3D</span></span></a></li>
+              <li><a href="../telefonia-voip/" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><strong>Telefonia VoIP</strong><span class="sub">Chiamate HD, numero conservato</span></span></a></li>
+              <li><a href="../centralino-cloud/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2C94C" aria-hidden="true"><path d="M18 10a5 5 0 0 0-9.7-1.5A4 4 0 1 0 7 18h11a4 4 0 0 0 0-8z"/></svg></span><span><strong>Centralino in cloud</strong><span class="sub">Idealogy PBX, app e IVR</span></span></a></li>
+              <li><a href="../intelligenza-artificiale/" class="drop-a"><span class="ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0"/></svg></span><span><strong>Idealogylogòs</strong><span class="sub">Assistente vocale per il centralino</span></span></a></li>
+              <li><a href="../siti-web-domini-email/" class="drop-a"><span class="ico bg-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><strong>Web, domini ed email</strong><span class="sub">Siti, e-commerce, caselle</span></span></a></li>
+              <li><a href="../datacenter-cloud/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></span><span><strong>Datacenter e cloud</strong><span class="sub">Server virtuali, backup, housing</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-drop" id="voce-suite">
+          <button type="button" class="nav-a" id="btn-suite" aria-expanded="false" aria-controls="menu-suite">Suite Voce<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop drop-suite" id="menu-suite" hidden>
+            <ul>
+              <li><a href="../suite-voce/" class="drop-a suite-overview"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span><strong>Panoramica Suite Voce</strong><span class="sub">Add-on disponibili solo con il centralino Idealogy PBX</span></span></a></li>
+              <li><a href="../suite-voce/analisi/" class="drop-a"><span class="ico bg-sun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span><span><strong>Analisi delle chiamate</strong><span class="sub">Volumi, esiti e tempi di risposta</span></span></a></li>
+              <li><a href="../suite-voce/chiamate-perse/" class="drop-a"><span class="ico bg-navy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 3H4l-1 2c0 8 8 16 16 16l2-1v-3l-5-2-2 2c-3-1-6-4-7-7l2-2-2-5ZM15 4l5 5m0-5-5 5"/></svg></span><span><strong>Chiamate perse</strong><span class="sub">Richiami e richieste da recuperare</span></span></a></li>
+              <li><a href="../suite-voce/backup/" class="drop-a"><span class="ico bg-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM4 10h16m-8 2v5m-2-2 2 2 2-2"/></svg></span><span><strong>Backup</strong><span class="sub">Copie e ripristino</span></span></a></li>
+              <li><a href="../suite-voce/costi/" class="drop-a"><span class="ico bg-sun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M18 5a8 8 0 1 0 0 14M4 10h10M4 14h10"/></svg></span><span><strong>Costi della telefonia</strong><span class="sub">Consumi e costi per reparto</span></span></a></li>
+              <li><a href="../suite-voce/ticket/" class="drop-a"><span class="ico bg-navy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4Zm9 3v1m0 3v1m0 3v1"/></svg></span><span><strong>Ticket e assistenza</strong><span class="sub">Richieste di assistenza</span></span></a></li>
+              <li><a href="../suite-voce/campagne/" class="drop-a"><span class="ico bg-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 10v4h4l10 4V6l-10 4Zm4 4 2 6h3l-2-5m10-6 2-2m-2 8 2 2"/></svg></span><span><strong>Chiamate in uscita</strong><span class="sub">Campagne e richiami</span></span></a></li>
+              <li><a href="../suite-voce/feedback/" class="drop-a"><span class="ico bg-sun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h16v12h-9l-5 4v-4H4Zm4 6 2 2 5-5"/></svg></span><span><strong>Feedback dei clienti</strong><span class="sub">Riscontri dopo la chiamata</span></span></a></li>
+              <li><a href="../suite-voce/pannello/" class="drop-a"><span class="ico bg-navy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 4h18v13H3Zm9 13v4m-4 0h8M6 13l4-4 3 2 4-4"/></svg></span><span><strong>Pannello in tempo reale</strong><span class="sub">Code e attività in diretta</span></span></a></li>
+              <li><a href="../suite-voce/tracciamento/" class="drop-a"><span class="ico bg-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 5a2 2 0 1 0 0 .01ZM18 19a2 2 0 1 0 0 .01ZM8 5h7a3 3 0 0 1 0 6H9a4 4 0 0 0 0 8h5"/></svg></span><span><strong>Tracciamento delle chiamate</strong><span class="sub">Percorso e trasferimenti</span></span></a></li>
+              <li><a href="../suite-voce/instradamento/" class="drop-a"><span class="ico bg-sun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h5m0 0V6h11m-11 6v6h11M17 3l3 3-3 3m0 6 3 3-3 3"/></svg></span><span><strong>Instradamento avanzato</strong><span class="sub">Regole di risposta</span></span></a></li>
+              <li><a href="../suite-voce/monitoraggio/" class="drop-a"><span class="ico bg-navy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span><strong>Monitoraggio del centralino</strong><span class="sub">Stato del servizio voce</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-drop" id="voce-ai">
+          <button type="button" class="nav-a" id="btn-suite-ai" aria-expanded="false" aria-controls="menu-suite-ai">Suite AI<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop drop-suite" id="menu-suite-ai" hidden>
+            <ul>
+              <li><a href="../suite-ai/" class="drop-a suite-overview"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg></span><span><strong>Panoramica Suite AI</strong><span class="sub">Add-on disponibili solo con il centralino Idealogy PBX</span></span></a></li>
+              <li><a href="../suite-ai/bot/" class="drop-a"><span class="ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg></span><span><strong>Bot</strong><span class="sub">Risposte automatiche e passaggio all’operatore</span></span></a></li>
+              <li><a href="../suite-ai/live-chat/" class="drop-a"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16v12H9l-5 4zM8 9h8m-8 3h5"/></svg></span><span><strong>Live Chat</strong><span class="sub">Chat sul sito e assistenza con un operatore</span></span></a></li>
+              <li><a href="../suite-ai/memo/" class="drop-a"><span class="ico bg-navy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h4"/></svg></span><span><strong>Memo</strong><span class="sub">Dalle conversazioni ai dati strutturati</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-drop" id="voce-soluzioni">
+          <button type="button" class="nav-a" id="btn-soluzioni" aria-expanded="false" aria-controls="menu-soluzioni">Soluzioni<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop drop-suite" id="menu-soluzioni" hidden>
+            <ul>
+              <li><a href="../soluzioni-su-progetto/" class="drop-a suite-overview"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6v7H4zm10-9h6v7h-6zM7 13V7h7m3 4v6h-7"/></svg></span><span><strong>Soluzioni su progetto</strong><span class="sub">Voce, AI e integrazioni su misura</span></span></a></li>
+              <li><a href="../costruisci-in-3d/" class="drop-a"><span class="ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span><strong>Costruiscilo in 3D</strong><span class="sub">Ufficio, negozio o condominio</span></span></a></li>
+              <li><a href="../aziende/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6M7 7h4M7 11h4M7 15h4"/></svg></span><span><strong>Aziende</strong><span class="sub">Più sedi, banda garantita</span></span></a></li>
+              <li><a href="../studi-professionali/" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><strong>Studi professionali</strong><span class="sub">Commercialisti, legali, medici</span></span></a></li>
+              <li><a href="../negozi-retail/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18"/><path d="M10 20v-6h4v6"/></svg></span><span><strong>Negozi e retail</strong><span class="sub">Cassa, POS, Wi-Fi clienti</span></span></a></li>
+              <li><a href="../privati-condomini/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span><strong>Privati e condomini</strong><span class="sub">Fibra per la casa e il condominio</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="has-drop" id="voce-wiki">
+          <button type="button" class="nav-a" id="btn-wiki" aria-expanded="false" aria-controls="menu-wiki">Wiki<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop drop-suite" id="menu-wiki" hidden>
+            <ul>
+              <li><a href="../wiki/" class="drop-a suite-overview"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3zm9 2v14"/></svg></span><span><strong>Panoramica Wiki</strong><span class="sub">Guide e risposte sui servizi Idealogy</span></span></a></li>
+              <li><a href="../wiki/messaggio-vocale-ai/" class="drop-a"><span class="ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg></span><span><strong>Crea un messaggio vocale con l’AI</strong><span class="sub">Dal testo alla prova sul PBX</span></span></a></li>
+              <li><a href="../wiki/chiusura-ferie/" class="drop-a"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5m8-5v5M9 15h6"/></svg></span><span><strong>Imposta una chiusura per ferie</strong><span class="sub">Orari, messaggio e riapertura</span></span></a></li>
+              <li><a href="../wiki/interni-gruppi-code/" class="drop-a"><span class="ico bg-navy" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 4h6v5H3zm12 0h6v5h-6zM9 16h6v5H9zM6 9v3h12V9m-6 3v4"/></svg></span><strong>Interni, gruppi e code</strong></a></li>
+              <li><a href="../wiki/deviazioni-trasferimenti/" class="drop-a"><span class="ico bg-blue" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 19v-5a4 4 0 0 1 4-4h11m-5-5 5 5-5 5"/></svg></span><strong>Deviazioni e trasferimenti</strong></a></li>
+              <li><a href="../wiki/suite-voce/" class="drop-a"><span class="ico bg-sun" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span><strong>Suite Voce</strong></a></li>
+              <li><a href="../wiki/suite-ai/" class="drop-a"><span class="ico bg-navy" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0"/></svg></span><strong>Suite AI</strong></a></li>
+              <li><a href="../wiki/assistenza/" class="drop-a"><span class="ico bg-blue" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 13v-1a8 8 0 0 1 16 0v1m0 4c0 3-3 4-6 4h-2M4 12h3v6H4zm13 0h3v6h-3z"/></svg></span><strong>Primi controlli</strong></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-drop drop-dx" id="voce-contatti">
+          <button type="button" class="nav-a" id="btn-contatti" aria-expanded="false" aria-controls="menu-contatti">Contatti<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop drop-1" id="menu-contatti" hidden>
+            <ul>
+              <li><a href="../contatti/" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><strong>Contatti</strong><span class="sub">Scrivici, chiamaci, sede</span></span></a></li>
+              <li><a href="../diventa-partner/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M17 8v6M14 11h6"/></svg></span><span><strong>Diventa partner</strong><span class="sub">Installatori, integratori, agenti</span></span></a></li>
+              <li><a href="../privacy/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><strong>Privacy</strong><span class="sub">Come trattiamo i tuoi dati</span></span></a></li>
+              <li><a href="../cookie/" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3.5-3.5A3 3 0 0 1 14.5 5 3 3 0 0 1 12 3z"/><path d="M8.5 9.5h.01M14 15h.01M9 15.5h.01"/></svg></span><span><strong>Cookie</strong><span class="sub">Le tue scelte sui cookie</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <a href="../verifica-copertura/" class="cta hdr-cta">Verifica copertura</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu">
+      <svg class="ico-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-chiudi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- Menù per il telefono -->
+  <nav class="mob-panel" id="menu-mobile" aria-label="Menu per il telefono" hidden>
+    <ul>
+      <li><a href="../" class="mob-a">Home</a></li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-chi-mob" aria-expanded="false" aria-controls="sub-chi-mob">Chi siamo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-chi-mob" hidden>
+          <li><a href="../chi-siamo/">Chi è Idealogy</a></li>
+          <li><a href="../chi-siamo/#mission">La nostra mission</a></li>
+          <li><a href="../chi-siamo/#valori">I nostri valori</a></li>
+          <li><a href="../chi-siamo/#cosa-facciamo">Cosa facciamo</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-servizi-mob" aria-expanded="false" aria-controls="sub-servizi-mob">Servizi<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-servizi-mob" hidden>
+          <li><a href="../connettivita-fibra/">Connettività in fibra</a></li>
+          <li><a href="../wifi-aziendale/" aria-current="page">Wi-Fi aziendale</a></li>
+          <li><a href="../telefonia-voip/">Telefonia VoIP</a></li>
+          <li><a href="../centralino-cloud/">Centralino in cloud</a></li>
+          <li><a href="../intelligenza-artificiale/">Idealogylogòs</a></li>
+          <li><a href="../siti-web-domini-email/">Web, domini ed email</a></li>
+          <li><a href="../datacenter-cloud/">Datacenter e cloud</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-suite-mob" aria-expanded="false" aria-controls="sub-suite-mob">Suite Voce<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-suite-mob" hidden>
+          <li><a href="../suite-voce/" class="suite-overview"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span>Panoramica Suite Voce<small class="suite-overview-note">Solo per il centralino Idealogy PBX</small></span></a></li>
+          <li><a href="../suite-voce/analisi/">Analisi delle chiamate</a></li>
+          <li><a href="../suite-voce/chiamate-perse/">Chiamate perse</a></li>
+          <li><a href="../suite-voce/backup/">Backup</a></li>
+          <li><a href="../suite-voce/costi/">Costi della telefonia</a></li>
+          <li><a href="../suite-voce/ticket/">Ticket e assistenza</a></li>
+          <li><a href="../suite-voce/campagne/">Chiamate in uscita</a></li>
+          <li><a href="../suite-voce/feedback/">Feedback dei clienti</a></li>
+          <li><a href="../suite-voce/pannello/">Pannello in tempo reale</a></li>
+          <li><a href="../suite-voce/tracciamento/">Tracciamento delle chiamate</a></li>
+          <li><a href="../suite-voce/instradamento/">Instradamento avanzato</a></li>
+          <li><a href="../suite-voce/monitoraggio/">Monitoraggio del centralino</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-suite-ai-mob" aria-expanded="false" aria-controls="sub-suite-ai-mob">Suite AI<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-suite-ai-mob" hidden>
+          <li><a href="../suite-ai/" class="suite-overview"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg></span><span>Panoramica Suite AI<small class="suite-overview-note">Solo per il centralino Idealogy PBX</small></span></a></li>
+          <li><a href="../suite-ai/bot/">Bot</a></li>
+          <li><a href="../suite-ai/live-chat/">Live Chat</a></li>
+          <li><a href="../suite-ai/memo/">Memo</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-soluzioni-mob" aria-expanded="false" aria-controls="sub-soluzioni-mob">Soluzioni<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-soluzioni-mob" hidden>
+          <li><a href="../soluzioni-su-progetto/" class="suite-overview"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6v7H4zm10-9h6v7h-6zM7 13V7h7m3 4v6h-7"/></svg></span><span>Soluzioni su progetto<small class="suite-overview-note">Voce, AI e integrazioni su misura</small></span></a></li>
+          <li><a href="../costruisci-in-3d/">Costruiscilo in 3D</a></li>
+          <li><a href="../aziende/">Aziende</a></li>
+          <li><a href="../studi-professionali/">Studi professionali</a></li>
+          <li><a href="../negozi-retail/">Negozi e retail</a></li>
+          <li><a href="../privati-condomini/">Privati e condomini</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <button type="button" class="mob-btn" id="btn-wiki-mob" aria-expanded="false" aria-controls="sub-wiki-mob">Wiki<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-wiki-mob" hidden>
+          <li><a href="../wiki/" class="suite-overview"><span class="ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3zm9 2v14"/></svg></span><span>Panoramica Wiki</span></a></li>
+          <li><a href="../wiki/messaggio-vocale-ai/">Crea un messaggio vocale con l’AI</a></li>
+          <li><a href="../wiki/chiusura-ferie/">Imposta una chiusura per ferie</a></li>
+          <li><a href="../wiki/interni-gruppi-code/">Interni, gruppi e code</a></li>
+          <li><a href="../wiki/deviazioni-trasferimenti/">Deviazioni e trasferimenti</a></li>
+          <li><a href="../wiki/suite-voce/">Suite Voce</a></li>
+          <li><a href="../wiki/suite-ai/">Suite AI</a></li>
+          <li><a href="../wiki/assistenza/">Primi controlli</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-contatti-mob" aria-expanded="false" aria-controls="sub-contatti-mob">Contatti<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-contatti-mob" hidden>
+          <li><a href="../contatti/">Contatti</a></li>
+          <li><a href="../diventa-partner/">Diventa partner</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../cookie/">Cookie</a></li>
+        </ul>
+      </li>
+    </ul>
+    <a href="../verifica-copertura/" class="mob-cta">Verifica copertura</a>
+  </nav>
+</header>
+
+<main id="contenuto">
+
+<section class="uf wf tre-d" id="progetta" aria-labelledby="uf-title" data-wifi>
+  <div class="uf-in">
+    <div class="uf-testi">
+      <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>WI-FI AZIENDALE</p>
+      <h1 class="h-sec" id="uf-title">Il Wi-Fi giusto per i tuoi spazi, in&nbsp;3D.</h1>
+      <p class="uf-sotto">Raccontaci com'è fatto il posto: vedi dove arriva il segnale e quanti apparati servono, più o meno.</p>
+    </div>
+
+    <div class="uf-palco">
+      <div class="uf-tre solo-uf3d" data-stanza></div>
+      <canvas class="wf-pianta" data-pianta role="img" aria-label="La piantina di quello che hai descritto"></canvas>
+      <p class="wf-legenda" data-legenda hidden><span class="wf-l1">Forte</span><span class="wf-l2">Buono</span><span class="wf-l3">Debole</span></p>
+      <p class="uf-conto" data-conto aria-hidden="true"></p>
+      <p class="uf-nota" data-nota></p>
+    </div>
+
+    <form class="uf-scelte wf-guida" aria-label="Il tuo progetto, in cinque passi" onsubmit="return false">
+      <ol class="wf-passi" data-passi>
+        <li><button type="button">Spazi</button></li><li><button type="button">Muri</button></li><li><button type="button">Rete</button></li><li><button type="button">Persone</button></li><li><button type="button">Risultato</button></li>
+      </ol>
+
+      <div class="wf-schermo" data-schermo="0">
+        <h2 class="wf-t" tabindex="-1" data-inizio>Che posto è?</h2>
+        <fieldset>
+          <legend class="sr">Tipo di attività</legend>
+          <div class="wf-scelte "><label><input type="radio" name="wf-tipo" value="azienda" data-nome="Azienda"><span>Azienda</span></label><label><input type="radio" name="wf-tipo" value="studio" data-nome="Studio"><span>Studio</span></label><label><input type="radio" name="wf-tipo" value="negozio" data-nome="Negozio"><span>Negozio</span></label><label><input type="radio" name="wf-tipo" value="farmacia" data-nome="Farmacia"><span>Farmacia</span></label><label><input type="radio" name="wf-tipo" value="ristorante" data-nome="Ristorante o bar"><span>Ristorante o bar</span></label><label><input type="radio" name="wf-tipo" value="hotel" data-nome="Hotel o B&amp;B"><span>Hotel o B&amp;B</span></label><label><input type="radio" name="wf-tipo" value="ambulatorio" data-nome="Ambulatorio"><span>Ambulatorio</span></label><label><input type="radio" name="wf-tipo" value="magazzino" data-nome="Magazzino"><span>Magazzino</span></label><label><input type="radio" name="wf-tipo" value="centro" data-nome="Centro commerciale"><span>Centro commerciale</span></label><label><input type="radio" name="wf-tipo" value="condominio" data-nome="Condominio"><span>Condominio</span></label><label><input type="radio" name="wf-tipo" value="altro" data-nome="Altro"><span>Altro</span></label></div>
+        </fieldset>
+        <fieldset>
+          <legend class="sr">Quanti piani</legend>
+        <div class="uf-num" data-num="piani">
+          <span class="uf-nome" id="wf-piani">Piani da coprire</span>
+          <div class="uf-passi" role="group" aria-labelledby="wf-piani"><button type="button" data-scatto="-1" aria-label="Un piano in meno">−</button><output aria-live="polite"></output><button type="button" data-scatto="1" aria-label="Un piano in più">+</button></div>
+        </div>
+        </fieldset>
+        <div class="wf-piani" data-piani role="group" aria-label="Quale piano" hidden></div>
+        <fieldset>
+          <legend>Come vuoi descriverlo?</legend>
+          <div class="wf-modi">
+            <label><input type="radio" name="wf-modo" data-modo value="stanze"><span><b>Rispondo io</b><small>Metri e stanze, si disegna da solo</small></span></label>
+            <label><input type="radio" name="wf-modo" data-modo value="foto"><span><b>Ho la piantina</b><small>Foto, schermata o PDF</small></span></label>
+            <label><input type="radio" name="wf-modo" data-modo value="disegna"><span><b>La disegno</b><small>Stanza per stanza, sul foglio</small></span></label>
+          </div>
+        </fieldset>
+        <div class="wf-foto" data-modo-solo="foto">
+          <input type="file" id="wf-file" data-foto-file accept="image/*,application/pdf" aria-label="La piantina del piano" hidden>
+          <div class="wf-foto-tasti"><button type="button" class="btn btn-sun" data-foto-scegli>Scegli il file</button><button type="button" class="btn btn-ghost" data-foto-via hidden>Togli</button></div>
+          <p class="wf-detto" data-foto-detto role="status"></p>
+          <p class="wf-piccolo">La piantina resta sul tuo dispositivo finché non premi «Manda la richiesta».</p>
+        </div>
+        <div data-modo-solo="disegna">
+        <div class="uf-num" data-num="foglio">
+          <span class="uf-nome" id="wf-foglio">Largo quanto<small>Il foglio su cui disegni. Un quadretto è un metro</small></span>
+          <div class="uf-passi" role="group" aria-labelledby="wf-foglio"><button type="button" data-scatto="-1" aria-label="Foglio più piccolo">−</button><output aria-live="polite"></output><button type="button" data-scatto="1" aria-label="Foglio più grande">+</button></div>
+        </div>
+          <p class="wf-detto" data-disegno-detto role="status"></p>
+          <button type="button" class="wf-link" data-disegno-via>Togli l'ultima stanza</button>
+        </div>
+        <fieldset data-modo-solo="stanze foto">
+          <legend class="sr">Misure del piano</legend>
+        <div class="uf-num" data-num="mq">
+          <label for="wf-mq">Metri quadri<small>Vanno bene anche a occhio</small></label>
+          <div class="uf-passi"><button type="button" data-scatto="-1" aria-label="Meno metri quadri">−</button><output for="wf-mq"></output><button type="button" data-scatto="1" aria-label="Più metri quadri">+</button></div>
+          <input id="wf-mq" type="range" min="0" max="10" step="1">
+        </div>
+        <div class="uf-num" data-num="n">
+          <label for="wf-n">Stanze</label>
+          <div class="uf-passi"><button type="button" data-scatto="-1" aria-label="Una stanza in meno">−</button><output for="wf-n"></output><button type="button" data-scatto="1" aria-label="Una stanza in più">+</button></div>
+          <input id="wf-n" type="range" min="0" max="10" step="1">
+        </div>
+          <label class="wf-spunta" data-modo-solo="stanze"><input type="checkbox" data-so-metri><span>So i metri di ogni stanza</span></label>
+          <div class="wf-metri" data-metri hidden></div>
+        </fieldset>
+      </div>
+
+      <div class="wf-schermo" data-schermo="1" hidden>
+        <h2 class="wf-t" tabindex="-1" data-inizio>Muri, soffitti e spazi aperti</h2>
+        <fieldset>
+          <legend>I muri tra le stanze</legend>
+          <div class="wf-scelte "><label><input type="radio" name="wf-muri" value="cartongesso"><span>Cartongesso</span></label><label><input type="radio" name="wf-muri" value="mattone"><span>Mattoni</span></label><label><input type="radio" name="wf-muri" value="vetro"><span>Vetro</span></label><label><input type="radio" name="wf-muri" value="pietra"><span>Pietra o muri antichi</span></label><label><input type="radio" name="wf-muri" value="cemento"><span>Cemento armato</span></label></div>
+        </fieldset>
+        <fieldset>
+          <legend>Il soffitto</legend>
+          <div class="wf-scelte "><label><input type="radio" name="wf-soffitto" value="normale"><span>Normale</span></label><label><input type="radio" name="wf-soffitto" value="contro"><span>Controsoffitto</span></label><label><input type="radio" name="wf-soffitto" value="travi"><span>Travi a vista</span></label><label><input type="radio" name="wf-soffitto" value="alto"><span>Alto, oltre 4 metri</span></label></div>
+        </fieldset>
+        <fieldset>
+          <legend class="sr">All'aperto</legend>
+        <div class="uf-num" data-num="fuori">
+          <label for="wf-fuori">Metri quadri all'aperto<small>Cortile, piazzale, tavoli fuori. Zero se non serve</small></label>
+          <div class="uf-passi"><button type="button" data-scatto="-1" aria-label="Meno metri quadri">−</button><output for="wf-fuori"></output><button type="button" data-scatto="1" aria-label="Più metri quadri">+</button></div>
+          <input id="wf-fuori" type="range" min="0" max="10" step="1">
+        </div>
+        </fieldset>
+      </div>
+
+      <div class="wf-schermo" data-schermo="2" hidden>
+        <h2 class="wf-t" tabindex="-1" data-inizio>Cosa c'è già</h2>
+        <p class="wf-p">Scegli cosa segnare e tocca la piantina nel punto giusto. Se non hai voglia, bastano i numeri qui sotto.</p>
+        <div class="wf-piani" data-piani role="group" aria-label="Quale piano" hidden></div>
+        <fieldset>
+          <legend class="sr">Cosa segnare sulla piantina</legend>
+          <div class="wf-attrezzi"><label><input type="radio" name="wf-attrezzo" value="gira"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4h-4"/></svg>Gira</span></label><label><input type="radio" name="wf-attrezzo" value="punti"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15v-4h2V9h4v2h2v4z"/></svg>Punto di rete</span></label><label><input type="radio" name="wf-attrezzo" value="pc"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Computer</span></label><label><input type="radio" name="wf-attrezzo" value="muro"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 12h18M9 5v7M15 12v7"/></svg>Muro spesso</span></label><label><input type="radio" name="wf-attrezzo" value="fumo"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a7 4 0 0 1 14 0zM8 12v2M12 12v5M16 12v2"/></svg>Sensore di fumo</span></label><label><input type="radio" name="wf-attrezzo" value="radio"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="16" height="6" rx="2"/><path d="M8 13V7M16 13V7M8 16h.01"/></svg>Altro apparato radio</span></label><label><input type="radio" name="wf-attrezzo" value="togli"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>Togli</span></label></div>
+        </fieldset>
+        <fieldset>
+          <legend class="sr">Quanti ce ne sono</legend>
+        <div class="uf-num" data-num="punti">
+          <span class="uf-nome" id="wf-punti">Punti di rete<small>Le prese a muro per il cavo</small></span>
+          <div class="uf-passi" role="group" aria-labelledby="wf-punti"><button type="button" data-scatto="-1" aria-label="Un punto in meno">−</button><output aria-live="polite"></output><button type="button" data-scatto="1" aria-label="Un punto in più">+</button></div>
+        </div>
+        <div class="uf-num" data-num="pc">
+          <span class="uf-nome" id="wf-pc">Computer</span>
+          <div class="uf-passi" role="group" aria-labelledby="wf-pc"><button type="button" data-scatto="-1" aria-label="Un computer in meno">−</button><output aria-live="polite"></output><button type="button" data-scatto="1" aria-label="Un computer in più">+</button></div>
+        </div>
+        <div class="uf-num" data-num="fumo">
+          <span class="uf-nome" id="wf-fumo">Sensori di fumo o antincendio<small>Gli apparati vanno montati a distanza</small></span>
+          <div class="uf-passi" role="group" aria-labelledby="wf-fumo"><button type="button" data-scatto="-1" aria-label="Un sensore in meno">−</button><output aria-live="polite"></output><button type="button" data-scatto="1" aria-label="Un sensore in più">+</button></div>
+        </div>
+        <div class="uf-num" data-num="radio">
+          <span class="uf-nome" id="wf-radio">Altri apparati radio<small>Vecchio Wi-Fi, allarme senza fili, ponti radio</small></span>
+          <div class="uf-passi" role="group" aria-labelledby="wf-radio"><button type="button" data-scatto="-1" aria-label="Uno in meno">−</button><output aria-live="polite"></output><button type="button" data-scatto="1" aria-label="Uno in più">+</button></div>
+        </div>
+        </fieldset>
+      </div>
+
+      <div class="wf-schermo" data-schermo="3" hidden>
+        <h2 class="wf-t" tabindex="-1" data-inizio>Chi lo usa e per cosa</h2>
+        <fieldset>
+          <legend class="sr">Quante persone</legend>
+        <div class="uf-num" data-num="persone">
+          <label for="wf-persone">Persone collegate insieme<small>Nel momento più pieno, clienti compresi</small></label>
+          <div class="uf-passi"><button type="button" data-scatto="-1" aria-label="Meno persone">−</button><output for="wf-persone"></output><button type="button" data-scatto="1" aria-label="Più persone">+</button></div>
+          <input id="wf-persone" type="range" min="0" max="10" step="1">
+        </div>
+        </fieldset>
+        <fieldset>
+          <legend>Cosa ci deve funzionare</legend>
+          <ul class="uf-servizi" role="list">
+          <li><label><input type="checkbox" id="wf-u-ospiti" data-ospiti><span class="uf-int" aria-hidden="true"></span><span><b>Rete per gli ospiti</b><small>Separata da quella di lavoro</small></span></label></li>
+          <li><label><input type="checkbox" id="wf-u-telefonate" data-uso="telefonate"><span class="uf-int" aria-hidden="true"></span><span><b>Telefonate in Wi-Fi</b><small>Dal cellulare o dal cordless, anche camminando</small></span></label></li>
+          <li><label><input type="checkbox" id="wf-u-video" data-uso="video"><span class="uf-int" aria-hidden="true"></span><span><b>Videochiamate</b><small>Riunioni senza scatti</small></span></label></li>
+          <li><label><input type="checkbox" id="wf-u-casse" data-uso="casse"><span class="uf-int" aria-hidden="true"></span><span><b>Casse e POS</b><small>Per incassare senza attese</small></span></label></li>
+          <li><label><input type="checkbox" id="wf-u-telecamere" data-uso="telecamere"><span class="uf-int" aria-hidden="true"></span><span><b>Telecamere</b><small>Videosorveglianza e citofoni</small></span></label></li>
+          <li><label><input type="checkbox" id="wf-u-lettori" data-uso="lettori"><span class="uf-int" aria-hidden="true"></span><span><b>Lettori e palmari</b><small>Codici a barre, comande, inventario</small></span></label></li>
+          <li><label><input type="checkbox" id="wf-u-sensori" data-uso="sensori"><span class="uf-int" aria-hidden="true"></span><span><b>Sensori e allarmi</b><small>Temperatura, porte, antifurto senza fili</small></span></label></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <div class="wf-schermo" data-schermo="4" hidden>
+        <h2 class="wf-t" tabindex="-1" data-inizio><span data-titolo-ap>Ti servono circa</span> <span class="wf-num" data-quanti aria-live="polite">…</span> apparati<span data-quanti-fuori></span></h2>
+        <p class="wf-p">È una stima fatta con i tuoi dati, non una misura. Il numero definitivo te lo diciamo noi, con un sopralluogo se serve.</p>
+        <ul class="wf-modelli" data-modelli role="list"></ul>
+        <div class="wf-piani" data-piani role="group" aria-label="Quale piano" hidden></div>
+        <fieldset class="wf-tuoi">
+          <legend>Vuoi provare tu?</legend>
+          <p class="wf-p">Trascina gli apparati sulla piantina: il segnale cambia mentre li sposti.</p>
+        <div class="uf-num" data-num="ap">
+          <span class="uf-nome" id="wf-ap">Apparati su questo piano</span>
+          <div class="uf-passi" role="group" aria-labelledby="wf-ap"><button type="button" data-scatto="-1" aria-label="Un apparato in meno">−</button><output aria-live="polite"></output><button type="button" data-scatto="1" aria-label="Un apparato in più">+</button></div>
+        </div>
+          <div class="wf-scelte "><label><input type="radio" name="wf-modello" value="lite"><span>U7 Lite</span></label><label><input type="radio" name="wf-modello" value="lr"><span>U7 Long Range</span></label></div>
+          <p class="wf-detto" data-copre role="status"></p>
+          <button type="button" class="wf-link" data-ap-tuoi hidden>Rimetti quelli consigliati</button>
+        </fieldset>
+        <ul class="wf-consigli" data-consigli></ul>
+      </div>
+
+      <div class="uf-fine">
+        <div class="uf-tasti" data-finale hidden>
+          <button type="button" class="cta btn btn-sun uf-manda" data-manda>Mandaci il progetto</button>
+          <button type="button" class="btn btn-ghost uf-condividi" data-condividi><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>Condividi</button>
+        </div>
+        <div class="wf-avanti"><button type="button" class="btn btn-ghost uf-condividi" data-indietro hidden>Indietro</button><button type="button" class="cta btn btn-sun uf-manda" data-avanti>Avanti</button></div>
+        <p class="uf-detto" data-detto role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sec uf-richiesta" id="manda" aria-labelledby="ri-title" data-richiesta data-modulo hidden>
+  <div class="ri-griglia" data-da-inviare>
+    <div>
+      <h2 class="h-sec" id="ri-title" tabindex="-1">Ci pensiamo noi.</h2>
+      <p class="sec-sub">Vi risentiamo entro 5 giorni lavorativi. Se per essere precisi serve un sopralluogo, lo organizziamo insieme.</p>
+      <div class="ri-foto" data-foto hidden><img alt="Il tuo progetto Wi-Fi, in 3D"></div>
+      <dl class="ri-dati" data-dati></dl>
+      <a class="more" href="#progetta">Cambia qualcosa</a>
+    </div>
+    <form class="ct-form ri-form" data-invio action="../invia.php" method="post" enctype="multipart/form-data" aria-labelledby="ri-title">
+      <input type="hidden" name="pagina" value="wifi"><input type="hidden" name="argomento" value="Preventivo"><input type="hidden" name="interesse" value="Wi-Fi aziendale"><input type="hidden" name="progetto" value=""><input type="hidden" name="stima" value="">
+      <div hidden><label for="r-riepilogo">Il mio progetto</label><textarea id="r-riepilogo" name="riepilogo" readonly></textarea></div>
+      <div class="field"><label for="r-nome">Nome e cognome <span class="req" aria-hidden="true">*</span></label><input id="r-nome" name="nome" type="text" autocomplete="name" required></div>
+      <div class="fields">
+        <div class="field f-email"><label for="r-email">Email <span class="req" aria-hidden="true">*</span></label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field f-tel"><label for="r-tel">Telefono</label><input id="r-tel" name="telefono" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="r-azienda">Azienda o attività</label><input id="r-azienda" name="azienda" type="text" autocomplete="organization"></div>
+      <div class="field"><label for="r-indirizzo">Indirizzo con numero civico <span class="req" aria-hidden="true">*</span></label><input id="r-indirizzo" name="indirizzo" type="text" autocomplete="street-address" required></div>
+      <div class="fields">
+        <div class="field wf-cap"><label for="r-cap">CAP</label><input id="r-cap" name="cap" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></div>
+        <div class="field wf-com"><label for="r-comune">Comune <span class="req" aria-hidden="true">*</span></label><input id="r-comune" name="comune" type="text" autocomplete="address-level2" required></div>
+        <div class="field wf-prov"><label for="r-prov">Prov.</label><input id="r-prov" name="provincia" type="text" maxlength="2" autocomplete="address-level1"></div>
+      </div>
+      <div class="field"><label for="r-zona">Zona o frazione</label><input id="r-zona" name="zona" type="text"></div>
+      <div class="fields">
+        <div class="field f-tel"><label for="r-linea">Linea di oggi</label><select id="r-linea" name="linea"><option value="">Scegli</option><option>Nessuna linea</option><option>ADSL</option><option>Fibra FTTC</option><option>Fibra FTTH</option><option>Radio o FWA</option><option>Non so</option></select></div>
+        <div class="field f-tel"><label for="r-operatore">Operatore</label><input id="r-operatore" name="operatore" type="text"></div>
+      </div>
+      <p class="wf-linea" data-linea-detto role="status"></p>
+      <div class="check"><input id="r-copertura" name="copertura" type="checkbox" value="1" checked><label for="r-copertura">Controllate anche quale fibra Idealogy arriva qui. È gratis.</label></div>
+      <div class="field"><label for="r-note">Vuoi aggiungere qualcosa?</label><textarea id="r-note" name="messaggio" rows="3"></textarea></div>
+      <div class="check"><input id="r-priv" name="privacy" type="checkbox" required><label for="r-priv">Ho letto l'<a href="../privacy/">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. <span class="req" aria-hidden="true">*</span></label></div>
+      <div class="hp" aria-hidden="true"><label for="r-sito">Non compilare questo campo</label><input id="r-sito" name="sito" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="form-err" role="alert" hidden></p>
+      <button type="submit" class="cta btn-send">Manda la richiesta</button>
+      <p class="note">I campi con <span class="req" aria-hidden="true">*</span><span class="sr">asterisco</span> sono obbligatori. Con la richiesta ci arrivano le tue scelte, il disegno in 3D e, se l'hai caricata, la piantina.</p>
+    </form>
+  </div>
+  <div class="sent" data-inviato role="status" tabindex="-1" hidden>
+    <span class="sent-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    <p class="sent-t">Richiesta inviata</p>
+    <p class="sent-d" data-grazie>Grazie! Guardiamo il tuo progetto e vi risentiamo entro 5 giorni lavorativi.</p>
+    <button type="button" class="btn-dark" data-di-nuovo>Manda un'altra richiesta</button>
+  </div>
+</section>
+
+<!-- Gli apparati: i numeri sono quelli delle schede tecniche Ubiquiti (techspecs.ui.com, dicembre 2026) -->
+<section class="sec-white" aria-labelledby="ap-title">
+  <div class="sec">
+    <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>GLI APPARATI</p>
+    <h2 class="h-sec" id="ap-title">Tre modelli, tutti Wi-Fi 7.</h2>
+    <p class="sec-sub">Lavoriamo con gli apparati UniFi di Ubiquiti. Si alimentano dal cavo di rete: niente prese di corrente in più.</p>
+    <div class="wf-tab" role="region" aria-labelledby="ap-title" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Modello</th><th scope="col">Dove</th><th scope="col">Copertura dichiarata</th><th scope="col">Dispositivi collegati</th><th scope="col">Si monta</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">U7 Lite</th><td>Stanze, uffici e camere</td><td>115 m²</td><td>oltre 200</td><td>Soffitto o parete</td></tr>
+          <tr><th scope="row">U7 Long Range</th><td>Sale grandi e open space</td><td>160 m²</td><td>oltre 300</td><td>Soffitto o parete</td></tr>
+          <tr><th scope="row">U7 Outdoor</th><td>Cortili, piazzali, tavoli fuori</td><td>465 m²</td><td>oltre 250</td><td>Parete o palo, resiste all'acqua</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note wf-fonte">Dati dichiarati da Ubiquiti, in condizioni ideali. Muri, arredi e persone li riducono: per questo il numero giusto cambia da posto a posto.</p>
+  </div>
+</section>
+
+<!-- Come si parte -->
+<section class="sec" aria-labelledby="passi-title">
+  <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>E POI?</p>
+  <h2 class="h-sec" id="passi-title">Dalla stima al Wi-Fi che funziona.</h2>
+  <ol class="passi">
+    <li><span class="n n-sun">1</span><div><h3>Ce lo mandi</h3><p>Ci arrivano piantina, scelte e disegno, già in ordine. È gratis e non ti impegna.</p></div></li>
+    <li><span class="n n-blue">2</span><div><h3>Lo controlliamo</h3><p>Guardiamo il progetto e quale linea arriva al tuo indirizzo. Se serve, veniamo a vedere.</p></div></li>
+    <li><span class="n n-ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Prepariamo la proposta</h3><p>Vi risentiamo entro 5 giorni lavorativi, con un solo referente per linea e Wi-Fi.</p></div></li>
+  </ol>
+</section>
+
+</main>
+
+<!-- Piede -->
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-logo"><img src="../assets/logo-idealogy.svg" alt="Idealogy – Communications and Cloud Computing" width="207" height="40" loading="lazy"></p>
+      <address>Idealogy S.r.l.<br>Via XXV Aprile 12<br>52100 Arezzo · Italia</address>
+    </div>
+    <nav aria-label="Servizi">
+      <p class="foot-h">Servizi</p>
+      <ul>
+        <li><a href="../connettivita-fibra/">Connettività in fibra</a></li>
+        <li><a href="../wifi-aziendale/">Wi-Fi aziendale</a></li>
+        <li><a href="../telefonia-voip/">Telefonia VoIP</a></li>
+        <li><a href="../centralino-cloud/">Centralino in cloud</a></li>
+        <li><a href="../intelligenza-artificiale/">Idealogylogòs</a></li>
+        <li><a href="../siti-web-domini-email/">Web, domini ed email</a></li>
+        <li><a href="../datacenter-cloud/">Datacenter e cloud</a></li>
+        <li><a href="../soluzioni-su-progetto/">Soluzioni su progetto</a></li>
+        <li><a href="../costruisci-in-3d/">Costruiscilo in 3D</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Suite Voce">
+      <p class="foot-h">Suite Voce</p>
+      <ul>
+        <li><a href="../suite-voce/">Panoramica Suite Voce</a></li>
+        <li><a href="../suite-voce/analisi/">Analisi delle chiamate</a></li>
+        <li><a href="../suite-voce/chiamate-perse/">Chiamate perse</a></li>
+        <li><a href="../suite-voce/backup/">Backup</a></li>
+        <li><a href="../suite-voce/costi/">Costi della telefonia</a></li>
+        <li><a href="../suite-voce/ticket/">Ticket e assistenza</a></li>
+        <li><a href="../suite-voce/campagne/">Chiamate in uscita</a></li>
+        <li><a href="../suite-voce/feedback/">Feedback dei clienti</a></li>
+        <li><a href="../suite-voce/pannello/">Pannello in tempo reale</a></li>
+        <li><a href="../suite-voce/tracciamento/">Tracciamento delle chiamate</a></li>
+        <li><a href="../suite-voce/instradamento/">Instradamento avanzato</a></li>
+        <li><a href="../suite-voce/monitoraggio/">Monitoraggio del centralino</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Suite AI">
+      <p class="foot-h">Suite AI</p>
+      <ul>
+        <li><a href="../suite-ai/">Panoramica Suite AI</a></li>
+        <li><a href="../suite-ai/bot/">Bot</a></li>
+        <li><a href="../suite-ai/live-chat/">Live Chat</a></li>
+        <li><a href="../suite-ai/memo/">Memo</a></li>
+        <li><a href="../intelligenza-artificiale/">Idealogylogòs</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Contatti</p>
+      <p class="foot-p">Tel. <a href="tel:+390575403643" class="w">+39 0575 403643</a><br><a href="mailto:info@idealogy.it" class="w">info@idealogy.it</a><br>PEC idealogy@pec.it</p>
+      <p class="foot-p"><a href="../contatti/" class="w">Contatti e sede →</a></p>
+      <p class="foot-p"><a href="../diventa-partner/" class="w">Diventa partner →</a></p>
+    </div>
+    <div>
+      <p class="foot-h"><a href="../assistenza/">Assistenza tecnica</a></p>
+      <p class="foot-p"><a href="mailto:assistenza@idealogy.it" class="w">assistenza@idealogy.it</a><br>Lun–Ven 9:00–12:30 · 15:00–18:00</p>
+    </div>
+  </div>
+  <div class="foot-fondi">
+    <a href="../assets/poster-ar4business.pdf"><img src="../assets/fondi-europei.jpg" alt="POR CreO FESR Toscana 2014–2020, Unione Europea, Repubblica Italiana, Regione Toscana: apri il poster del progetto (PDF)" width="500" height="61" loading="lazy"></a>
+    <p><strong>POR FESR Toscana 2014–2020</strong>, «Sostegno alle MPMI per l’acquisizione di servizi per l’innovazione». Progetto AR4Business – Idealogy Srl. Progetto finanziato, operazione CUP N° 16808.19102018.133000075.</p>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 Idealogy S.r.l. · P.IVA 02074470515 · Codice univoco KRRH6B9</p>
+    <p class="foot-links"><a href="../privacy/">Privacy</a><a href="../cookie/">Cookie</a><button type="button" class="foot-btn" data-preferenze hidden>Preferenze cookie</button><a href="https://www.linkedin.com/company/idealogysrl">LinkedIn</a><a href="https://www.facebook.com/idealogyxdsl">Facebook</a></p>
+  </div>
+</footer>
+
+<script src="../assets/sito.js"></script>
+<script src="../assets/hero3d/stanza.js"></script>
+<script src="calcolo.js"></script>
+<script src="wifi.js"></script>
+</body>
+</html>

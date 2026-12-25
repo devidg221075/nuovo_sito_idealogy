@@ -13,7 +13,11 @@ import re
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 DOMINIO = 'https://www.idealogy.it/'
-FUORI = {'pacchetto', 'design'}
+FUORI = {'pacchetto', 'design', 'pannello'}
+# immagine per le condivisioni (WhatsApp, LinkedIn…): una per tutte, salvo le pagine che ne hanno una loro. 1200×630, in assets/
+IMMAGINE = ('condivisione.jpg', 'Idealogy – Connessi. Sempre. Fibra, telefonia, centralino e cloud per le aziende')
+IMMAGINI = {'costruisci-in-3d': ('condivisione-3d.jpg', 'Un negozio costruito in 3D, con gli scaffali, la cassa e il Wi-Fi per i clienti'),
+            'wifi-aziendale': ('condivisione-wifi.jpg', "Un ufficio in 3D visto dall'alto, con gli apparati Wi-Fi e il segnale colorato sul pavimento")}
 VECCHI = re.compile(r'\n?[ \t]*(?:<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|<link rel="canonical"[^>]*>)')
 PERCORSO = re.compile(r'\n?<script type="application/ld\+json">\s*\{\s*"@context": "https://schema.org",\s*"@type": "BreadcrumbList".*?</script>', re.S)
 
@@ -33,10 +37,11 @@ def nomi_menu():
 
 def blocco(cartella, titolo, descrizione, nomi):
     url = DOMINIO + (cartella + '/' if cartella else '')
+    immagine, testo = IMMAGINI.get(cartella, IMMAGINE)
     righe = ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Idealogy">', '<meta property="og:locale" content="it_IT">',
              f'<meta property="og:title" content="{titolo}">', f'<meta property="og:description" content="{descrizione}">',
-             f'<meta property="og:image" content="{DOMINIO}assets/condivisione.jpg">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
-             '<meta property="og:image:alt" content="Idealogy – Connessi. Sempre. Fibra, telefonia, centralino e cloud per le aziende">',
+             f'<meta property="og:image" content="{DOMINIO}assets/{immagine}">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+             f'<meta property="og:image:alt" content="{testo}">',
              '<meta name="twitter:card" content="summary_large_image">', f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">']
     if cartella:
         tappe, pezzi = [('Home', DOMINIO)], cartella.split('/')

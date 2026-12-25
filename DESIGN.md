@@ -40,7 +40,8 @@ colors:
   ok-ink: "#165A2E"
   ok-soft: "#DDF3E4"
   req: "#B42318"
-  natale: "#B3121D"   # solo versione di Natale della home, dal 1° dicembre al 6 gennaio
+  natale: "#B3121D"   # solo versione di Natale della home, dal 1° dicembre al 5 gennaio
+  befana: "#6A2BB0"   # solo il 6 gennaio, al posto del rosso
 typography:
   fontFamily: "Poppins, system-ui, sans-serif"
   fontFiles: "assets/fonts/ (woff2 300-800, serviti dal sito, nessuna chiamata a Google)"
@@ -292,12 +293,15 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Dove:** `assets/hero3d/`. Sette slide: la città che si accende, i cinque servizi fatti di punti di luce, una telefonata. Il testo sta a sinistra, la scena riempie tutta la testata dietro; sotto 1060px la scena sta sopra al testo.
 - **Sul telefono** (sotto 640px) le slide hanno tutte l'altezza della più lunga: titoli su due righe, testo di cinque righe al massimo e niente etichette `.chips`, così nessuna slide resta con un vuoto in fondo.
 - **Colori:** solo blu notte, blu vivo, blu chiaro, giallo e bianco, con bagliore sulle parti luminose. I valori sono scritti nelle scene in formato WebGL e corrispondono alle variabili di `assets/sito.css`.
-- **Natale:** il rosso `--natale` `#B3121D` esiste solo per questa versione (etichetta della prima slide, slitta, luci), sempre insieme all'oro. Fuori dalle date di `data-natale` non si usa.
+- **Natale:** il rosso `--natale` `#B3121D` esiste solo per questa versione (etichetta della prima slide, slitta, luci), sempre insieme all'oro. Fuori dalle date di Natale (`assets/calendario.js`) non si usa.
+- **Befana (solo il 6 gennaio):** al posto del rosso il viola `--befana` `#6A2BB0`, con oro e arancio: etichetta, fazzoletto, lucine, palline dell'albero e scia sono tutti coordinati. Il rosso di Natale quel giorno non c'è.
 - **Stagioni:** negli altri giorni la città cambia con il calendario (`stagioni.js`). Ogni stagione ha un suo cielo e pochi elementi riconoscibili: primavera viola-rosa con alberi in fiore, papaveri e rondini; estate arancio con girasoli, lucciole e mongolfiere con il simbolo Idealogy; autunno ramato con foglie, stormo e luna grande; inverno blu con neve, luna piena, camini e pupazzo di neve. Finestre gialle, fibra e archi di luce restano **sempre uguali**: sono il marchio. Questi colori valgono solo dentro la scena, mai per testi, pulsanti o schede.
+- **Altre feste:** una scena per festa in `assets/hero3d/feste/`. La città, le finestre gialle, la fibra e gli archi di luce restano gli stessi; cambiano il cielo, le lucine, chi vola a scrivere gli auguri e i personaggi davanti alla porta. L'etichetta della prima slide prende il colore `--festa` della festa (testo bianco, bordo giallo, contrasto sempre sopra 6:1).
+- **Logo a festa:** `neve.js` e `logo-festa.js` appoggiano un disegno sopra il logo senza toccarlo. Pezzi piccoli, sulle punte delle lettere, mai sopra «Communications and Cloud Computing».
 - **Movimento ridotto:** la scena resta ferma sul fotogramma finale. Senza scheda grafica restano i disegni SVG.
 
-### Mappa dei comuni (Verifica copertura)
-- **Dove:** `verifica-copertura/`. Pannello blu notte con angoli da 28px (22px sul telefono): testi e campo a sinistra, mappa a destra; sotto 1060px la mappa sta tra il campo e il risultato.
+### Mappa dei comuni (Verifica copertura e home)
+- **Dove:** `verifica-copertura/`; la stessa mappa sta nella home, nella fascia «Tre passi per essere connessi», senza pannello e con i bordi sfumati. Pannello blu notte con angoli da 28px (22px sul telefono): testi e campo a sinistra, mappa a destra; sotto 1060px la mappa sta tra il campo e il risultato.
 - **Colori:** comuni in blu di toni diversi, blu più chiaro sotto il mouse, giallo solo per il comune scelto, per Arezzo (la sede) e per il filo di luce che li unisce.
 - **Testi:** la mappa non promette la copertura. Porta sempre al modulo con il comune già scritto. In basso resta la fonte dei confini (Istat, CC BY 3.0).
 
@@ -313,6 +317,23 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Colori:** giallo per il cliente e per la chiamata che si muove, verde per chi è libero, rosso per chi è occupato e per la chiamata da richiamare.
 - **Senza 3D o con movimento ridotto:** le cinque tappe scritte, una accanto all'altra sul computer.
 
+### Costruiscilo in 3D (pagina unica, Aziende, Studi, Negozi, Privati e condomini)
+- Sezione `.uf` su blu notte: a sinistra le scelte (404px), a destra la stanza `.uf-palco`, che resta ferma mentre si scorre. Sotto i 1060px la stanza sta in alto, ferma, alta il 44% dello schermo.
+- Bottoni tondi da 44px per più e meno, interruttori `.uf-int` gialli quando sono accesi, riga scelta con fondo `--navy-2`. In fondo «Mandaci…» giallo e «Condividi» con il solo bordo.
+- Il condominio è aperto sul davanti come una casa di bambola: finestre e stanze spente sono blu, con la fibra si accendono calde una dopo l'altra. La fibra è gialla, la chiamata del citofono verde.
+- La richiesta `.uf-richiesta` compare al tocco: foto 8:5 con angoli 22px, riepilogo e modulo bianco con angoli 28px.
+- Senza 3D restano scelte, riepilogo e modulo in una colonna sola.
+
+### Wi-Fi aziendale
+- **Dove:** `wifi-aziendale/` (stile in `wifi.css`, sopra a `costruisci.css`). Passi numerati a sinistra perché sono davvero una sequenza; piantina 3D a destra, ferma in alto sul telefono.
+- **Pavimento colorato:** è il segnale stimato. Verde `#27C07A` forte, giallo del marchio buono, arancio `#FF8C42` debole, rosso `#D64545` quasi niente. Sempre con la legenda; questi colori non si usano per altro nella pagina.
+- **Oggetti:** muri tagliati bassi, computer, persone e apparati più grandi del vero per vederli. Muri di mattoni terracotta, cartongesso bianco, vetro trasparente, pietra sabbia, cemento grigio.
+- **Comandi:** pastiglie per una scelta sola, interruttori per sì/no, attrezzi con icona e nome per segnare sulla piantina.
+- **Senza 3D:** la stessa piantina disegnata piatta. Con movimento ridotto la scena sta ferma e si gira solo trascinando.
+
+### Lancio nella home
+- `.lancio`: riquadro blu notte con angoli 28px, testo e pulsante giallo a sinistra, foto della stanza a destra che sfuma nel fondo. Tutto il riquadro è un link.
+
 ### La sfera di Idealogylogòs (Intelligenza artificiale)
 - **Dove:** `intelligenza-artificiale/`, sezione «Fagli una domanda.». Conversazione a sinistra, sfera blu con i pallini gialli del marchio a destra; sul telefono la sfera sta sopra.
 - **Come si comporta:** ascolta mentre scrivi, i pallini girano mentre pensa, si muovono mentre risponde. Le domande pronte sono pillole blu; dopo ogni risposta ne arrivano altre tre.
@@ -324,10 +345,20 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Stile delle scene:** oggetti morbidi e tondeggianti, materiale opaco, colori del marchio (blu notte, blu vivo, blu chiaro, giallo, bianco), una sola cosa protagonista, luce calda gialla per ciò che «funziona» e fili di luce per i collegamenti. Entrata in circa 2 secondi, poi un movimento lento e continuo.
 - **Riserva:** senza scheda grafica resta l'illustrazione SVG animata con 1-3 schede bianche che galleggiano (`.float`, `.pg-card`).
 
+### Pannello (back office)
+- **Dove:** `pannello/`, stile in `pannello/pannello.css`. Usa colori, caratteri e pulsanti di `assets/sito.css`: niente variabili nuove.
+- **Struttura:** colonna blu notte a sinistra con il logo e le voci, contenuto su fondo chiaro. Sul telefono la colonna diventa una barra in basso.
+- **Schede in alto:** numeri grandi, una frase, si toccano per filtrare l'elenco. Il giallo segna solo quello che aspetta una risposta.
+- **I cinque puntini:** uno per ogni giorno lavorativo promesso, si spengono man mano. Accanto c'è sempre la frase («Restano 4 giorni»): il colore non basta mai da solo.
+- **Grafici:** barre di un colore solo, ridisegnate alla larghezza vera. Il numero del giorno compare con mouse, dito o frecce della tastiera.
+- **Ingresso:** scena 3D dello scudo a sinistra, modulo a destra. Dentro il pannello niente 3D: si deve aprire subito.
+- **Barra in «Wi-Fi aziendale»:** pillola blu notte in basso con il nome del cliente e «Salva nel pannello». La vede solo chi arriva dal pannello.
+
 ### Menù e piede
 - Barra gialla dei contatti in alto, poi menù blu notte con logo, voci a pillola e pulsante giallo «Scrivici».
 - La voce della pagina aperta ha una riga gialla sotto.
 - Tendine bianche con angoli 20px e icone nei cerchi.
+- Dal 1° dicembre al 6 gennaio un po' di neve sul logo (`assets/neve.js`): bianca con l'ombra azzurra, sopra le lettere e i puntini. Il logo resta com'è.
 - Piede blu notte profondo, testi `--on-dark`, sei colonne che diventano 3, 2 e 1.
 - Sopra l'ultima riga del piede: loghi del finanziamento europeo su fondo bianco (angoli 10px, larghi 380px) con il testo accanto; sul telefono uno sotto l'altro.
 - Il menù e il piede si cambiano **solo** in `index.html`, poi `python3 strumenti/aggiorna-menu.py`.
@@ -341,6 +372,10 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 
 ### Controllo «sei una persona»
 - Riquadro sopra il pulsante d'invio dei moduli (`.umano`): un tocco, tre stati (da toccare; sta controllando, con i pallini del simbolo che si accendono; fatto, blu notte con testo bianco). Mai immagini da riconoscere.
+
+### Rete di sicurezza dei moduli
+- Se il server o la connessione fermano l'invio, sotto il controllo compare il riquadro `.salva`: fondo giallo chiaro (`--sun-soft`), angoli 16px, titolo in grassetto, pulsante scuro «Mandalo con la tua email» e «Copia il messaggio» sottolineato. Non compare mai per gli errori di compilazione: quelli restano nella riga rossa (`.form-err`).
+- L'email si prepara solo al tocco: nome e messaggio non vanno mai dentro un link, perché i clic sui link email finiscono nelle statistiche.
 
 ## Icone
 

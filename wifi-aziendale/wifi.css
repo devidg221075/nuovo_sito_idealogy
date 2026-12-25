@@ -1,0 +1,118 @@
+/* Wi-Fi aziendale: cinque passi a sinistra, la piantina in 3D a destra. Parte da costruisci-in-3d/costruisci.css (classi uf- e ri-), qui c'è solo quello in più. */
+.wf{--forte:#27C07A;--buono:var(--sun);--debole:#FF8C42}
+.wf:not(.tre-d) .uf-in{grid-template-columns:minmax(0,404px) minmax(0,1fr);justify-content:initial}
+.wf .uf-tre.accesa{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+.wf-pianta{display:none;width:100%;height:100%;border-radius:24px}
+.wf:not(.tre-d) .wf-pianta{display:block}
+.wf.segna .uf-tre canvas,.wf.segna .wf-pianta{cursor:crosshair;touch-action:none}
+.wf .uf-tre canvas.prendi,.wf-pianta.prendi{cursor:grab}
+.wf-scelte label,.wf-modi label,.wf-attrezzi label{position:relative;cursor:pointer}
+.wf-scelte input,.wf-modi input,.wf-attrezzi input{position:absolute;opacity:0;width:1px;height:1px}
+
+/* I passi */
+.wf-passi{list-style:none;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:4px;margin:0;padding:0;counter-reset:p}
+.wf-passi button{display:grid;justify-items:center;gap:6px;min-width:52px;min-height:58px;padding:0;border:0;background:none;color:var(--on-dark-2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:color .2s}
+.wf-passi li{counter-increment:p}
+.wf-passi button::before{content:counter(p);display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--navy-edge);border-radius:50%;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.wf-passi button.fatto,.wf-passi button:hover{color:#fff}
+.wf-passi button.fatto::before{border-color:var(--sun);color:var(--sun)}
+.wf-passi button[aria-current]{color:#fff}
+.wf-passi button[aria-current]::before{border-color:var(--sun);background:var(--sun);color:var(--navy)}
+.wf-schermo{display:grid;gap:24px}
+.wf-schermo[hidden],.wf-schermo [hidden]{display:none}
+.wf-t{margin:0;font-size:24px;font-weight:700;line-height:1.25;outline:0}
+.wf-t+.wf-p{margin-top:-14px}
+.wf-p{margin:0;font-size:15px;color:var(--on-dark)}
+.wf-detto{margin:10px 0 0;font-size:15px;color:var(--on-dark);overflow-wrap:anywhere}
+.wf-detto:empty{display:none}
+.wf-piccolo{margin:10px 0 0;font-size:14px;color:var(--on-dark-2)}
+.wf-link{min-height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.wf-link:hover{color:var(--sun)}
+.wf-link:disabled{opacity:.4;cursor:default}
+
+[data-num=foglio] .uf-passi{grid-template-columns:44px 66px 44px}
+[data-num=foglio] output{white-space:nowrap}
+.wf-attrezzi label,.wf-scelte label,.wf-modi label,.wf-spunta,.wf-piani button{scroll-margin-top:calc(44svh + 24px)}
+
+/* Scelte a pastiglia, una sola alla volta */
+.wf-scelte{display:flex;flex-wrap:wrap;gap:8px}
+.wf-scelte span{display:block;padding:10px 16px;border:1.5px solid var(--navy-edge);border-radius:var(--pill);font-size:15px;font-weight:600;line-height:1.4;transition:background .2s,border-color .2s,color .2s}
+.wf-scelte label:hover span{border-color:var(--sun);color:var(--sun)}
+.wf-scelte input:checked+span,.wf-scelte label:hover input:checked+span{border-color:var(--sun);background:var(--sun);color:var(--navy)}
+.wf-scelte input:focus-visible+span,.wf-modi input:focus-visible+span,.wf-attrezzi input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}
+.wf-piani{display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px solid var(--navy-line)}
+.wf-piani button{min-height:44px;margin-bottom:-1px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--on-dark-2);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.wf-piani button:hover{color:#fff}
+.wf-piani button[aria-pressed=true]{border-color:var(--sun);color:#fff}
+.wf-modi{display:grid}
+.wf-modi span{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;min-height:60px;padding:8px 0;border-top:1px solid var(--navy-line)}
+.wf-modi label:last-child span{border-bottom:1px solid var(--navy-line)}
+.wf-modi span::before{content:"";grid-row:1/3;width:22px;height:22px;border:2px solid var(--on-dark-2);border-radius:50%;transition:border .15s}
+.wf-modi input:checked+span::before{border:7px solid var(--sun)}
+.wf-modi b{align-self:end;font-size:16px;font-weight:600;line-height:1.3}
+.wf-modi small{grid-column:2;align-self:start;font-size:14px;color:var(--on-dark-2)}
+.wf-foto-tasti{display:flex;flex-wrap:wrap;gap:8px}
+.wf-foto-tasti .btn{border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.wf-foto-tasti .btn-ghost{border:1.5px solid var(--navy-edge);background:none;color:#fff}
+.wf-spunta{display:flex;align-items:center;gap:12px;min-height:48px;font-size:15px;font-weight:600;cursor:pointer}
+.wf-spunta input{width:22px;height:22px;margin:0;accent-color:var(--sun)}
+.wf-metri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.wf-metri label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}
+.wf-metri span{color:var(--on-dark-2);white-space:nowrap}
+.wf-metri input{width:66px;min-height:44px;padding:0 8px;border:1.5px solid var(--navy-edge);border-radius:12px;background:var(--navy-2);color:#fff;font:inherit;font-size:16px;font-weight:600;text-align:right}
+
+/* Gli attrezzi per segnare sulla piantina */
+.wf-attrezzi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wf-attrezzi label:first-child{grid-column:1/-1}
+.wf-attrezzi span{display:flex;align-items:center;gap:10px;height:100%;min-height:48px;box-sizing:border-box;padding:6px 12px;border:1.5px solid var(--navy-edge);border-radius:14px;font-size:15px;font-weight:600;line-height:1.25;transition:background .2s,border-color .2s,color .2s}
+.wf-attrezzi svg{flex:none}
+.wf-attrezzi label:hover span{border-color:var(--sun)}
+.wf-attrezzi input:checked+span{border-color:var(--sun);background:var(--sun);color:var(--navy)}
+
+/* Il risultato */
+.wf-legenda{position:absolute;left:50%;top:18px;display:flex;gap:16px;margin:0;transform:translateX(-50%);padding:8px 18px;border:1px solid var(--navy-edge);border-radius:var(--pill);background:var(--navy-2);font-size:14px;font-weight:600;white-space:nowrap}
+.wf-legenda[hidden]{display:none}
+.wf-legenda span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:50%;background:var(--forte);vertical-align:-1px}
+.wf-legenda .wf-l2::before{background:var(--buono)}
+.wf-legenda .wf-l3::before{background:var(--debole)}
+.wf-num{color:var(--sun);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wf-modelli,.wf-consigli{list-style:none;display:grid;margin:0;padding:0}
+.wf-modelli li{padding:14px 0;border-top:1px solid var(--navy-line)}
+.wf-modelli li:last-child{border-bottom:1px solid var(--navy-line)}
+.wf-modelli b{display:block;font-size:19px;font-weight:700}
+.wf-modelli small{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:var(--on-dark-2)}
+.wf-tuoi .wf-p{margin-bottom:10px}
+.wf-tuoi .wf-scelte{margin-top:14px}
+.wf-consigli{gap:12px;font-size:15px;color:var(--on-dark)}
+.wf-consigli li{position:relative;padding-left:22px}
+.wf-consigli li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.wf-consigli strong{color:#fff}
+.wf-avanti{display:flex;gap:8px;width:100%}
+.wf-avanti .btn[hidden]{display:none}
+.wf-avanti .uf-manda{flex:1 1 auto;justify-content:center;text-align:center}
+
+/* La richiesta e la tabella dei modelli */
+.ri-form .wf-cap{flex:0 1 88px}
+.ri-form .wf-com{flex:1 1 90px}
+.ri-form .wf-prov{flex:0 1 62px}
+.ri-form .field select{width:100%;min-width:0}
+.wf-linea{margin:-4px 0 0;font-size:15px;color:var(--ink-2)}
+.wf-linea:empty{display:none}
+.wf-tab{margin-top:32px;overflow-x:auto}
+.wf-tab table{width:100%;min-width:680px;border-collapse:collapse;font-size:16px;text-align:left}
+.wf-tab th,.wf-tab td{padding:16px 20px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.wf-tab thead th{font-size:14px;font-weight:600;color:var(--ink-2)}
+.wf-tab tbody th{font-size:18px;font-weight:700;white-space:nowrap}
+.wf-fonte{margin-top:16px}
+
+@media (max-width:1060px){
+  .wf:not(.tre-d) .uf-in{grid-template-columns:minmax(0,1fr)}
+  .wf .uf-tre.accesa{-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent)}
+  .wf-pianta{border-radius:0}
+  .wf-legenda{top:auto;bottom:50px;gap:12px;padding:5px 14px;font-size:13px}
+  .wf-guida{scroll-margin-top:calc(44svh + 16px)}
+  .wf-passi{justify-content:stretch;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .wf-passi button{width:100%;min-width:0}
+}
+@media (max-width:400px){.wf-attrezzi span{padding:6px 9px;gap:7px;font-size:14px}.wf-passi button{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.wf *,.wf *::before{transition:none!important}}

@@ -61,8 +61,9 @@
       await carica('motore');
       if (interna) { await carica('officina'); await Promise.all([carica('pezzi'), carica(nomi[0][0]), ...[500, 600, 700, 800].map(p => document.fonts.load(p + ' 40px Poppins'))]); }
       post = new HERO.Bagliore(gl);
-      /* Nei giorni di festa la pagina scrive gli auguri in data-auguri: allora si carica anche la versione di Natale. */
-      if (casa.dataset.auguri) { await carica('natale'); await HERO.natale.attesa(); HERO.auguri = casa.dataset.auguri.split(' '); }
+      /* Nei giorni di festa la pagina scrive gli auguri in data-auguri (Natale, Capodanno, Befana: natale.js) o il nome in data-festa (tutte le altre: festa.js e feste/nome.js). */
+      if (casa.dataset.auguri) { if (/Befana/.test(casa.dataset.auguri)) await carica('befana'); await carica('natale'); await HERO.natale.attesa(); HERO.auguri = casa.dataset.auguri.split(' '); }
+      else if (casa.dataset.festa) { const f = window.CALENDARIO.festa; await carica('festa'); await carica('feste/' + f.nome); const s = HERO.feste[f.nome].stagione; if (s) { await carica('stagioni'); HERO.stagione = s; } await HERO.festa.attesa(); HERO.vestita = f; }
       /* Negli altri giorni la città segue le stagioni (data-stagione lo scrive la pagina in base alla data). */
       else if (casa.dataset.stagione) { await carica('stagioni'); HERO.stagione = casa.dataset.stagione; }
       if (!interna) await carica(nomi[0][0]); casa.classList.add('tre-d'); misura(); cambia(chiesta === 0 ? 0 : 0); vivo = true;

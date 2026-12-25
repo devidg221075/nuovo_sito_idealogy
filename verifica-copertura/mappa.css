@@ -4,7 +4,7 @@
 .mappa-testi{position:relative;z-index:1;grid-column:1;grid-row:1;align-self:end;padding:40px 0 0 48px}
 .mappa-scelta{position:relative;z-index:1;grid-column:1;grid-row:2;padding:22px 0 40px 48px}
 .mappa .eyebrow{color:var(--sun)}
-.mappa .h-sec{font-size:clamp(32px,3.6vw,44px)}
+.mappa .h-sec{font-size:clamp(32px,3.6vw,44px);text-wrap:balance}
 .mappa-sub{margin:14px 0 24px;color:var(--on-dark);font-size:17px}
 .mappa .field label{color:#fff}
 .mappa .field input{background:var(--navy-2);border-color:var(--navy-edge);color:#fff;color-scheme:dark}
