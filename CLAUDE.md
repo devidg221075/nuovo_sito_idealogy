@@ -13,6 +13,13 @@
 - In ogni pagina la voce della pagina aperta è evidenziata (`aria-current="page"`).
 - «Scrivi» apre la finestra (`id="apri-contatti"`) solo nelle pagine che contengono `.modal-wrap#contatti`: ci pensa lo strumento. Dopo ogni modifica al menù provare il clic su «Scrivi» in una pagina di ogni sezione.
 
+## Collegamenti: tutto coerente (richiesta dell'utente)
+
+- **Stessa scritta, stessa pagina.** Due pulsanti o voci di menù con le stesse parole portano sempre alla stessa pagina; se portano a cose diverse, le parole devono essere diverse (per esempio «Assistenza» è la pagina dell'assistenza, la guida della Wiki si chiama «Primi controlli»).
+- **«Verifica copertura»**, da qualunque punto del sito, porta a `verifica-copertura/`, la pagina con la mappa 3D. Niente moduli di copertura diversi in altre pagine.
+- Quando una cosa bella (mappa, assistente, 3D) esiste già, si riusa quella dappertutto invece di farne una seconda versione più semplice.
+- Dopo ogni modifica a pulsanti, menù o pagine: `python3 strumenti/controlla-collegamenti.py` deve dire «0 da sistemare».
+
 ## Testata di ogni pagina
 
 - **Ogni pagina** ha una testata animata come la home: testo a sinistra (etichetta, titolo, frase, pulsanti) e a destra una **scena 3D sul tema della pagina**. La sezione ha `data-hero3d="pagine/nome"`, un `<div class="palco"></div>` e la scena in `assets/hero3d/pagine/nome.js`, fatta con le forme di `officina.js` e gli oggetti di `pezzi.js`.
@@ -25,6 +32,7 @@
 - **Home, sette slide in 3D** (`data-hero3d` sulla sezione `#hero`, una scena per slide nello stesso ordine): 1 città, 2 fibra, 3 telefonia, 4 centralino, 5 intelligenza artificiale, 6 datacenter (dalla 2 alla 6 sono i «punti di luce», `punti:1`-`punti:5`), 7 una telefonata. Se aggiungi o togli una slide aggiorna anche schede, `durate`, etichette «n di 7» e `data-hero3d`. I disegni dentro `.slide-art` restano: li vede chi non ha il 3D.
 - **La città segue il calendario** (script sotto la prima slide in `index.html`, ora italiana). Natale: date in `data-natale` (mese-giorno, comprese, ogni anno), file `natale.js`. **Il 6 gennaio** si aggiunge `befana.js`: la Befana sulla scopa al posto di Babbo Natale, «Buona Befana» nel cielo e le calze al posto del pupazzo di neve (`?natale=befana` per vederla). Negli altri giorni `stagioni.js`: inverno, primavera dal 21/3, estate dal 21/6, autunno dal 23/9. Si carica solo il file che serve. Per provare: `?natale`, `?natale=anno`, `?natale=no`, `?stagione=primavera|estate|autunno|inverno|no`. Per provare il 3D su un computer senza scheda grafica: `?3d`.
 - **Mappa dei comuni** (`verifica-copertura/`): il disegno SVG nella pagina è l'unica fonte, la scena 3D lo legge da lì e senza 3D si usa quello. La mappa **non dice mai se la fibra c'è**: porta al modulo. Scene 3D dentro la pagina: `STANZA.apri(riquadro, 'pagine/nome')` di `assets/hero3d/stanza.js`.
+  La stessa mappa sta nella home, nella fascia «Tre passi per essere connessi»: si modifica **solo** in `verifica-copertura/index.html` (tra «Mappa dei comuni: inizio» e «fine»), poi `python3 strumenti/aggiorna-mappa.py`.
 - **Datacenter da esplorare** (`datacenter-cloud/`): l'elenco nella pagina è l'unica fonte dei testi, la scena `assets/hero3d/pagine/esplora.js` mostra la parte scelta. Si sceglie dai punti gialli, dall'elenco o da tastiera; senza 3D resta l'elenco. La sala è una **ricostruzione illustrativa** e lo dice: niente numeri o macchine che non abbiamo.
 - **La sfera di Idealogylogòs** (`intelligenza-artificiale/`, sezione `#prova`): è una **dimostrazione con risposte già scritte**, senza intelligenza artificiale, e la pagina lo dice. Le risposte stanno in `risposte.js`: vince la prima voce che corrisponde. **Se cambia il sito si aggiornano anche quelle**: solo cose scritte nel sito, niente prezzi né promesse. Quello che scrive il visitatore resta nel suo browser.
 - **Il viaggio di una chiamata** (`centralino-cloud/`): lo scorrimento della pagina fa avanzare la telefonata in cinque tappe. La scena è `assets/hero3d/pagine/viaggio.js`, il legame con lo scorrimento `centralino-cloud/viaggio.js`. I testi delle tappe stanno solo nella pagina; senza 3D restano quelli. «Salta il viaggio» resta sempre visibile: la sezione è lunga e chi ha fretta deve poterla passare.

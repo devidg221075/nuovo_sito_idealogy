@@ -167,7 +167,7 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'neve.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'condivisione-wifi.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
+    for nome in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'condivisione-wifi.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
@@ -189,8 +189,8 @@ def main():
         shutil.copy(RADICE / 'pannello' / nome, USCITA / 'pannello' / nome)
 
     v_css = versione(USCITA / 'assets' / 'sito.css')
-    # sito.js carica neve.js con lo stesso numero: se cambia uno dei due, cambia il numero
-    v_js = hashlib.sha256(b''.join((USCITA / 'assets' / n).read_bytes() for n in ('sito.js', 'neve.js'))).hexdigest()[:8]
+    # sito.js carica calendario.js, neve.js e logo-festa.js con lo stesso numero: se ne cambia uno, cambia il numero
+    v_js = hashlib.sha256(b''.join((USCITA / 'assets' / n).read_bytes() for n in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js'))).hexdigest()[:8]
     # Testata 3D: un numero solo per motore e scene, che regia.js riusa per caricare gli altri file
     v_3d = hashlib.sha256(b''.join(f.read_bytes() for f in sorted((USCITA / 'assets' / 'hero3d').rglob('*.js')))).hexdigest()[:8]
     pagine = [RADICE / 'index.html'] + sorted(p for p in RADICE.glob('*/index.html') if USCITA not in p.parents)
@@ -201,8 +201,8 @@ def main():
         html = re.sub(r'(assets/sito\.css)"', r'\1?v=' + v_css + '"', html)
         html = re.sub(r'(assets/sito\.js)"', r'\1?v=' + v_js + '"', html)
         html = re.sub(r'(assets/hero3d/(?:regia|stanza)\.js)"', r'\1?v=' + v_3d + '"', html)
-        # script di una sola pagina (es. verifica-copertura/mappa.js) o di poche (costruisci-in-3d/costruisci.js)
-        html = re.sub(r'<script src="((?:\.\./costruisci-in-3d/)?[\w-]+\.js)"', lambda m: f'<script src="{m.group(1)}?v={versione(pagina.parent / m.group(1))}"', html)
+        # tutti gli altri script: di una pagina (verifica-copertura/mappa.js, usata anche dalla home), di poche (costruisci-in-3d/costruisci.js) o il calendario delle feste
+        html = re.sub(r'<script src="((?!https?:|//)[^"?]+\.js)"', lambda m: f'<script src="{m.group(1)}?v={versione((pagina.parent / m.group(1)).resolve())}"', html)
         # fogli di stile delle sezioni (Suite, Wiki…): numero di versione anche per loro, dal contenuto del file
         def css_sezione(m):
             file = (pagina.parent / m.group(1)).resolve()

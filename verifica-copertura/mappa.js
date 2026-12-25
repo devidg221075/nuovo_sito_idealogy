@@ -1,4 +1,5 @@
-/* Mappa dei comuni: scrivi o tocca il tuo comune, la luce parte da Arezzo e il modulo qui sotto si riempie da solo.
+/* Mappa dei comuni, in Verifica copertura e nella home: scrivi o tocca il tuo comune, la luce parte da Arezzo e il modulo qui sotto si riempie da solo.
+   Nella home il modulo non c'è: il pulsante porta a Verifica copertura con il comune già scritto.
    Senza 3D funziona lo stesso, sul disegno piatto. Non dice se la fibra c'è: quello lo controlliamo noi sull'indirizzo. */
 'use strict';
 (() => {
@@ -17,6 +18,7 @@
     else if (scelto) { nome.textContent = scelto; frase.textContent = 'La copertura cambia da una via all\'altra: con l\'indirizzo controlliamo quali reti arrivano proprio alla tua sede.'; }
     else { nome.textContent = scritto; frase.textContent = 'È fuori dalla provincia di Arezzo, ma lavoriamo in tutta Italia: lasciaci l\'indirizzo e controlliamo lo stesso.'; }
     if (scritto && modulo) { modulo.elements.comune.value = scelto && liscia(scritto) !== liscia(scelto) && altri[liscia(scritto)] ? scritto : scelto || scritto; modulo.elements.provincia.value = scelto ? 'AR' : ''; }
+    if (!modulo) avanti.href = avanti.getAttribute('href').replace(/(\?[^#]*)?#/, () => (scritto ? '?comune=' + encodeURIComponent(scritto) : '') + '#');
     if (stanza) { stanza.scena.scegli(scelto); stanza.aggiorna(); }
   };
   const tocca = n => { campo.value = n; scegli(n); };
@@ -27,7 +29,7 @@
   /* Dopo il salto al modulo il cursore è già sull'indirizzo */
   avanti.addEventListener('click', e => { const v = document.getElementById('v-indirizzo'); if (!v) return; e.preventDefault(); document.getElementById('richiesta').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); v.focus({ preventScroll: true }); });
   /* Arrivi dalla home con il comune già scritto */
-  const dato = new URLSearchParams(location.search).get('comune'); if (dato) { campo.value = dato.slice(0, 80); leggi(true); }
+  const dato = new URLSearchParams(location.search).get('comune'); if (dato) { campo.value = dato.slice(0, 80); leggi(true); if (location.hash === '#richiesta') addEventListener('load', () => setTimeout(() => document.getElementById('v-indirizzo')?.focus({ preventScroll: true }), 60)); }
 
   if (window.STANZA) STANZA.apri(palco, 'pagine/mappa', { segue: .15 }).then(s => {
     if (!s) return; stanza = s; box.classList.add('tre-d'); palco.addEventListener('spenta', () => { stanza = null; box.classList.remove('tre-d'); });

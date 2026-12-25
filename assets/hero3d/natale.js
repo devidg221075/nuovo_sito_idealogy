@@ -126,7 +126,7 @@ HERO.natale = (gl, parole, { alt, faccia, strada }) => {
   const ARRIVA = 7.7, DURA = 2.3, GIRO = 12.1, lunga = befana ? 5.9 : 7.4, giu = befana ? .19 : .035, coda = befana ? 2.1 : 0; /* quello che vola: quanto è lungo, quanto sta sotto la scritta, da quanto indietro parte la polvere */
 
   return {
-    gronda, albero,
+    neve: 1, tinte: {}, gronda, albero,
     chiudi() { mB = HERO.maglia(gl, new Float32Array(bulbi), [3, 3, 3]); mF = HERO.maglia(gl, new Float32Array(3600 * 4).map(() => R()), [4]); mS = HERO.maglia(gl, new Float32Array((befana ? befana.volo : slitta).d), [3, 3, 4, 4]); mC = HERO.maglia(gl, new Float32Array(cortile.d), [3, 3, 4, 4]); S = scritta(); },
     /* Dove va la scritta e dove passa la slitta, in base allo spazio libero nel cielo. */
     prepara(t, cam, pos, punta, pieno, aspetto) {

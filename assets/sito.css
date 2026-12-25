@@ -480,6 +480,25 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 /* Giorni di festa: l'etichetta della prima scena diventa rossa e oro, viola e oro il giorno della Befana (data-auguri lo mette index.html) */
 [data-auguri] #prima-etichetta{background:var(--natale);border-color:var(--sun);color:#fff}
 [data-auguri="Buona Befana"] #prima-etichetta{background:var(--befana)}
+/* Le altre feste: ognuna ha il colore dell'etichetta, intonato alla scena 3D (assets/hero3d/feste). Il testo bianco si legge su tutti. */
+[data-festa] #prima-etichetta{background:var(--festa);border-color:var(--sun);color:#fff}
+[data-festa="carnevale"]{--festa:#6D28B8}
+[data-festa="sanvalentino"]{--festa:#B8123F}
+[data-festa="conforto"]{--festa:#3B4080}
+[data-festa="donna"]{--festa:#5B3A9E}
+[data-festa="papa"]{--festa:#1D4FB8}
+[data-festa="pasqua"]{--festa:#0E6A78}
+[data-festa="pasquetta"]{--festa:#2E6B22}
+[data-festa="aprile25"]{--festa:#1B6B35}
+[data-festa="maggio1"]{--festa:#A8321A}
+[data-festa="mamma"]{--festa:#A8275C}
+[data-festa="giugno2"]{--festa:#1B6B35}
+[data-festa="sandonato"]{--festa:#1D3F8F}
+[data-festa="ferragosto"]{--festa:#0B6488}
+[data-festa="halloween"]{--festa:#9C3D05}
+[data-festa="ognissanti"]{--festa:#4A3F6B}
+[data-festa="immacolata"]{--festa:#2A55AC}
+[data-festa="compleanno"]{--festa:#8A1F7A}
 
 /* Testata 3D: la tela sta dietro ai testi. La classe .tre-d arriva da assets/hero3d/regia.js solo se il 3D funziona */
 .palco{display:none}

@@ -5,7 +5,8 @@
    autunno:   boschi e vigne ramati, foglie al vento, luna del raccolto, uno stormo in volo, nebbia nei campi;
    inverno:   neve, luna piena, camini che fumano, pupazzo di neve con la sciarpa blu. */
 'use strict';
-HERO.stagioni = (gl, nome, { alt, punto, daStrada, porta, pPorta, camini, comune }) => {
+/* Nelle feste (festa.js) la campagna si può cambiare: chiome = colori degli alberi, senzaVento, senzaUccelli, fiori = quali nei prati */
+HERO.stagioni = (gl, nome, { alt, punto, daStrada, porta, pPorta, camini, comune, chiome, senzaVento, senzaUccelli, prati, libera = () => true }) => {
   const { V, rnd, morbido } = HERO, R = rnd({ primavera: 321, estate: 621, autunno: 923, inverno: 1221 }[nome]), TAU = Math.PI * 2, fra = (a, b) => a + (b - a) * R(), scegli = l => l[R() * l.length | 0];
   const TINTE = {
     primavera: { or1: [.200, .170, .40], or2: [.375, .245, .440], zenit: [.050, .070, .205], tram: [1, .50, .62, .46], largoT: 2.6, luna: [.118, .158, -1, .021], lunaC: [1, .93, .90], falce: .42, prato: [.055, .165, .115, .85], campi: [.30, .055, .085, .55], chioma: [.030, .115, .080, .75], tetti: [.235, .115, .175, .35], nebbia: .75 },
@@ -15,11 +16,11 @@ HERO.stagioni = (gl, nome, { alt, punto, daStrada, porta, pPorta, camini, comune
   }[nome];
 
   /* ── Alberi: tronco e chioma a nuvole, con il colore della stagione ── */
-  const CHIOME = { primavera: [[.98, .50, .68], [1, .72, .82], [.98, .92, .96], [.92, .40, .62], [.42, .72, .30]], estate: [[.17, .36, .17], [.12, .28, .15], [.26, .42, .18]], autunno: [[.92, .34, .06], [.96, .56, .08], [.66, .13, .07], [.80, .24, .06], [.86, .68, .14]] }[nome], d = [];
+  const CHIOME = chiome || { primavera: [[.98, .50, .68], [1, .72, .82], [.98, .92, .96], [.92, .40, .62], [.42, .72, .30]], estate: [[.17, .36, .17], [.12, .28, .15], [.26, .42, .18]], autunno: [[.92, .34, .06], [.96, .56, .08], [.66, .13, .07], [.80, .24, .06], [.86, .68, .14]] }[nome], d = [];
   const nuvola = (x, y, z, r, c, f) => { const U = 10, W = 7, s = R() * 40, P = (i, j) => { const t = j / W * Math.PI, a = i / U * TAU, n = [Math.sin(t) * Math.cos(a), Math.cos(t), Math.sin(t) * Math.sin(a)], g = r * (1 + .13 * Math.sin(n[0] * 5.1 + s) * Math.sin(n[1] * 4.3 + s * 1.7) + .09 * Math.sin(n[2] * 7.3 + s * .6)); return [x + n[0] * g, y + n[1] * g * .84, z + n[2] * g, ...n, ...c, f]; }; for (let i = 0; i < U; i++) for (let j = 0; j < W; j++) { const a = P(i, j), b = P(i + 1, j), e = P(i + 1, j + 1), g = P(i, j + 1); d.push(...a, ...b, ...e, ...a, ...e, ...g); } };
   const palo = (A, B, r0, r1, c) => { const z = V.norm(V.sub(B, A)), x = V.norm(V.cross(Math.abs(z[1]) > .9 ? [1, 0, 0] : [0, 1, 0], z)), y = V.cross(z, x), P = (p, r, i) => { const a = i / 6 * TAU, n = [0, 1, 2].map(k => x[k] * Math.cos(a) + y[k] * Math.sin(a)); return [p[0] + n[0] * r, p[1] + n[1] * r, p[2] + n[2] * r, ...n, ...c, 0]; }; for (let i = 0; i < 6; i++) { const a = P(A, r0, i), b = P(A, r0, i + 1), e = P(B, r1, i + 1), g = P(B, r1, i); d.push(...a, ...b, ...e, ...a, ...e, ...g); } };
   const LEGNO = [.17, .11, .10], albero = (x, z, h) => { const y = alt(x, z) - .15, c = scegli(CHIOME).map(v => v * fra(.88, 1.08)), f = R() * 9 + 1, r = h * .30; palo([x, y, z], [x + fra(-.1, .1) * h, y + h * .52, z], h * .045, h * .028, LEGNO); nuvola(x, y + h * .70, z, r, c, f); for (let k = 0; k < 4; k++) { const a = k * TAU / 4 + R(), q = fra(.55, .80) * r; nuvola(x + Math.cos(a) * r * .72, y + h * fra(.54, .78), z + Math.sin(a) * r * .72, q, c.map(v => v * fra(.86, 1.12)), f); } };
-  const libero = (x, z, m) => Math.hypot(x / 23.5, z / 18.8) > 1.05 && daStrada(x, z)[0] > m;
+  const libero = (x, z, m) => Math.hypot(x / 23.5, z / 18.8) > 1.05 && daStrada(x, z)[0] > m && libera(x, z);
   if (CHIOME) {
     const fitto = nome === 'estate' ? .42 : .74;
     /* Filari lungo la strada: si vedono da vicino mentre la luce corre verso la città */
@@ -38,14 +39,14 @@ HERO.stagioni = (gl, nome, { alt, punto, daStrada, porta, pPorta, camini, comune
   function nuvolaLiscia(x, y, z, r, c) { const U = 14, W = 9, P = (i, j) => { const t = j / W * Math.PI, a = i / U * TAU, n = [Math.sin(t) * Math.cos(a), Math.cos(t), Math.sin(t) * Math.sin(a)]; return [x + n[0] * r, y + n[1] * r * .94, z + n[2] * r, ...n, ...c, -1]; }; for (let i = 0; i < U; i++) for (let j = 0; j < W; j++) { const a = P(i, j), b = P(i + 1, j), e = P(i + 1, j + 1), g = P(i, j + 1); d.push(...a, ...b, ...e, ...a, ...e, ...g); } }
 
   /* ── Fiori: sagome sempre rivolte verso chi guarda. Tipo 0 papavero, 1 margherita, 2 girasole ── */
-  const fiori = [], semina = (n, da, a, tipi, alti) => { for (let i = 0; i < n; i++) { const q = fra(0, porta + 1), p = punto(q), b = punto(q + .5), dx = b[0] - p[0], dz = b[2] - p[2], l = Math.hypot(dx, dz), f = (R() < .5 ? -1 : 1) * (da + (a - da) * Math.pow(R(), 1.5)), x = p[0] - dz / l * f, z = p[2] + dx / l * f; if (daStrada(x, z)[0] < da * .92) continue; const s = fra(...alti); fiori.push(x, alt(x, z) + s * .44, z, s, scegli(tipi), R(), q); } };
-  if (nome === 'primavera') { semina(2600, 1.25, 9, [0, 0, 0, 1], [.42, .78]); semina(900, 6, 18, [0, 0, 1], [.5, .8]); }
+  const fiori = [], semina = (n, da, a, tipi, alti) => { for (let i = 0; i < n; i++) { const q = fra(0, porta + 1), p = punto(q), b = punto(q + .5), dx = b[0] - p[0], dz = b[2] - p[2], l = Math.hypot(dx, dz), f = (R() < .5 ? -1 : 1) * (da + (a - da) * Math.pow(R(), 1.5)), x = p[0] - dz / l * f, z = p[2] + dx / l * f; if (daStrada(x, z)[0] < da * .92 || !libera(x, z, true)) continue; const s = fra(...alti); fiori.push(x, alt(x, z) + s * .44, z, s, scegli(tipi), R(), q); } };
+  if (nome === 'primavera') { const t = prati || [0, 0, 0, 1]; semina(2600, 1.25, 9, t, [.42, .78]); semina(900, 6, 18, t, [.5, .8]); }
   if (nome === 'estate') { semina(1500, 1.7, 10, [2], [1.15, 1.85]); semina(700, 7, 18, [2], [1.2, 1.8]); }
   if (nome === 'autunno') semina(500, 1.3, 6, [0], [.3, .45]);
 
   /* ── Uccelli: quattro triangoli ciascuno, le ali battono nello shader ── */
   const uccelli = [], uccello = (k, a, b) => { const corpo = [[.55, 0, 0], [-.45, 0, .10], [-.45, 0, -.10]], coda = [[-.40, 0, 0], [-.92, 0, .20], [-.92, 0, -.20]], ala = l => [[.26, 0, .05 * l], [-.18, 0, .05 * l], [-.30, 0, 1.15 * l]]; for (const t of [corpo, coda, ala(1), ala(-1)]) for (const p of t) uccelli.push(...p, k, a, b); };
-  if (nome === 'primavera') for (let i = 0; i < 18; i++) uccello(i, R(), R());
+  if (nome === 'primavera' && !senzaUccelli) for (let i = 0; i < 18; i++) uccello(i, R(), R());
   if (nome === 'autunno') for (let i = 0; i < 13; i++) { const r = Math.ceil(i / 2); uccello(i, r, i % 2 ? 1 : -1); }
 
   /* ── Mongolfiere ── */
@@ -98,7 +99,7 @@ HERO.stagioni = (gl, nome, { alt, punto, daStrada, porta, pPorta, camini, comune
       float nl=max(dot(n,normalize(vec3(-.62,.55,.32))),0.),so=max(dot(n,normalize(vec3(.35,.05,-1.))),0.);vec3 k=c*(.20+.42*nl+.10*n.y)+c*vec3(1.,.5,.25)*so*.5*alba;
       k+=I*c*vec3(1.,.62,.22)*fiamma*(.30+.85*exp(-(Y+1.6)*(Y+1.6)*.16));k+=c*orizzonte(alba)*.5*pow(1.-max(dot(n,-v/d),0.),2.5);o=vec4(mix(k,orizzonte(alba)*.92,(1.-exp(-pow(d*.0068,1.7)))*.75),1.);}`);
   /* Petali e foglie: cadono girando su sé stessi. Neve: fiocchi tondi. */
-  const pVento = nome !== 'estate' && HERO.programma(gl, `
+  const pVento = nome !== 'estate' && !senzaVento && HERO.programma(gl, `
     layout(location=0) in vec4 aS;uniform mat4 vp;uniform vec3 centro,occhio,vento;uniform vec2 grana;uniform float ora,px,lati,quasi;out float A,F;flat out vec4 S;
     void main(){vec3 L=vec3(118.,58.,118.);float g=.55+aS.w*.9;vec3 v=vec3(vento.x,-vento.y*g,vento.z)*ora;v.x+=sin(ora*(.5+aS.w)+aS.x*40.)*1.1;v.z+=cos(ora*(.4+aS.w*.8)+aS.z*40.)*.9;v.y+=sin(ora*(.9+aS.w)+aS.y*30.)*.35;
       vec3 p=centro+(fract(aS.xyz+(v-centro)/L)-.5)*L;gl_Position=vp*vec4(p,1.);float d=length(p-occhio);A=smoothstep(2.,8.,d)*(1.-smoothstep(66.,100.,d));F=sin(ora*(1.2+aS.y*2.2)+aS.x*50.);S=aS;
