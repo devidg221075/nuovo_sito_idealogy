@@ -30,6 +30,11 @@
 - **Il viaggio di una chiamata** (`centralino-cloud/`): lo scorrimento della pagina fa avanzare la telefonata in cinque tappe. La scena è `assets/hero3d/pagine/viaggio.js`, il legame con lo scorrimento `centralino-cloud/viaggio.js`. I testi delle tappe stanno solo nella pagina; senza 3D restano quelli. «Salta il viaggio» resta sempre visibile: la sezione è lunga e chi ha fretta deve poterla passare.
 - **Prove non ancora nel sito** (`design/prove-…`): «Costruisci il tuo ufficio» in 3D (`prove-ufficio`) e la parte con l'intelligenza artificiale vera di `prove-logos`. Entrano nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
 
+## Pulsanti verso Contatti
+
+- I pulsanti dicono da dove si arriva, così l'email che riceve Idealogy lo riporta nell'oggetto («Preventivo – Negozi e retail – Nome»): `contatti/?preventivo=cartella#modulo` per «Chiedi un preventivo», `contatti/?info=cartella#modulo` per «Scrivici» e «Chiedi informazioni». Il «Scrivi» del menù resta senza.
+- I nomi stanno in due elenchi che devono restare **uguali**: `data-da` in `contatti/index.html` e `INTERESSI` in `invia.php`. Una pagina nuova si aggiunge in tutti e due.
+
 ## Google e indirizzi
 
 - Ogni pagina ha **titolo** (30-65 caratteri) e **descrizione** (70-165) suoi, diversi da tutte le altre, e un solo `<h1>`. Dopo averli cambiati, o dopo aver aggiunto una pagina: `python3 strumenti/aggiorna-google.py`, che scrive indirizzo ufficiale, anteprime per le condivisioni e percorso.

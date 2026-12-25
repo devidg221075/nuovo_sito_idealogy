@@ -16,12 +16,33 @@ const PARAMETRI_MAIL = '-f' . MITTENTE;
 
 const ARGOMENTI = [
     'Informazioni commerciali',
+    'Preventivo',
     'Verifica di copertura',
     'Centralino Idealogy PBX',
     'Demo Idealogylogòs (IA)',
     'Assistenza tecnica',
     'Diventa partner',
     'Altro',
+];
+// Per cosa serve il preventivo: si accettano solo questi nomi, gli stessi dell'elenco in contatti/index.html.
+// La chiave è la cartella della pagina: serve ai messaggi mandati dalla finestra «Scrivici» delle Suite.
+const INTERESSI = [
+    'aziende' => 'Aziende',
+    'studi-professionali' => 'Studi professionali',
+    'negozi-retail' => 'Negozi e retail',
+    'privati-condomini' => 'Privati e condomini',
+    'soluzioni-su-progetto' => 'Soluzioni su progetto',
+    'connettivita-fibra' => 'Connettività in fibra',
+    'telefonia-voip' => 'Telefonia VoIP',
+    'centralino-cloud' => 'Centralino in cloud',
+    'intelligenza-artificiale' => 'Intelligenza artificiale',
+    'datacenter-cloud' => 'Datacenter e cloud',
+    'siti-web-domini-email' => 'Web, domini ed email',
+    'suite-voce' => 'Suite Voce',
+    'suite-ai' => 'Suite AI',
+    'videosorveglianza' => 'Videosorveglianza e citofonia',
+    'wifi-clienti' => 'Wi-Fi per i clienti',
+    'wifi-condominio' => 'Wi-Fi nelle parti comuni',
 ];
 // Campi in più del modulo Assistenza: si accettano solo questi valori.
 const SERVIZI = [
@@ -111,6 +132,7 @@ $telefono = riga('telefono', 40);
 $azienda = riga('azienda', 120);
 $argomento = riga('argomento', 60);
 $pagina = riga('pagina', 30);
+$interesse = riga('interesse', 60);
 $servizio = riga('servizio', 60);
 $urgenza = riga('urgenza', 40);
 $indirizzo = riga('indirizzo', 160);
@@ -220,6 +242,14 @@ $modulo = $moduli[$pagina] ?? 'Scrivici';
 $percorso = (string) parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH);
 $percorso = preg_match('#^/[a-z0-9/_\-]{1,80}$#i', $percorso) ? ' (' . $percorso . ')' : '';
 
+// Preventivi e informazioni: per cosa, scelto nel modulo oppure ricavato dalla pagina da cui si scrive
+$preventivo = $argomento === 'Preventivo';
+if (!$preventivo && $argomento !== 'Informazioni commerciali') {
+    $interesse = '';
+} elseif (!in_array($interesse, INTERESSI, true)) {
+    $interesse = $percorso !== '' ? INTERESSI[explode('/', trim($percorso, ' (/)'))[0]] ?? '' : '';
+}
+
 $fermo = $assistenza && $urgenza === URGENZE[0];
 $azienda_ = $azienda !== '' ? rtrim($azienda, '.') . '. ' : '';
 if ($verifica) {
@@ -237,11 +267,16 @@ if ($verifica) {
     $tipo = 'Nuova richiesta di assistenza';
     $frase = [$azienda_ . ($urgenza !== '' ? "$urgenza:" : 'Chiede aiuto per:'), $servizio !== '' && $servizio !== 'Non so' ? $servizio : 'servizio da capire'];
     $rispostaOggetto = 'La tua richiesta di assistenza' . ($servizio !== '' && $servizio !== 'Non so' ? ": $servizio" : '');
+} elseif ($preventivo) {
+    $oggetto = 'Preventivo – ' . ($interesse !== '' ? "$interesse – " : '') . $nome;
+    $tipo = 'Nuova richiesta di preventivo';
+    $frase = [$azienda_ . 'Vuole un preventivo per:', $interesse !== '' ? $interesse : 'servizio da capire'];
+    $rispostaOggetto = 'La tua richiesta di preventivo' . ($interesse !== '' ? ": $interesse" : '');
 } else {
-    $oggetto = "Sito: $argomento – $nome";
+    $oggetto = "Sito: $argomento – " . ($interesse !== '' ? "$interesse – " : '') . $nome;
     $tipo = 'Nuovo messaggio dal sito';
-    $frase = [$azienda_ . 'Scrive per:', $argomento];
-    $rispostaOggetto = 'La tua richiesta a Idealogy: ' . $argomento;
+    $frase = [$azienda_ . 'Scrive per:', $interesse !== '' ? $interesse : $argomento];
+    $rispostaOggetto = 'La tua richiesta a Idealogy: ' . ($interesse !== '' ? $interesse : $argomento);
 }
 
 $dati = [];
@@ -259,6 +294,7 @@ if ($verifica) {
     $dati['Quanto è grave'] = $urgenza;
 } else {
     $dati['Argomento'] = $argomento;
+    $dati['Interessa'] = $interesse;
 }
 $dati['Azienda'] = $azienda;
 $dati['Telefono'] = $telefono !== '' ? [$telefono, 'tel:' . preg_replace('/(?!^\+)[^0-9]/', '', $telefono), ''] : '';
@@ -324,6 +360,15 @@ if ($email !== '' && sotto_il_tetto('conferme', mb_strtolower($email), 2, 86400)
             'passi' => [['Candidatura ricevuta', "$quandoGrande."], ['Leggiamo la tua attività', 'Vediamo insieme quali servizi si adattano ai tuoi clienti.'], ['Ti ricontattiamo per conoscerci', 'Entro 5 giorni lavorativi, per telefono o per email.']],
             'nota' => '',
         ];
+    } elseif ($preventivo) {
+        $conferma = [
+            'disegno' => 'contatti',
+            'titolo' => 'richiesta ricevuta.',
+            'testo' => 'Grazie per averci scritto. La tua richiesta di preventivo è arrivata al nostro team, ad Arezzo.',
+            'sotto_disegno' => $interesse !== '' ? ['Preventivo', $interesse] : [],
+            'passi' => [$ricevuta, ['Guardiamo cosa ti serve', 'La passiamo a chi segue il servizio che ti interessa.'], ['Ti ricontattiamo', 'Entro 5 giorni lavorativi, per preparare insieme la proposta.']],
+            'nota' => '',
+        ];
     } else {
         $conferma = [
             'disegno' => 'contatti',
@@ -334,7 +379,7 @@ if ($email !== '' && sotto_il_tetto('conferme', mb_strtolower($email), 2, 86400)
             'nota' => '',
         ];
     }
-    $oggettoConferma = $verifica ? 'Stiamo verificando la copertura alla tua sede' : ($assistenza ? 'Abbiamo ricevuto la tua richiesta di assistenza' : ($partner ? 'Abbiamo ricevuto la tua candidatura' : 'Abbiamo ricevuto il tuo messaggio'));
+    $oggettoConferma = $verifica ? 'Stiamo verificando la copertura alla tua sede' : ($assistenza ? 'Abbiamo ricevuto la tua richiesta di assistenza' : ($partner ? 'Abbiamo ricevuto la tua candidatura' : ($preventivo ? 'Abbiamo ricevuto la tua richiesta di preventivo' : 'Abbiamo ricevuto il tuo messaggio')));
     list($html, $testo) = email_cliente($conferma + ['oggetto' => $oggettoConferma, 'nome' => $prima, 'giallo' => $giallo, 'modulo' => $modulo]);
     // Se la conferma non parte, la richiesta è comunque arrivata a Idealogy.
     invia_email_modulo($email, $oggettoConferma, $html, $testo, DESTINATARIO, 'Idealogy', 'Idealogy', ['logo' => 'logo-email.png', 'disegno' => 'email/' . $conferma['disegno'] . '.png'], true);

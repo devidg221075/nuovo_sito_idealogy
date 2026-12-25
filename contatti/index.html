@@ -328,7 +328,13 @@
         <div class="field"><label for="c-azienda">Azienda</label><input id="c-azienda" name="azienda" type="text" autocomplete="organization"></div>
         <div class="field"><label for="c-arg">Argomento</label>
           <select id="c-arg" name="argomento">
-            <option>Informazioni commerciali</option><option>Verifica di copertura</option><option>Centralino Idealogy PBX</option><option>Demo Idealogylogòs (IA)</option><option>Assistenza tecnica</option><option>Altro</option>
+            <option>Informazioni commerciali</option><option>Preventivo</option><option>Verifica di copertura</option><option>Centralino Idealogy PBX</option><option>Demo Idealogylogòs (IA)</option><option>Assistenza tecnica</option><option>Altro</option>
+          </select></div>
+        <div class="field" id="c-per-campo" hidden><label for="c-per">Per cosa ti serve?</label>
+          <select id="c-per" name="interesse" disabled>
+            <option value="">Scegli, se vuoi</option>
+            <optgroup label="Per chi"><option data-da="aziende">Aziende</option><option data-da="studi-professionali">Studi professionali</option><option data-da="negozi-retail">Negozi e retail</option><option data-da="privati-condomini">Privati e condomini</option><option data-da="soluzioni-su-progetto">Soluzioni su progetto</option></optgroup>
+            <optgroup label="Un servizio"><option data-da="connettivita-fibra">Connettività in fibra</option><option data-da="telefonia-voip">Telefonia VoIP</option><option data-da="centralino-cloud">Centralino in cloud</option><option data-da="intelligenza-artificiale">Intelligenza artificiale</option><option data-da="datacenter-cloud">Datacenter e cloud</option><option data-da="siti-web-domini-email">Web, domini ed email</option><option data-da="suite-voce">Suite Voce</option><option data-da="suite-ai">Suite AI</option><option data-da="videosorveglianza">Videosorveglianza e citofonia</option><option data-da="wifi-clienti">Wi-Fi per i clienti</option><option data-da="wifi-condominio">Wi-Fi nelle parti comuni</option></optgroup>
           </select></div>
         <div class="field"><label for="c-msg">Messaggio <span class="req" aria-hidden="true">*</span></label><textarea id="c-msg" name="messaggio" rows="6" required></textarea></div>
         <div class="check"><input id="c-priv" name="privacy" type="checkbox" required><label for="c-priv">Ho letto l'<a href="../privacy/">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. <span class="req" aria-hidden="true">*</span></label></div>
@@ -454,9 +460,20 @@
 <script src="../assets/sito.js"></script>
 <script src="../assets/hero3d/regia.js"></script>
 <script>
-/* Richieste di demo dalla home: l'argomento è già scelto */
-const demo={pbx:'Centralino Idealogy PBX',logos:'Demo Idealogylogòs (IA)'}[new URLSearchParams(location.search).get('demo')];
-if(demo) document.getElementById('c-arg').value=demo;
+/* Chi arriva da un pulsante trova l'argomento già scelto: ?demo=…, ?preventivo=pagina, ?info=pagina (i nomi sono i data-da dell'elenco) */
+{
+  const link=new URLSearchParams(location.search), arg=document.getElementById('c-arg'), per=document.getElementById('c-per'), campo=document.getElementById('c-per-campo'), msg=document.getElementById('c-msg');
+  const demo={pbx:'Centralino Idealogy PBX',logos:'Demo Idealogylogòs (IA)'}[link.get('demo')], da=[...per.options].find(o=>o.dataset.da&&o.dataset.da===(link.get('preventivo')||link.get('info')));
+  if(demo) arg.value=demo;
+  if(link.has('preventivo')){ arg.value='Preventivo'; document.getElementById('ct-title').textContent='Chiedi un preventivo'; }
+  if(da) per.value=da.value;
+  /* «Per cosa ti serve?» si vede solo quando ha senso; nascosto, non viene inviato */
+  const mostra=()=>{
+    const prev=arg.value==='Preventivo', si=prev||(arg.value==='Informazioni commerciali'&&per.value!=='');
+    campo.hidden=!si; per.disabled=!si; msg.placeholder=prev?'Es. quante persone siete, in che comune, cosa vi serve':'';
+  };
+  arg.addEventListener('change',mostra); arg.form.addEventListener('reset',()=>setTimeout(mostra)); addEventListener('pageshow',mostra); mostra();
+}
 </script>
 </body>
 </html>

@@ -49,12 +49,13 @@ function emailPronta(f){
   const dati=new Map(), testo=f.elements.messaggio, e=f.elements;
   for(const c of e){
     const v=(c.value||'').trim(), scelta=c.type==='radio'||c.type==='checkbox';
-    if(!c.name||!v||c===testo||c.type==='hidden'||c.name==='sito'||c.name==='privacy'||(scelta&&!c.checked)) continue;
+    if(!c.name||!v||c.disabled||c===testo||c.type==='hidden'||c.name==='sito'||c.name==='privacy'||(scelta&&!c.checked)) continue;
     const k=nome(scelta?c.closest('fieldset').querySelector('legend'):f.querySelector(`label[for="${c.id}"]`));
     dati.set(k,dati.has(k)?dati.get(k)+', '+v:v);
   }
   const tipo=e.argomento&&e.argomento.value||{assistenza:'Assistenza',partner:'Diventa partner'}[e.pagina&&e.pagina.value]||'Messaggio';
-  const oggetto=`Dal sito: ${tipo} – ${e.nome.value.trim()}`, pagina=document.querySelector('link[rel="canonical"]');
+  const per=e.interesse&&!e.interesse.disabled&&e.interesse.value;
+  const oggetto=`Dal sito: ${tipo} – ${per?per+' – ':''}${e.nome.value.trim()}`, pagina=document.querySelector('link[rel="canonical"]');
   const corpo=m=>[...[...dati].map(([k,v])=>`${k}: ${v}`),...(m?['',m]:[]),'',
     ...(e.privacy&&e.privacy.checked?["Ho letto l'informativa privacy e acconsento a essere ricontattato."]:[]),...(pagina?['Scritto dalla pagina '+pagina.href]:[])].join('\n').replace(/\r?\n/g,'\r\n');
   const link=m=>`mailto:${POSTA}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(corpo(m))}`;

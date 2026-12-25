@@ -118,7 +118,7 @@ PAGINE = [
   fa=('Pagamento approvato', 'linea stabile', True), fb=('Wi-Fi clienti', 'separato dalla cassa', False),
   esig=[('Cassa sempre attiva', 'Se il POS non va, non incassi: la linea deve essere stabile.'), ('Clienti connessi', 'Chi entra in negozio si aspetta il Wi-Fi.'), ('Più punti vendita', 'Un numero solo per tutti i negozi, e le chiamate al punto giusto.')],
   sol=[('pos', 'Linea stabile per cassa e POS', 'Connessione in fibra affidabile per pagamenti, cassa e gestionale.', '../connettivita-fibra/', 'Connettività in fibra'),
-       ('wifi', 'Wi-Fi per i clienti', 'Una rete Wi-Fi per i clienti, separata da quella della cassa.', '../contatti/#modulo', 'Chiedi informazioni'),
+       ('wifi', 'Wi-Fi per i clienti', 'Una rete Wi-Fi per i clienti, separata da quella della cassa.', '../contatti/?info=wifi-clienti#modulo', 'Chiedi informazioni'),
        ('pbx', 'Numero unico e centralino', 'Un numero per tutti i punti vendita, con le chiamate smistate al negozio giusto.', '../centralino-cloud/', 'Centralino in cloud'),
        ('web', 'Sito ed e-commerce', 'Il tuo negozio anche online, con prodotti e ordini che aggiorni da solo.', '../siti-web-domini-email/', 'Web, domini ed email')]),
  dict(cart='privati-condomini', nome='Privati e condomini', kicker='PRIVATI E CONDOMINI', h1='Internet e telefono di qualità, a casa.',
@@ -128,8 +128,8 @@ PAGINE = [
   fa=('Fibra attiva', 'internet e telefono', True), fb=('Parti comuni', 'Wi-Fi e videosorveglianza', False),
   esig=[('Tutta la famiglia connessa', 'Lavoro da casa, scuola, film e giochi: tutti insieme, senza rallentamenti.'), ('Il telefono di casa', 'Il numero fisso che usi da sempre, con la stessa linea.'), ('Un condominio sicuro', 'Ingressi e parti comuni sotto controllo, e Wi-Fi dove serve.')],
   sol=[('fibra', 'Fibra per la casa', 'FTTH o FTTC in base alla copertura, con il telefono di casa.', '../connettivita-fibra/', 'Connettività in fibra'),
-       ('cam', 'Videosorveglianza e citofonia', 'Per le parti comuni del condominio: ingressi, garage e cortili.', '../contatti/#modulo', 'Chiedi informazioni'),
-       ('wifi', 'Wi-Fi nelle parti comuni', 'Rete Wi-Fi negli spazi condivisi del condominio.', '../contatti/#modulo', 'Chiedi informazioni'),
+       ('cam', 'Videosorveglianza e citofonia', 'Per le parti comuni del condominio: ingressi, garage e cortili.', '../contatti/?info=videosorveglianza#modulo', 'Chiedi informazioni'),
+       ('wifi', 'Wi-Fi nelle parti comuni', 'Rete Wi-Fi negli spazi condivisi del condominio.', '../contatti/?info=wifi-condominio#modulo', 'Chiedi informazioni'),
        ('fibra', 'Verifica la copertura', 'Scopri quale fibra arriva a casa tua o nel tuo condominio.', '../verifica-copertura/', 'Verifica copertura')]),
 ]
 src = (R / 'contatti/index.html').read_text()
@@ -154,7 +154,7 @@ for p in PAGINE:
       <p class="pg-lead in d2">{p["lead"]}</p>
       <div class="pg-act in d3">
         <a href="../verifica-copertura/" class="cta btn btn-sun">Verifica la copertura</a>
-        <a href="../contatti/#modulo" class="btn btn-ghost">Chiedi un preventivo</a>
+        <a href="../contatti/?preventivo={p['cart']}#modulo" class="btn btn-ghost">Chiedi un preventivo</a>
       </div>
     </div>
     <div class="pg-art in pop">
@@ -197,7 +197,7 @@ for p in PAGINE:
 <section class="band" aria-labelledby="band-title">
   <div class="band-in">
     <p id="band-title">Vuoi sapere cosa possiamo fare per te?</p>
-    <a href="../contatti/#modulo" class="btn btn-navy">Scrivici →</a>
+    <a href="../contatti/?info={p['cart']}#modulo" class="btn btn-navy">Scrivici →</a>
   </div>
 </section>
 
