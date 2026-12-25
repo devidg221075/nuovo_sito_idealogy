@@ -230,11 +230,12 @@ const misuraAttiva=vero(MISURA.analytics)||vero(MISURA.ads);
 const CHIAVE='idealogy-consenso', DURATA=180*24*3600*1000;   // la scelta vale 6 mesi, poi la richiediamo
 let scelta=null, gtagPronto=false;
 function leggiScelta(){
-  try{ const c=JSON.parse(localStorage.getItem(CHIAVE)); if(c&&c.v===1&&Date.now()-c.quando<DURATA) return c; }catch(e){}
+  try{ const c=JSON.parse(localStorage.getItem(CHIAVE)); if(c&&c.v===1&&Date.now()-c.quando<DURATA&&(c.ads||!vero(MISURA.ads))) return c; }catch(e){}
   return null;
 }
 function salvaScelta(stat,pubbl){
-  const c={v:1,stat:!!stat,pubbl:!!pubbl,quando:Date.now()};
+  /* «Accetta tutti» vale solo per gli strumenti nominati nel banner: quando si attiverà Google Ads, il consenso si richiede da capo */
+  const ads=vero(MISURA.ads), c={v:1,stat:!!stat,pubbl:!!pubbl&&ads,ads,quando:Date.now()};
   try{ localStorage.setItem(CHIAVE,JSON.stringify(c)); }catch(e){}
   return c;
 }
@@ -264,7 +265,7 @@ function misuraInvio(pagina){
 /* Clic su telefono ed email */
 document.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]');
-  if(a) evento(a.href.startsWith('tel:')?'clic_telefono':'clic_email',{link:a.getAttribute('href')});
+  if(a) evento(a.href.startsWith('tel:')?'clic_telefono':'clic_email',{link:a.getAttribute('href').split('?')[0]});
 });
 
 /* Banner per il consenso: «Rifiuta», «Scegli» e «Accetta» hanno lo stesso peso; la X vale come «Rifiuta» */

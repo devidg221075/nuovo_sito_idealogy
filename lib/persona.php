@@ -58,7 +58,10 @@ function cartella_codici(): string
     if (!is_dir($c) && !@mkdir($c, 0700)) {
         return '';
     }
-    if (random_int(1, 20) === 1) {
+    // I codici più vecchi di un giorno si cancellano ogni volta che qualcuno usa un modulo: lo promette la pagina privacy
+    static $pulita = false;
+    if (!$pulita) {
+        $pulita = true;
         foreach (glob($c . '/*') ?: [] as $f) {
             if (@filemtime($f) < time() - 86400) {
                 @unlink($f);
@@ -70,6 +73,7 @@ function cartella_codici(): string
 
 function nuovo_gettone(): array
 {
+    cartella_codici();
     $n = bin2hex(random_bytes(16));
     $t = time();
     return ['gettone' => "$t.$n." . codice("gettone|$t|$n"), 'n' => $n, 'bit' => GETTONE_CALCOLO];

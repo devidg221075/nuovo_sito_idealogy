@@ -35,6 +35,16 @@
 - I pulsanti dicono da dove si arriva, così l'email che riceve Idealogy lo riporta nell'oggetto («Preventivo – Negozi e retail – Nome»): `contatti/?preventivo=cartella#modulo` per «Chiedi un preventivo», `contatti/?info=cartella#modulo` per «Scrivici» e «Chiedi informazioni». Il «Scrivi» del menù resta senza.
 - I nomi stanno in due elenchi che devono restare **uguali**: `data-da` in `contatti/index.html` e `INTERESSI` in `invia.php`. Una pagina nuova si aggiunge in tutti e due.
 
+## Privacy e cookie, a ogni aggiunta
+
+Richiesta di Idealogy: **ogni volta che si aggiunge qualcosa** si controlla che banner (`bannerConsenso` in `assets/sito.js`), `privacy/` e `cookie/` lo dicano, nello stesso commit. Le domande da farsi:
+- raccoglie un dato nuovo, o lo manda in un'email o a qualcuno di nuovo?
+- salva qualcosa nel browser o sul server, e per quanto?
+- carica qualcosa da fuori? Se sì, solo dopo il consenso, e va nominato nel banner.
+- manda qualcosa ad Analytics? Mai nomi, email o testi scritti da chi visita.
+
+Se i testi cambiano si aggiorna la data in fondo. «Accetta tutti» vale solo per gli strumenti nominati nel banner: quando si attiva Google Ads il consenso si richiede da capo (lo fa già il codice) e nelle due pagine si toglie «per ora non è attivo».
+
 ## Google e indirizzi
 
 - Ogni pagina ha **titolo** (30-65 caratteri) e **descrizione** (70-165) suoi, diversi da tutte le altre, e un solo `<h1>`. Dopo averli cambiati, o dopo aver aggiunto una pagina: `python3 strumenti/aggiorna-google.py`, che scrive indirizzo ufficiale, anteprime per le condivisioni e percorso.
