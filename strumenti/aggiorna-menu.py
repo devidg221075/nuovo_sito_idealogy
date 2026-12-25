@@ -56,7 +56,7 @@ def main():
     parti = [casa[slice(*blocco(casa, *b))] for b in (TESTATA, PIEDE)]
     for pagina in sorted([*RADICE.glob('*/index.html'), *RADICE.glob('*/*/index.html')]):
         cartella = pagina.parent.relative_to(RADICE).as_posix()
-        if cartella.split('/')[0] in ('pacchetto', 'design'):  # copia per l'FTP, si rifà con prepara-ftp.py
+        if cartella.split('/')[0] in ('pacchetto', 'design', 'pannello'):  # copia per l'FTP (si rifà con prepara-ftp.py), tavole, pannello: non hanno il menù del sito
             continue
         testo = pagina.read_text(encoding='utf-8')
         nuovo = testo

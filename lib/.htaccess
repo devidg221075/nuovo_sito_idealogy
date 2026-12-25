@@ -1,4 +1,4 @@
-# Questi file li usa solo invia.php: dal browser non si aprono
+# Questi file li usano solo le pagine PHP del sito: dal browser non si aprono
 <IfModule mod_authz_core.c>
   Require all denied
 </IfModule>

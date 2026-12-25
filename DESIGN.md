@@ -343,6 +343,15 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Stile delle scene:** oggetti morbidi e tondeggianti, materiale opaco, colori del marchio (blu notte, blu vivo, blu chiaro, giallo, bianco), una sola cosa protagonista, luce calda gialla per ciò che «funziona» e fili di luce per i collegamenti. Entrata in circa 2 secondi, poi un movimento lento e continuo.
 - **Riserva:** senza scheda grafica resta l'illustrazione SVG animata con 1-3 schede bianche che galleggiano (`.float`, `.pg-card`).
 
+### Pannello (back office)
+- **Dove:** `pannello/`, stile in `pannello/pannello.css`. Usa colori, caratteri e pulsanti di `assets/sito.css`: niente variabili nuove.
+- **Struttura:** colonna blu notte a sinistra con il logo e le voci, contenuto su fondo chiaro. Sul telefono la colonna diventa una barra in basso.
+- **Schede in alto:** numeri grandi, una frase, si toccano per filtrare l'elenco. Il giallo segna solo quello che aspetta una risposta.
+- **I cinque puntini:** uno per ogni giorno lavorativo promesso, si spengono man mano. Accanto c'è sempre la frase («Restano 4 giorni»): il colore non basta mai da solo.
+- **Grafici:** barre di un colore solo, ridisegnate alla larghezza vera. Il numero del giorno compare con mouse, dito o frecce della tastiera.
+- **Ingresso:** scena 3D dello scudo a sinistra, modulo a destra. Dentro il pannello niente 3D: si deve aprire subito.
+- **Barra in «Wi-Fi aziendale»:** pillola blu notte in basso con il nome del cliente e «Salva nel pannello». La vede solo chi arriva dal pannello.
+
 ### Menù e piede
 - Barra gialla dei contatti in alto, poi menù blu notte con logo, voci a pillola e pulsante giallo «Scrivici».
 - La voce della pagina aperta ha una riga gialla sotto.

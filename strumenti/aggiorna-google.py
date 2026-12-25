@@ -13,7 +13,7 @@ import re
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 DOMINIO = 'https://www.idealogy.it/'
-FUORI = {'pacchetto', 'design'}
+FUORI = {'pacchetto', 'design', 'pannello'}
 # immagine per le condivisioni (WhatsApp, LinkedIn…): una per tutte, salvo le pagine che ne hanno una loro. 1200×630, in assets/
 IMMAGINE = ('condivisione.jpg', 'Idealogy – Connessi. Sempre. Fibra, telefonia, centralino e cloud per le aziende')
 IMMAGINI = {'costruisci-in-3d': ('condivisione-3d.jpg', 'Un negozio costruito in 3D, con gli scaffali, la cassa e il Wi-Fi per i clienti'),

@@ -119,13 +119,14 @@ function email_cliente(array $c): array
 /*
  * Email per Idealogy.
  * $c: quando, tipo, nome, prima, frase [testo, evidenza], telefono, email, oggetto_risposta, avviso [segno, titolo, testo, urgente],
- *     messaggio, dati [voce => valore o [valore, link, scritta]], coda, oggetto
+ *     messaggio, pannello (link, se il pannello è acceso), dati [voce => valore o [valore, link, scritta]], coda, oggetto
  */
 function email_interna(array $c): array
 {
     $e = 'escape_email';
     $pulsanti = ($c['telefono'] !== '' ? pulsante_email('tel:' . preg_replace('/(?!^\+)[^0-9]/', '', $c['telefono']), 'Chiama ' . $c['telefono'], '#0B1130', '#FFFFFF', '#0B1130') : '')
-        . ($c['email'] !== '' ? pulsante_email('mailto:' . $c['email'] . '?subject=' . rawurlencode($c['oggetto_risposta']), $c['prima'] !== '' ? 'Scrivi a ' . $c['prima'] : 'Rispondi', '#F2C94C', '#0B1130', '#0B1130') : '');
+        . ($c['email'] !== '' ? pulsante_email('mailto:' . $c['email'] . '?subject=' . rawurlencode($c['oggetto_risposta']), $c['prima'] !== '' ? 'Scrivi a ' . $c['prima'] : 'Rispondi', '#F2C94C', '#0B1130', '#0B1130') : '')
+        . (($c['pannello'] ?? '') !== '' ? pulsante_email($c['pannello'], 'Rispondi dal pannello', '#F2C94C', '#0B1130', '#0B1130') : '');
     list($segno, $avviso, $sotto, $urgente) = $c['avviso'];
     $tinta = $urgente ? '#B42318' : '#0B1130';
     $righe = '<tr><td bgcolor="#0B1130" style="background:#0B1130"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>'
@@ -148,7 +149,7 @@ function email_interna(array $c): array
             . nl2br($e($c['messaggio']), false) . '</td></tr></table><p style="margin:8px 0 0 4px;font-size:14px;line-height:20px;color:#4A5068">Scritto ' . ($c['prima'] !== '' ? 'da ' . $e($c['prima']) . ' ' : '') . 'nel modulo</p></td></tr>';
     }
     $righe .= '<tr><td class="lati" style="padding:20px 40px 0"><table role="presentation" width="100%" cellspacing="0" cellpadding="0">';
-    $testo = "{$c['tipo']}\n{$c['nome']}\n{$c['frase'][0]} {$c['frase'][1]}\n\n$avviso\n$sotto\n" . ($c['messaggio'] !== '' ? "\nMessaggio:\n{$c['messaggio']}\n" : '') . "\n";
+    $testo = "{$c['tipo']}\n{$c['nome']}\n{$c['frase'][0]} {$c['frase'][1]}\n\n$avviso\n$sotto\n" . ($c['messaggio'] !== '' ? "\nMessaggio:\n{$c['messaggio']}\n" : '') . (($c['pannello'] ?? '') !== '' ? "\nRispondi dal pannello: {$c['pannello']}\n" : '') . "\n";
     $n = count($c['dati']);
     foreach ($c['dati'] as $voce => $dato) {
         $bordo = --$n > 0 ? 'border-bottom:1px solid #E3E6F0;' : '';
@@ -186,8 +187,9 @@ function posta_con_password(): array
 /*
  * Spedisce. Con la password usa il server di posta; se non risponde, prova con il programma di posta dell'hosting.
  * $immagini: nome cid => file in assets/
+ * $copia: copia nascosta (le risposte mandate dal pannello, che così restano anche nella casella)
  */
-function invia_email_modulo(string $destinatario, string $oggetto, string $html, string $testo, string $rispondiA, string $nomeRisposta, string $daNome, array $immagini, bool $automatica = false, array $allegati = []): bool
+function invia_email_modulo(string $destinatario, string $oggetto, string $html, string $testo, string $rispondiA, string $nomeRisposta, string $daNome, array $immagini, bool $automatica = false, array $allegati = [], string $copia = ''): bool
 {
     $conPassword = posta_con_password();
     foreach ($conPassword ? [$conPassword, []] : [[]] as $posta) {
@@ -211,6 +213,9 @@ function invia_email_modulo(string $destinatario, string $oggetto, string $html,
                 $mailer->UseSendmailOptions = PARAMETRI_MAIL !== '';
             }
             $mailer->addAddress($destinatario);
+            if ($copia !== '') {
+                $mailer->addBCC($copia);
+            }
             if ($rispondiA !== '') {
                 $mailer->addReplyTo($rispondiA, $nomeRisposta);
             }

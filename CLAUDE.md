@@ -39,7 +39,7 @@
   - È **una stima e va sempre detto**: «circa», «da 3 a 4», mai un numero come promessa. Le coperture dei modelli (U7 Lite, U7 Long Range, U7 Outdoor) sono quelle dichiarate da Ubiquiti su techspecs.ui.com: si cambiano solo guardando lì. Quanto fermano i muri e quante persone regge un apparato sono valori medi in cima a `calcolo.js`: si correggono confrontando le stime con gli impianti fatti davvero.
   - Ogni tipo di attività (`TIPI` in `wifi.js`, `TIPI_WIFI` in `invia.php`: stesse chiavi) porta i suoi valori di partenza e un consiglio. Non toccano mai quello che il cliente ha già cambiato.
   - Il progetto sta in un codice dopo `#p=`, com'è fatto è scritto in cima a `wifi.js`. Lo legge anche `invia.php` (`leggi_wifi`): se cambia, cambia in tutti e due, e **i link già mandati devono continuare ad aprirsi**. Nel codice non vanno mai nomi, recapiti o indirizzo.
-  - Le piantine (una per piano) arrivano allegate all'email e non restano sul server. Le foto si riducono nel browser e si ridisegnano in `invia.php`; i PDF con comandi dentro si scartano e l'email lo dice.
+  - Le piantine (una per piano) arrivano allegate all'email e restano nel pannello, con la richiesta. Le foto si riducono nel browser e si ridisegnano in `invia.php`; i PDF con comandi dentro si scartano e l'email lo dice.
 - **Neve sul logo** (`assets/neve.js`), in tutte le pagine dal 1° dicembre al 6 gennaio, ora italiana. Il logo non si tocca: è uno strato sopra. Le date stanno in fondo a `assets/sito.js` e **devono essere uguali a `data-natale`** in `index.html`. Per provare: `?natale`, `?natale=no`. Se cambia il disegno del logo va rifatto il profilo in `neve.js`.
 - **Prove non ancora nel sito** (`design/prove-…`): la parte con l'intelligenza artificiale vera di `prove-logos`. Entra nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
 
@@ -57,6 +57,21 @@ Richiesta di Idealogy: **ogni volta che si aggiunge qualcosa** si controlla che 
 - manda qualcosa ad Analytics? Mai nomi, email o testi scritti da chi visita. A Google va solo la pagina: quello che sta dopo il «?» lo toglie `soloPagina` in `assets/sito.js`, tranne i codici delle campagne.
 
 Se i testi cambiano si aggiorna la data in fondo. «Accetta tutti» vale solo per gli strumenti nominati nel banner: quando si attiva Google Ads il consenso si richiede da capo (lo fa già il codice) e nelle due pagine si toglie «per ora non è attivo».
+
+## Pannello (back office, `pannello/`)
+
+Serve solo a chi lavora in Idealogy: richieste ricevute e risposte, statistiche, prezzi, impianti Wi-Fi, risposte pronte, impostazioni.
+
+- **Dati separati dal sito**: stanno in un database MySQL. Le chiavi per aprirlo le scrive il pannello stesso in `lib/dati.php` alla prima apertura. Quel file **non va mai su GitHub né nello zip**: caricare un sito nuovo non tocca né le richieste né gli accessi.
+- **Senza database il sito funziona lo stesso**: i moduli mandano le email come sempre, le visite non si contano, i prezzi restano «su richiesta». Ogni modifica a `invia.php`, `conta.php` e `prezzi.php` va provata anche con il database spento e senza `lib/dati.php`.
+- **I dati dei clienti non escono dal pannello**: mai in file, commit, esempi o foto. Per le prove si usano nomi inventati.
+- **Dove stanno le cose**: pagina unica `pannello/index.html`; `pannello.js` (ingresso e navigazione), `viste.js` (le pagine), `grafici.js` (disegni e numeri), `wifi.js` (la barra «Salva nel pannello» in `wifi-aziendale/?pannello=numero`). Dal server risponde solo `pannello/api.php`; il lavoro sta in `lib/pannello/`, un file per argomento.
+- **Accessi**: ognuno ha il suo, con password e codice sul telefono. I ruoli sono amministratore e collaboratore: quello che un collaboratore non può fare si controlla **sul server**, in `api.php`, non solo nascondendo il pulsante.
+- **Tempi**: cinque giorni lavorativi, senza festivi e senza le chiusure scritte in Impostazioni. Il promemoria parte quando mancano 2 giorni, l'ultimo giorno e ogni giorno lavorativo se è scaduta.
+- **Statistiche**: senza cookie, solo totali del giorno (`lib/pannello/conteggi.php`). Non si aggiunge niente che permetta di riconoscere una persona. Se si conta una cosa nuova, prima si aggiorna `privacy/`.
+- **Prezzi**: si scrivono solo nel pannello e il sito li legge da `prezzi.php`. Nelle pagine il posto è segnato con `data-prezzo`, il testo di partenza resta «su richiesta».
+- **Tabelle nuove o cambiate**: si alza `VERSIONE_TABELLE` in `lib/pannello/base.php` e si scrive il passaggio dalla versione vecchia. Mai cancellare colonne con dati dentro.
+- Il codice PHP resta compatibile con **PHP 7.4**.
 
 ## Google e indirizzi
 

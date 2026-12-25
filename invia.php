@@ -4,7 +4,8 @@
  * Riceve il modulo in POST e invia una notifica interna e, se presente un indirizzo email, una conferma al cliente.
  * Risponde in JSON alla pagina (fetch); senza JavaScript mostra una pagina semplice con l'esito.
  * Aperto con ?controllo dà alla pagina il gettone per il controllo «sei una persona» (vedi lib/persona.php).
- * Funziona con PHP 7.4 e 8.x. Non salva niente: i dati vanno solo nell'e-mail.
+ * Se il pannello è acceso (lib/dati.php), la richiesta si salva anche lì. Il pannello non ferma mai l'e-mail: se il database non risponde, il modulo parte come sempre.
+ * Funziona con PHP 7.4 e 8.x.
  */
 
 // Casella che riceve tutti i moduli del sito.
@@ -290,28 +291,25 @@ function piantine_wifi(): array
     return [$buone, $scartate];
 }
 
-// La foto di quello che è stato costruito, da mettere nell'email per Idealogy. La prepara la pagina ed è sempre un JPEG 960×600:
-// tutto il resto si scarta senza avvisare, la richiesta parte lo stesso. Si ridisegna da capo, così passa solo l'immagine.
-function foto_3d(): string
-{
-    $f = $_FILES['foto'] ?? null;
-    if (!is_array($f) || ($f['error'] ?? 1) !== UPLOAD_ERR_OK || !is_string($f['tmp_name'] ?? null) || !is_uploaded_file($f['tmp_name']) || filesize($f['tmp_name']) > 400000) {
-        return '';
-    }
-    $misure = @getimagesize($f['tmp_name']);
-    if (!$misure || $misure[0] !== 960 || $misure[1] !== 600 || $misure[2] !== IMAGETYPE_JPEG || !function_exists('imagecreatefromjpeg')) {
-        return '';
-    }
-    $foto = @imagecreatefromjpeg($f['tmp_name']);
-    if (!$foto) {
-        return '';
-    }
-    ob_start();
-    imagejpeg($foto, null, 84);
-    return (string) ob_get_clean();
-}
-
 require_once __DIR__ . '/lib/persona.php';
+require_once __DIR__ . '/lib/foto-3d.php';
+
+// Fa una cosa nel pannello, se è acceso. Qualsiasi problema resta nei registri del server: chi scrive dal sito non se ne accorge.
+function nel_pannello(callable $cosa)
+{
+    if (!is_file(__DIR__ . '/lib/dati.php')) {
+        return null;
+    }
+    try {
+        foreach (['base', 'richieste', 'conteggi'] as $f) {
+            require_once __DIR__ . "/lib/pannello/$f.php";
+        }
+        return db() ? $cosa() : null;
+    } catch (Throwable $e) {
+        error_log('Idealogy: richiesta non salvata nel pannello (' . get_class($e) . ' in ' . basename($e->getFile()) . ':' . $e->getLine() . ' – ' . mb_substr($e->getMessage(), 0, 160) . ').');
+        return null;
+    }
+}
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['controllo'])) {
     header('Content-Type: application/json; charset=utf-8');
@@ -546,6 +544,30 @@ $dati['Telefono'] = $telefono !== '' ? [$telefono, 'tel:' . preg_replace('/(?!^\
 $dati['Email'] = $email !== '' ? [$email, 'mailto:' . $email, ''] : '';
 
 $foto = $in3d || $wifi ? foto_3d() : '';
+
+// Nel pannello, prima dell'e-mail: così la richiesta non si perde nemmeno se la posta ha un problema, e l'e-mail porta il link per rispondere da lì
+$numero = nel_pannello(function () use ($pagina, $assistenza, $argomento, $servizio, $interesse, $fermo, $nome, $email, $telefono, $azienda, $luogo, $indirizzo, $oggetto, $frase, $rispostaOggetto, $messaggio, $dati, $in3d, $wifi, $foto, $gettone) {
+    $voci = array_filter($dati, function ($d) { return $d !== ''; });
+    unset($voci['Telefono'], $voci['Email'], $voci['Azienda']);
+    if (isset($voci['Piantine'])) {
+        $voci['Piantine'] = preg_match('/Non arrivata.*/u', $voci['Piantine'], $m) ? $m[0] : '';
+    }
+    $allegati = $foto !== '' ? [['foto', 'in-3d.jpg', $foto, 'image/jpeg']] : [];
+    foreach ($GLOBALS['piantine'] ?? [] as $p) {
+        $allegati[] = ['piantina', $p[0], $p[1], $p[2]];
+    }
+    return salva_richiesta([
+        'modulo' => $pagina !== '' ? $pagina : 'home',
+        'urgente' => $fermo,
+        'nome' => $nome, 'email' => $email, 'telefono' => $telefono, 'azienda' => $azienda,
+        'argomento' => $assistenza && $servizio !== '' ? $servizio : ($interesse !== '' ? $interesse : $argomento),
+        'attivita' => $wifi ? $wifi['tipo'] : ($in3d ? $in3d['nome'] : ''),
+        'luogo' => $indirizzo !== '' ? trim("$indirizzo, $luogo", ', ') : $luogo,
+        'oggetto' => $oggetto, 'sintesi' => implode(' ', $frase), 'rispondi' => $rispostaOggetto, 'messaggio' => $messaggio,
+        'dati' => array_filter($voci, function ($d) { return $d !== ''; }),
+        'progetto' => $wifi ? trim(campo('progetto')) : '', 'stima' => $wifi ? riga('stima', 24) : '',
+    ], $allegati, $gettone);
+});
 list($html, $testo) = email_interna([
     'foto' => $foto !== '' ? ($wifi ? [$wifi['link'], 'Il progetto Wi-Fi in 3D'] : [$in3d['link'], $in3d['nome'] . ' costruito in 3D']) : [],
     'oggetto' => $oggetto,
@@ -561,6 +583,7 @@ list($html, $testo) = email_interna([
         ? ['!', 'Non funziona niente: meglio chiamare subito', 'Sul sito promettiamo una risposta ' . TEMPO_RISPOSTA . '.', true]
         : ['5', 'Da ricontattare ' . TEMPO_RISPOSTA, 'È il tempo che promettiamo sul sito.', false],
     'messaggio' => $messaggio,
+    'pannello' => $numero ? indirizzo_sito() . 'pannello/#/richieste/' . $numero : '',
     'dati' => array_filter($dati, function ($d) { return $d !== ''; }),
     'coda' => "Arrivata dal modulo $modulo di idealogy.it$percorso. Informativa privacy accettata il $giorno " . date('Y') . ' alle ' . date('H:i') . '.'
         . ($email !== '' ? ' Se rispondi a questa email, la risposta va direttamente a ' . ($prima !== '' ? $prima : 'chi ha scritto') . '.' : ' Non ha lasciato un indirizzo email: va richiamato per telefono.'),
@@ -569,6 +592,12 @@ if (!invia_email_modulo(DESTINATARIO, $oggetto, $html, $testo, $email, $nome, 'S
     libera_gettone($gettone);
     rispondi(500, 'Il messaggio non è partito per un problema del server.');
 }
+nel_pannello(function () use ($numero, $pagina) {
+    if ($numero) {
+        chiedi('UPDATE {richieste} SET avvisata = 1 WHERE id = ?', [$numero]);
+    }
+    conta_invio($pagina !== '' ? $pagina : 'home');
+});
 
 // Conferma a chi ha scritto: al massimo due al giorno per lo stesso indirizzo, così nessuno può usare il modulo per disturbare altri.
 if ($email !== '' && sotto_il_tetto('conferme', mb_strtolower($email), 2, 86400)) {

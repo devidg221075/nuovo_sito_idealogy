@@ -172,17 +172,21 @@ def main():
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'hero3d', USCITA / 'assets' / 'hero3d')
-    shutil.copy(RADICE / 'invia.php', USCITA / 'invia.php')
-    shutil.copytree(RADICE / 'lib', USCITA / 'lib', ignore=shutil.ignore_patterns('segreto.php', 'posta.php', 'logos-chiave.php', 'logos-spesa.json'))
+    for nome in ('invia.php', 'conta.php', 'prezzi.php'):
+        shutil.copy(RADICE / nome, USCITA / nome)
+    shutil.copytree(RADICE / 'lib', USCITA / 'lib', ignore=shutil.ignore_patterns('segreto.php', 'posta.php', 'dati.php', 'logos-chiave.php', 'logos-spesa.json'))
     # Chiave per il controllo «sei una persona» dei moduli: nuova a ogni pacchetto, mai su GitHub
     (USCITA / 'lib' / 'segreto.php').write_text("<?php\nreturn '" + secrets.token_hex(32) + "';\n", encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'email', USCITA / 'assets' / 'email')
-    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'centralino-cloud', 'datacenter-cloud', 'intelligenza-artificiale', 'costruisci-in-3d', 'wifi-aziendale')
+    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'centralino-cloud', 'datacenter-cloud', 'intelligenza-artificiale', 'costruisci-in-3d', 'wifi-aziendale', 'pannello')
     for sezione in sezioni:
         for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js', '.webp')):
             dest = USCITA / stile.relative_to(RADICE)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(stile, dest)
+    # Pannello: lo sportello e le sue regole (la pagina, gli stili e gli script li copia il giro delle sezioni)
+    for nome in ('api.php', '.htaccess'):
+        shutil.copy(RADICE / 'pannello' / nome, USCITA / 'pannello' / nome)
 
     v_css = versione(USCITA / 'assets' / 'sito.css')
     # sito.js carica neve.js con lo stesso numero: se cambia uno dei due, cambia il numero

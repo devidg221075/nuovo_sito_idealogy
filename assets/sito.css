@@ -112,6 +112,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .check input{flex:0 0 20px;width:20px;height:20px;margin:2px 0 0}
 .btn-send{font:inherit;margin-top:6px;background:var(--navy);color:#fff;font-weight:700;font-size:16px;padding:16px;border:0;border-radius:var(--pill);cursor:pointer}
+.prezzo-att{display:block;font-size:.8em;font-weight:500;opacity:.8}
 .note{font-size:13px;color:var(--ink-2)}
 .todo{color:var(--req)}
 .form-err{font-size:14px;font-weight:500;color:var(--req)}

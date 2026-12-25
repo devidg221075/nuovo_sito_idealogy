@@ -146,7 +146,7 @@
     $('[data-nota]').textContent = S.passo === 0 && p.modo === 'disegna' ? 'Trascina per disegnare una stanza' : S.passo === 2 && S.attrezzo !== 'gira' ? { punti: 'Tocca dove c’è un punto di rete', pc: 'Tocca dove c’è un computer', fumo: 'Tocca dove c’è un sensore di fumo', radio: 'Tocca dove c’è un altro apparato radio', muro: 'Trascina lungo il muro spesso', togli: 'Tocca quello che vuoi togliere' }[S.attrezzo] : S.passo === 4 ? 'Trascina un apparato per spostarlo · è una stima' : tre ? 'Trascina per girarlo · disegno illustrativo' : 'Disegno illustrativo'; $('[data-legenda]').hidden = S.passo !== 4 || !stima;
     box.classList.toggle('segna', S.passo === 2 && S.attrezzo !== 'gira' || S.passo === 0 && p.modo === 'disegna');
     if (S.passo === 4) risultato(); $('[data-indietro]').hidden = S.passo === 0; $('[data-avanti]').hidden = S.passo === 4; $('[data-avanti]').textContent = S.passo === 3 ? 'Guarda il risultato' : 'Avanti'; $('[data-finale]').hidden = S.passo !== 4;
-    f.elements.progetto.value = codice(); f.elements.stima.value = stima ? [stima.n, stima.fino, stima.lite, stima.lr, stima.fuori].join('-') : ''; f.elements.riepilogo.defaultValue = ['Il mio Wi-Fi', ...righe().map(([a, b]) => `- ${a}: ${b}`), `- Aprilo in 3D: ${link()}`].join('\n'); $('[data-dati]').innerHTML = righe().map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+    f.elements.progetto.value = codice(); f.elements.stima.value = stima ? [stima.n, aMano() ? stima.n : stima.fino, stima.lite, stima.lr, stima.fuori].join('-') : ''; f.elements.riepilogo.defaultValue = ['Il mio Wi-Fi', ...righe().map(([a, b]) => `- ${a}: ${b}`), `- Aprilo in 3D: ${link()}`].join('\n'); $('[data-dati]').innerHTML = righe().map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
   };
   const risultato = () => {
     const q = $('[data-quanti]'), d = $('[data-modelli]'), c = $('[data-consigli]'); if (!stima) { q.textContent = '…'; $('[data-quanti-fuori]').textContent = ''; d.innerHTML = ''; c.innerHTML = ''; return; }
@@ -191,12 +191,13 @@
   const ingresso = $('[data-foto-file]'); $('[data-foto-scegli]').addEventListener('click', () => ingresso.click()); $('[data-foto-via]').addEventListener('click', () => { const p = P(); p.foto = p.file = null; ingresso.value = ''; cambia(null); });
   /* Via i margini bianchi intorno al disegno: così i metri quadri tornano */
   const ritaglia = c => { const n = 220, k = n / Math.max(c.width, c.height), w = Math.max(1, c.width * k | 0), h = Math.max(1, c.height * k | 0), t = document.createElement('canvas'); t.width = w; t.height = h; const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, lum = i => d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11, bordo = [0, w - 1, (h - 1) * w, h * w - 1].map(lum).sort((a, b) => a - b)[1]; let x0 = w, x1 = 0, y0 = h, y1 = 0; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (Math.abs(lum(j * w + i) - bordo) > 46) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, j); y1 = Math.max(y1, j); } if (x1 - x0 < w * .3 || y1 - y0 < h * .3) return c; const m = 2, a = Math.max(0, x0 - m) / k, b = Math.max(0, y0 - m) / k, l = Math.min(c.width - a, (x1 - x0 + 1 + m * 2) / k), g = Math.min(c.height - b, (y1 - y0 + 1 + m * 2) / k), o = document.createElement('canvas'); o.width = l; o.height = g; o.getContext('2d').drawImage(c, a, b, l, g, 0, 0, l, g); return o; };
-  ingresso.addEventListener('change', async () => {
-    const x = ingresso.files[0], p = P(); if (!x) return; dici(''); const nome = x.name.replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 60) || 'Piantina';
+  const caricaPianta = async (x, p) => {
+    dici(''); const nome = x.name.replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 60) || 'Piantina';
     if (x.type === 'application/pdf' || /\.pdf$/i.test(x.name)) { if (x.size > 4e6) return dici('Il PDF supera i 4 MB: mandaci una foto o una schermata della piantina.'); p.foto = null; p.file = { nome, dati: x, tipo: 'pdf' }; p.senzaFoto = false; return cambia(null); }
     let im; try { im = await createImageBitmap(x, { imageOrientation: 'from-image' }); } catch { return dici('Non riesco ad aprire questo file: prova con una foto, una schermata (JPG o PNG) o un PDF.'); }
     const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, im.width * k | 0); c.height = Math.max(1, im.height * k | 0); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); im.close(); const dati = await new Promise(r => c.toBlob(r, 'image/jpeg', .82)); p.foto = { tela: ritaglia(c) }; p.file = { nome, dati, tipo: 'jpg' }; p.senzaFoto = false; cambia(null);
-  });
+  };
+  ingresso.addEventListener('change', () => { if (ingresso.files[0]) caricaPianta(ingresso.files[0], P()); });
 
   /* ---------- Toccare la piantina: vale per il 3D e per quella piatta ---------- */
   const mezzo = x => Math.round(x * 2) / 2, punto = (t, e, soffitto) => { const r = t.getBoundingClientRect(), a = (e.clientX - r.left) / r.width, b = (e.clientY - r.top) / r.height; if (st && t !== piatta) return st.scena.tocca(a * 2 - 1, 1 - b * 2, soffitto); const v = vistaPiatta(r.width, r.height); return [(a * r.width - v.a) / v.k, (b * r.height - v.b) / v.k]; };
@@ -236,4 +237,13 @@
   const c = /^#p=([A-Za-z0-9_-]{10,8000})$/.exec(location.hash); if (c && leggi(c[1])) S.passo = 4;
   ascolta(piatta); addEventListener('resize', () => { if (!tre) disegnaPiatta(); }); for (const p of S.piani) { applica(p); if (p.dopo) { p.ap = p.dopo; delete p.dopo; } } if (!tre) spento(); mostra(); if (S.passo === 4) calcola();
   if (tre) { const palco = $('[data-stanza]'); STANZA.apri(palco, 'pagine/wifi', { segue: 0 }).then(x => { if (!x) return spento(); st = x; window.WIFI3D = { x, S, stima: () => stima, vai, cambia, P }; palco.addEventListener('spenta', spento); ascolta(x.tela); document.fonts?.ready.then(() => scena()); scena(); }); }
+
+  /* Dal pannello, con ?pannello=numero (o ?pannello=nuovo): chi lavora in Idealogy apre il progetto, lo cambia e lo salva. La barra e il salvataggio li fa pannello/wifi.js, e servono solo a chi ha l'accesso */
+  const chiave = /[?&]pannello=(\d+|nuovo)(?:&|$)/.exec(location.search)?.[1]; if (chiave) {
+    window.PROGETTO = { chiave, dici, codice, nomePiani: PIANI, attivita: nomeTipo, stima: () => S.passo === 4 && stima ? [stima.n, aMano() ? stima.n : stima.fino, stima.lite, stima.lr, stima.fuori].join('-') : '', foto: () => { vecchia = true; scatta(); return foto; },
+      riassunto: () => `${nomeTipo()}, ${S.piani.map((p, i) => (S.piani.length > 1 ? PIANI[i] + ': ' : '') + descrivi(p)).join('; ')}. ${righe().pop()[1]}`,
+      fine: async () => { if (S.passo !== 4) vai(4); for (let i = 0; i < 150 && !(S.passo === 4 && stima); i++) await new Promise(r => setTimeout(r, 100)); return S.passo === 4 && !!stima; },
+      piantina: async (i, blob, nome) => { const p = S.piani[i]; if (!p || p.modo === 'disegna') return; p.modo = 'foto'; await caricaPianta(new File([blob], nome, { type: blob.type }), p); } };
+    const s = document.createElement('script'); s.src = '../pannello/wifi.js'; document.body.append(s);
+  }
 })();

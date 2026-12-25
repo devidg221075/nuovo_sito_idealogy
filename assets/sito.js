@@ -327,6 +327,36 @@ if(misuraAttiva){
   document.querySelectorAll('[data-preferenze]').forEach(x=>{ x.hidden=false; x.addEventListener('click',()=>bannerConsenso(true)); });
 }
 
+/* Prezzi: si accendono dal pannello (prezzi.php). Finché sono spenti, o se il pannello non risponde, resta quello che è scritto nella pagina: «su richiesta». */
+{
+  const CASA=document.currentScript.src.replace(/assets\/sito\.js.*$/,''), web=location.protocol.startsWith('http');
+  const punti=[...document.querySelectorAll('[data-prezzo]')];
+  if(punti.length&&web) fetch(CASA+'prezzi.php').then(r=>r.ok?r.json():{}).then(p=>{
+    punti.forEach(e=>{
+      const v=p[e.dataset.prezzo]; if(!v) return;
+      e.textContent='da '+v.mese+(e.dataset.modo==='lungo'?' al mese + IVA':'');
+      if(v.attivazione){ const s=document.createElement('small'); s.className='prezzo-att'; s.textContent='attivazione '+v.attivazione; e.append(s); }
+    });
+    document.querySelectorAll('[data-prezzi-detto]').forEach(e=>{ if(Object.keys(p).some(k=>k.startsWith(e.dataset.prezziDetto+'-'))) e.textContent='prezzi al mese + IVA'; });
+  }).catch(()=>{});
+
+  /* Visite: le contiamo noi, senza cookie e senza seguire nessuno (conta.php salva solo i totali del giorno; è spiegato nella pagina Privacy).
+     Chi non vuole essere contato lo dice dalla pagina Cookie: la scelta resta nel suo browser. */
+  const NO='idealogy-non-contare', escluso=()=>{ try{ return localStorage.getItem(NO)==='1'; }catch(e){ return false; } };
+  const conta=()=>{
+    if(!web||/[?&]pannello=/.test(location.search)||navigator.webdriver||navigator.globalPrivacyControl||escluso()) return;
+    const q=new URLSearchParams(location.search), u=[q.get('utm_source'),q.get('utm_campaign')].filter(Boolean).join(' / ')||(q.has('gclid')?'Google Ads':'');
+    let z=''; try{ z=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+    let r=''; try{ r=document.referrer?new URL(document.referrer).origin:''; }catch(e){}   // solo il sito da cui si arriva, mai la pagina
+    fetch(CASA+'conta.php',{method:'POST',keepalive:true,credentials:'omit',body:JSON.stringify({p:location.pathname,r,u:u.slice(0,80),s:screen.width+'x'+screen.height,z,t:navigator.maxTouchPoints>1?1:0})}).catch(()=>{});
+  };
+  if(document.prerendering) document.addEventListener('prerenderingchange',conta,{once:true}); else conta();
+  document.querySelectorAll('[data-non-contare]').forEach(c=>{
+    c.closest('[hidden]')?.removeAttribute('hidden'); c.checked=escluso();
+    c.addEventListener('change',()=>{ try{ c.checked?localStorage.setItem(NO,'1'):localStorage.removeItem(NO); }catch(e){} });
+  });
+}
+
 /* Neve sul logo dal 1° dicembre al 6 gennaio, ora italiana, come la città della home (data-natale in index.html): il file si carica solo in quei giorni.
    Per vederla in ogni momento, nell'indirizzo: ?natale (?natale=no per toglierla) */
 {
