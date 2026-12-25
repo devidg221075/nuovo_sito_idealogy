@@ -62,6 +62,13 @@ Se i testi cambiano si aggiorna la data in fondo. «Accetta tutti» vale solo pe
 
 - Sul sito, per ora, **nessun prezzo**: ovunque «su richiesta». Il repository è pubblico: le cifre non vanno scritte in nessun file, commit o PR finché l'utente non decide di pubblicarle.
 
+## Feste comandate (richiesta dell'utente, vale anche per il futuro)
+
+- A ogni festa «rossa» o ricorrenza importante (San Valentino, Pasqua, 25 aprile, 1° maggio, 2 giugno, Ferragosto, Halloween, Ognissanti, Immacolata, Natale, Capodanno, Befana) il sito si veste a festa: **prima slide della home**, **messaggio di auguri** ed eventualmente **logo**.
+- Tutto coordinato: personaggio, scritta nel cielo, etichetta e colori parlano della stessa festa (il 6 gennaio niente rosso di Natale, ma viola e oro).
+- Parte e finisce da sola con la data italiana; si può vedere in anticipo con un'aggiunta all'indirizzo, come `?natale=befana`. Pasqua cambia giorno ogni anno: va calcolata.
+- Già pronte: Natale, Capodanno, Befana e la neve sul logo (`assets/neve.js`). Le altre sono da progettare con l'utente: prima gliele mostri, poi vanno nel sito.
+
 ## Colori del sito
 - Colori sempre con le variabili di `assets/sito.css` (`var(--sun)`), mai con il codice. Se cambi un colore, un raggio o un componente, aggiorna anche `DESIGN.md` e rigenera lo screenshot della tavola.
 
