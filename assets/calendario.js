@@ -12,19 +12,30 @@ window.CALENDARIO = (() => {
   const ennesimo = (a, m, quale, n) => { if (n > 0) { const p = giorno(a, m, 1); return piu(p, (quale - settimana(p) + 7) % 7 + 7 * (n - 1)); } const u = giorno(a, m + 1, 0); return piu(u, -((settimana(u) - quale + 7) % 7) + 7 * (n + 1)); };
   const fisso = (m, g, prima = 0) => a => [piu(giorno(a, m, g), -prima), giorno(a, m, g)];
 
-  /* nome, parole nel cielo (due righe), quando (primo e ultimo giorno), etichetta se diversa da «AUGURI DA IDEALOGY» */
+  /* nome, parole nel cielo (due righe), quando (primo e ultimo giorno), etichetta se diversa da «AUGURI DA IDEALOGY». Se due feste durano uguale e cadono lo stesso giorno vince quella scritta prima:
+     il compleanno sta sopra a Pasquetta perché nel 2030 cadono insieme. */
   const FESTE = [
     ['befana', ['Buona', 'Befana'], fisso(1, 6)],
-    ['anno', ['Buon', ''], a => [giorno(a, 1, 1), giorno(a, 1, 5)]],
+    ['anno', a => ['Buon', String(a)], a => [giorno(a, 1, 1), giorno(a, 1, 5)]],
     ['carnevale', ['Buon', 'Carnevale'], a => [piu(pasqua(a), -52), piu(pasqua(a), -47)]],
     ['sanvalentino', ['Buon', 'San Valentino'], fisso(2, 14, 1)],
     ['conforto', ['Madonna', 'del Conforto'], fisso(2, 15), 'MADONNA DEL CONFORTO'],
     ['donna', ['Buon', '8 marzo'], fisso(3, 8)],
     ['papa', ['Auguri', 'papà'], fisso(3, 19)],
     ['pasqua', ['Buona', 'Pasqua'], a => [piu(pasqua(a), -1), pasqua(a)]],
+    ['compleanno', a => [`${a - 2011} anni`, 'insieme'], fisso(4, 22), a => `IDEALOGY COMPIE ${a - 2011} ANNI`],
     ['pasquetta', ['Buona', 'Pasquetta'], a => [piu(pasqua(a), 1), piu(pasqua(a), 1)]],
+    ['aprile25', ['Buon', '25 aprile'], fisso(4, 25)],
+    ['maggio1', ['Buon', '1° maggio'], fisso(5, 1)],
+    ['mamma', ['Auguri', 'mamma'], a => [ennesimo(a, 5, 0, 2), ennesimo(a, 5, 0, 2)]],
+    ['giugno2', ['Buon', '2 giugno'], fisso(6, 2)],
+    ['sandonato', ['Buon', 'San Donato'], fisso(8, 7, 1)],
+    ['ferragosto', ['Buon', 'Ferragosto'], fisso(8, 15, 1)],
+    ['halloween', ['Buon', 'Halloween'], fisso(10, 31, 1)],
+    ['ognissanti', ['Buon', 'Ognissanti'], fisso(11, 1)],
+    ['immacolata', ['Buona', 'Immacolata'], fisso(12, 8)],
     ['natale', ['Buon', 'Natale'], a => [giorno(a, 12, 1), giorno(a, 12, 26)]],
-    ['anno', ['Buon', ''], a => [giorno(a, 12, 27), giorno(a, 12, 31)]]
+    ['anno', a => ['Buon', String(a + 1)], a => [giorno(a, 12, 27), giorno(a, 12, 31)]]
   ];
 
   const q = new URLSearchParams(location.search), finto = q.get('giorno'), oggi = /^\d{4}-\d\d-\d\d$/.test(finto || '') ? finto : new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
@@ -36,10 +47,11 @@ window.CALENDARIO = (() => {
   if (q.has('festa')) f = nome(q.get('festa'));
   if (stagione !== null) { f = undefined; quale = STAGIONI.includes(stagione) ? stagione : stagione === 'no' ? '' : quale; }
 
-  /* Gli auguri di fine anno portano il numero dell'anno che arriva */
-  const righe = f && (f[0] === 'anno' ? ['Buon', String(+oggi.slice(0, 4) + (g > '06-30' ? 1 : 0))] : f[1]), auguri = righe && righe.join(' ');
+  /* Le parole possono dipendere dall'anno: gli auguri di fine anno portano il numero dell'anno che arriva, il compleanno (Idealogy è nata il 22 aprile 2011) quanti anni compie */
+  if (f && f[0] === 'anno') f = FESTE.filter(x => x[0] === 'anno')[g > '06-30' ? 1 : 0];
+  const di = x => typeof x === 'function' ? x(+oggi.slice(0, 4)) : x, righe = f && di(f[1]), auguri = righe && righe.join(' ');
   return {
     FESTE, del, pasqua, ennesimo, oggi, stagione: quale,
-    festa: f ? { nome: f[0], righe, auguri, etichetta: f[3] || auguri.toUpperCase() + ' DA IDEALOGY', natale: ['natale', 'anno', 'befana'].includes(f[0]) } : null
+    festa: f ? { nome: f[0], righe, auguri, etichetta: di(f[3]) || auguri.toUpperCase() + ' DA IDEALOGY', natale: ['natale', 'anno', 'befana'].includes(f[0]), neve: f[0] === 'immacolata' } : null
   };
 })();

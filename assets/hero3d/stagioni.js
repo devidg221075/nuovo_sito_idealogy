@@ -5,8 +5,8 @@
    autunno:   boschi e vigne ramati, foglie al vento, luna del raccolto, uno stormo in volo, nebbia nei campi;
    inverno:   neve, luna piena, camini che fumano, pupazzo di neve con la sciarpa blu. */
 'use strict';
-/* Nelle feste (festa.js) la campagna si può cambiare: chiome = colori degli alberi, senzaVento, senzaUccelli, fiori = quali nei prati */
-HERO.stagioni = (gl, nome, { alt, punto, daStrada, porta, pPorta, camini, comune, chiome, senzaVento, senzaUccelli, prati, libera = () => true }) => {
+/* Nelle feste (festa.js) la campagna si può cambiare: chiome = colori degli alberi, senzaVento, senzaUccelli, senzaPalloni (le mongolfiere dell'estate), fiori = quali nei prati */
+HERO.stagioni = (gl, nome, { alt, punto, daStrada, porta, pPorta, camini, comune, chiome, senzaVento, senzaUccelli, senzaPalloni, prati, libera = () => true }) => {
   const { V, rnd, morbido } = HERO, R = rnd({ primavera: 321, estate: 621, autunno: 923, inverno: 1221 }[nome]), TAU = Math.PI * 2, fra = (a, b) => a + (b - a) * R(), scegli = l => l[R() * l.length | 0];
   const TINTE = {
     primavera: { or1: [.200, .170, .40], or2: [.375, .245, .440], zenit: [.050, .070, .205], tram: [1, .50, .62, .46], largoT: 2.6, luna: [.118, .158, -1, .021], lunaC: [1, .93, .90], falce: .42, prato: [.055, .165, .115, .85], campi: [.30, .055, .085, .55], chioma: [.030, .115, .080, .75], tetti: [.235, .115, .175, .35], nebbia: .75 },
@@ -50,7 +50,7 @@ HERO.stagioni = (gl, nome, { alt, punto, daStrada, porta, pPorta, camini, comune
   if (nome === 'autunno') for (let i = 0; i < 13; i++) { const r = Math.ceil(i / 2); uccello(i, r, i % 2 ? 1 : -1); }
 
   /* ── Mongolfiere ── */
-  const SIMBOLO = [[0, -1], [0, -.5], [0, .5], [0, 1], [-.935, 0], [-.467, 0], [.467, 0], [.935, 0], [-.65, -.5], [.65, -.5], [-.65, .5], [.65, .5]], palloni = nome === 'estate' ? [[13.6, 20.8, -4, 1.12, 0, 0], [3.2, 30.5, -34, .95, 1.6, 1], [31, 20.5, -44, 1.0, 3.1, 2], [16, 37, -72, 1.0, 4.4, 2], [35, 33, -56, .9, 5.2, 1]] : [];
+  const SIMBOLO = [[0, -1], [0, -.5], [0, .5], [0, 1], [-.935, 0], [-.467, 0], [.467, 0], [.935, 0], [-.65, -.5], [.65, -.5], [-.65, .5], [.65, .5]], palloni = nome === 'estate' && !senzaPalloni ? [[13.6, 20.8, -4, 1.12, 0, 0], [3.2, 30.5, -34, .95, 1.6, 1], [31, 20.5, -44, 1.0, 3.1, 2], [16, 37, -72, 1.0, 4.4, 2], [35, 33, -56, .9, 5.2, 1]] : [];
   const pallone = [], profilo = Array.from({ length: 19 }, (_, i) => { const t = i / 18, a = t * 2.62; return [Math.sin(a) * 2.55 * (1 - .16 * morbido(t, .55, 1)), 1.2 + Math.cos(a) * 2.85]; });
   if (palloni.length) {
     const U = 48, vert = (p, n, c, b) => pallone.push(...p, ...n, c, b); for (let i = 0; i < U; i++) for (let j = 0; j < 18; j++) { const P = (u, v) => { const [r, y] = profilo[v], a = u / U * TAU, g = r * (1 + .022 * Math.abs(Math.sin(a * 8))), q = profilo[Math.min(18, v + 1)], w = profilo[Math.max(0, v - 1)], nx = w[1] - q[1], ny = q[0] - w[0], l = Math.hypot(nx, ny) || 1; return [[Math.cos(a) * g, y, Math.sin(a) * g], [Math.cos(a) * nx / l, ny / l, Math.sin(a) * nx / l]]; }, spicchio = Math.floor((i + 3) / 6) % 2, fascia = j < 3 || j > 14 ? 2 : spicchio, q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)]; for (const k of [0, 1, 2, 0, 2, 3]) vert(...q[k], fascia, 1); }

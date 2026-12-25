@@ -1,17 +1,9 @@
 /* Pasqua (sabato e domenica): all'alba una colomba con il ramoscello d'ulivo scrive gli auguri e le campane suonano (cerchi di luce dal campanile); nel prato l'uovo grande, le uova colorate, un coniglio e un pulcino. */
 'use strict';
 HERO.feste.pasqua = ({ V, R, TAU, fra, lim, morbido, officina, C, lucido, AX, AZ, ay, alt, torri }) => {
-  const { ROSSO, ROSA, ORO, GIALLO, TURCHESE, VIOLA, VERDE, BIANCO, ARANCIO, FOGLIA } = C, L = [1, -1], PIUMA = [.96, .96, 1, .34];
+  const { ROSSO, ROSA, ORO, GIALLO, TURCHESE, VIOLA, VERDE, BIANCO, ARANCIO, FOGLIA } = C, L = [1, -1];
 
-  const volo = officina();
-  { const S = volo, ala = [.74, 5.4, 0, 5];
-    S.uovo(0, 1, 0, .92, .40, .36, PIUMA, undefined, .14, 22, 14); S.uovo(.52, 1.10, 0, .48, .36, .33, PIUMA, undefined, .5, 18, 12); S.uovo(.98, 1.46, 0, .27, .25, .23, PIUMA, undefined, 0, 18, 12); S.asta([.70, 1.24, 0], [.94, 1.42, 0], .29, .22, PIUMA, undefined, 14); S.asta([1.20, 1.44, 0], [1.42, 1.38, 0], .07, .012, lucido(ARANCIO), undefined, 9); for (const l of L) { S.uovo(1.08, 1.52, l * .185, .035, .042, .025, [.05, .04, .08, 0]); S.uovo(1.09, 1.54, l * .205, .012, .012, .008, [1, 1, 1, 1]); }
-    /* Ali: un piano largo e le penne lunghe in punta */
-    for (const l of L) { S.pelle((u, v) => { const c = (1.05 - u * .52), x0 = .55 + .22 * Math.sin(u * 2.6) - u * .30; return [x0 - v * c, 1.24 + .14 * Math.sin(u * 2) - v * .05, l * (.20 + u * 1.45)]; }, 10, 4, PIUMA, ala, l); for (let i = 0; i < 7; i++) { const t = i / 6, a = -.10 + t * 1.25, x0 = .46 - t * .62, z0 = 1.60 - t * .20, len = 1.35 - t * .35; S.lastra([[x0 + .06, 1.31, l * (z0 - .06)], [x0 - Math.sin(a) * len * .6 + .13, 1.33, l * (z0 + Math.cos(a) * len * .6)], [x0 - Math.sin(a) * len, 1.32, l * (z0 + Math.cos(a) * len)], [x0 - Math.sin(a) * len * .6 - .13, 1.31, l * (z0 + Math.cos(a) * len * .55)], [x0 - .10, 1.30, l * (z0 - .06)]], i % 2 ? PIUMA : [.86, .89, 1, .30], ala, [0, 1, 0]); } for (let i = 0; i < 9; i++) { const t = i / 8, z0 = .35 + t * 1.15, x0 = -.42 + t * .10; S.lastra([[x0 + .15, 1.24, l * (z0 - .11)], [x0 + .15, 1.24, l * (z0 + .11)], [x0 - .42 + t * .1, 1.20, l * (z0 + .10)], [x0 - .52 + t * .1, 1.20, l * z0], [x0 - .42 + t * .1, 1.20, l * (z0 - .08)]], i % 2 ? PIUMA : [.86, .89, 1, .30], ala, [0, 1, 0]); } }
-    for (let i = -3; i <= 3; i++) S.lastra([[-.66, .92, i * .05], [-1.55 + Math.abs(i) * .07, .84 + Math.abs(i) * .02, i * .24 - .10], [-1.68 + Math.abs(i) * .08, .84, i * .24], [-1.55 + Math.abs(i) * .07, .84, i * .24 + .10]], i % 2 ? [.86, .89, 1, .30] : PIUMA, undefined, [0, 1, 0]);
-    /* Il ramoscello */
-    const g = [1.38, 1.38, 0, 4]; S.filo([[1.36, 1.38, 0], [1.62, 1.20, .02], [1.80, .92, .04], [1.86, .62, .03]], .022, [.34, .26, .12, .06], g, 5); for (let i = 0; i < 9; i++) { const t = .15 + i * .10, x = 1.36 + .5 * Math.sin(t * 1.5), y = 1.38 - t * .78, l = i % 2 ? 1 : -1; S.uovo(x + l * .15, y + .04, .03 * l, .17, .055, .04, lucido([.28, .56, .22, .16]), g, l * .55, 10, 6); if (i % 3 === 1) S.uovo(x - l * .07, y - .03, .06, .055, .07, .055, [.16, .20, .10, .08], g, 0, 8, 6); }
-  }
+  const volo = officina(); volo.colomba();
 
   const cortile = officina();
   { const Q = cortile, x = AX, z = AZ, y = ay + .1;

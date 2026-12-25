@@ -96,10 +96,12 @@ Serve solo a chi lavora in Idealogy: richieste ricevute e risposte, statistiche,
 - A ogni festa «rossa» o ricorrenza importante (Carnevale, San Valentino, Madonna del Conforto, 8 marzo, papà, Pasqua, Pasquetta, 25 aprile, 1° maggio, mamma, 2 giugno, San Donato, Ferragosto, Halloween, Ognissanti, Immacolata, Natale, Capodanno, Befana, compleanno dell'azienda) il sito si veste a festa: **prima slide della home**, **messaggio di auguri** ed eventualmente **logo**.
 - Tutto coordinato: personaggio, scritta nel cielo, etichetta e colori parlano della stessa festa (il 6 gennaio niente rosso di Natale, ma viola e oro).
 - Parte e finisce da sola con la data italiana; si può vedere in anticipo con un'aggiunta all'indirizzo, come `?festa=pasqua`. Pasqua cambia giorno ogni anno: la calcola `calendario.js`.
-- **Già nel sito:** Natale, Capodanno, Befana, Carnevale, San Valentino, Madonna del Conforto, 8 marzo, papà, Pasqua, Pasquetta. **Da fare** (la scena 3D: il logo e il colore dell'etichetta ci sono già): 25 aprile, 1° maggio, mamma, 2 giugno, San Donato, Ferragosto, Halloween, Ognissanti, Immacolata, compleanno dell'azienda (data da chiedere). Prima si mostrano all'utente, poi vanno nel sito.
+- **Già nel sito, tutte:** Capodanno, Befana, Carnevale, San Valentino, Madonna del Conforto (15/2), 8 marzo, papà (19/3), Pasqua, Pasquetta, compleanno di Idealogy (22/4), 25 aprile, 1° maggio, mamma (2ª domenica di maggio), 2 giugno, San Donato (6 e 7/8), Ferragosto (14 e 15/8), Halloween (30 e 31/10), Ognissanti (1/11), Immacolata (8/12), Natale. Una festa nuova prima si mostra all'utente, poi va nel sito.
+- **Idealogy è nata il 22 aprile 2011:** «16 anni insieme», l'etichetta e le candeline sulla torta li calcola `calendario.js` dall'anno, non vanno aggiornati a mano.
 - **La Giostra del Saracino no:** è un evento cittadino, non una festa (deciso dall'utente). Niente auguri.
 - **Una festa nuova si fa in quattro punti:** la riga in `assets/calendario.js`, la scena in `assets/hero3d/feste/nome.js`, il colore `--festa` in `assets/sito.css`, il vestito in `assets/logo-festa.js`. I personaggi a terra vanno tenuti tra x 4 e 14 e z 16 e 20: più avanti finiscono fuori dallo schermo dei portatili.
 - Le feste religiose restano sobrie: niente personaggi buffi né colori accesi.
+- Attrezzi comuni in `festa.js` da riusare, non da riscrivere: `persona`, `bandiera`, `festone`, `colomba`, `chioma`, `zucca`, `cuore`, `sagoma`. In estate le mongolfiere coprono la scritta: nelle feste si tolgono con `senzaPalloni`.
 
 ## Colori del sito
 - Colori sempre con le variabili di `assets/sito.css` (`var(--sun)`), mai con il codice. Se cambi un colore, un raggio o un componente, aggiorna anche `DESIGN.md` e rigenera lo screenshot della tavola.
