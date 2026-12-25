@@ -45,6 +45,7 @@ const INTERESSI = [
     'wifi-aziendale' => 'Wi-Fi aziendale',
     'wifi-clienti' => 'Wi-Fi per i clienti',
     'wifi-condominio' => 'Wi-Fi nelle parti comuni',
+    'arezzo' => 'Arezzo e provincia',
 ];
 // Campi in più del modulo Assistenza: si accettano solo questi valori.
 const SERVIZI = [

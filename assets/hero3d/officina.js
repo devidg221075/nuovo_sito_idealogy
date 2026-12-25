@@ -109,6 +109,9 @@
     const b = P.length / 8; for (const p of su.t) P.push(p[0], p[1], h, 0, 0, 1, 0, 0); for (const i of su.T) I.push(b + i);
     return su.male;
   };
+  /* Dai disegni della pagina alle forme: tracciato SVG (in movimenti relativi, chiuso con z) → contorni con i loro buchi, grande S volte; «dentro» dice se un punto sta nel contorno */
+  HERO.contorni = (d, cx, cy, S) => { const L = []; let segno = 0; for (const s of d.split('z')) { if (!s) continue; const n = s.match(/-?\d+/g).map(Number), a = []; let x = n[0], y = n[1], ar = 0; a.push([(x - cx) * S, (cy - y) * S]); for (let i = 2; i < n.length; i += 2) { x += n[i]; y += n[i + 1]; a.push([(x - cx) * S, (cy - y) * S]); } a.forEach((p, i) => { const q = a[(i + 1) % a.length]; ar += p[0] * q[1] - q[0] * p[1]; }); segno ||= Math.sign(ar); if (Math.sign(ar) === segno || !L.length) L.push({ c: a, fori: [], area: Math.abs(ar) / 2 }); else L[L.length - 1].fori.push(a); } return L; };
+  HERO.dentro = (x, y, a) => { let c = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if ((a[i][1] > y) !== (a[j][1] > y) && x < (a[j][0] - a[i][0]) * (y - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) c = !c; return c; };
   const mosaico = (pezzi, { gonfia = 0 } = {}) => { const P = [], I = []; for (const p of pezzi) blocco(p, gonfia, P, I); return indicizza(P, [3, 3, 2], I); };
   HERO.blocco = blocco; /* per le prove */
   /* Solido di rivoluzione: il profilo [raggio, altezza] gira attorno all'asse */

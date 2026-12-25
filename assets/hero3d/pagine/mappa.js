@@ -9,8 +9,8 @@ HERO.scene.mappa = gl => {
   return HERO.officina(gl, o => {
     const { C, gruppo } = o, sole = HERO.tinta(C.sole), chiaro = HERO.tinta('#4F74F2'), acceso = HERO.tinta('#FFD869'), spento = HERO.tinta('#8FA4F6');
     /* Tracciato SVG → contorni; un anello che gira al contrario è un buco di quello prima */
-    const contorni = (d, cx, cy) => { const L = []; let segno = 0; for (const s of d.split('z')) { if (!s) continue; const n = s.match(/-?\d+/g).map(Number), a = []; let x = n[0], y = n[1], ar = 0; a.push([(x - cx) * S, (cy - y) * S]); for (let i = 2; i < n.length; i += 2) { x += n[i]; y += n[i + 1]; a.push([(x - cx) * S, (cy - y) * S]); } a.forEach((p, i) => { const q = a[(i + 1) % a.length]; ar += p[0] * q[1] - q[0] * p[1]; }); segno ||= Math.sign(ar); if (Math.sign(ar) === segno || !L.length) L.push({ c: a, fori: [], area: Math.abs(ar) / 2 }); else L[L.length - 1].fori.push(a); } return L; };
-    const steso = n => n.ruota(-PI / 2, 0, 0), dentro = (x, y, a) => { let c = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if ((a[i][1] > y) !== (a[j][1] > y) && x < (a[j][0] - a[i][0]) * (y - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) c = !c; return c; };
+    const contorni = (d, cx, cy) => HERO.contorni(d, cx, cy, S);
+    const steso = n => n.ruota(-PI / 2, 0, 0), { dentro } = HERO;
 
     /* Le casette sono centinaia: una forma sola, semplice, per tutte */
     const casetta = o.mosaico([{ c: [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]], h: 1, sm: .10 }], '#8FA4F6', { r: .5, e: .12 }); casetta.f.tieni = true;
