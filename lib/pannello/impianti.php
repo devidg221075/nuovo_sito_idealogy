@@ -33,7 +33,7 @@ function salva_impianto(array $d): int
         'quando' => $quando, 'attivita' => $scelta('attivita', ATTIVITA_IMPIANTI, 'il tipo di attività'), 'mq' => numero_tra($d['mq'] ?? '', 10, 50000, 'Metri quadri'), 'piani' => numero_tra($d['piani'] ?? 1, 1, 20, 'Piani'),
         'stanze' => numero_tra($d['stanze'] ?? 1, 1, 500, 'Stanze'), 'muri' => $scelta('muri', MURI_IMPIANTI, 'il tipo di muri'), 'soffitti' => $scelta('soffitti', SOFFITTI_IMPIANTI, 'il soffitto'),
         'stima_da' => numero_tra($d['stima_da'] ?? 0, 0, 999, 'Stima'), 'stima_a' => numero_tra($d['stima_a'] ?? 0, 0, 999, 'Stima'), 'stima_fuori' => numero_tra($d['stima_fuori'] ?? 0, 0, 99, 'Stima all\'aperto'),
-        'lite' => numero_tra($d['lite'] ?? 0, 0, 500, 'U7 Lite'), 'lr' => numero_tra($d['lr'] ?? 0, 0, 500, 'U7 Long Range'), 'altri' => numero_tra($d['altri'] ?? 0, 0, 500, 'Altri apparati'), 'fuori' => numero_tra($d['fuori'] ?? 0, 0, 99, 'All\'aperto'),
+        'lite' => numero_tra($d['lite'] ?? 0, 0, 500, APPARATI_WIFI['lite']), 'lr' => numero_tra($d['lr'] ?? 0, 0, 500, APPARATI_WIFI['lr']), 'altri' => numero_tra($d['altri'] ?? 0, 0, 500, 'Altri apparati'), 'fuori' => numero_tra($d['fuori'] ?? 0, 0, 99, 'All\'aperto'),
         'nota' => pulisci_riga($d['nota'] ?? '', 400),
     ];
     if ($v['lite'] + $v['lr'] + $v['altri'] + $v['fuori'] === 0) {

@@ -1,7 +1,7 @@
 /* Wi-Fi aziendale: la stima. Solo conti, niente pagina: com'è fatto ogni piano, quanto segnale fermano i muri, quanti apparati servono e dove.
    È una stima dichiarata come tale nella pagina: i numeri definitivi li dà Idealogy dopo il controllo.
    Da dove vengono i numeri:
-   - «area» è la copertura dichiarata da Ubiquiti nelle schede tecniche (techspecs.ui.com, dicembre 2026). Su quella si tara la partenza del segnale;
+   - «area» è la copertura dichiarata dal produttore (controllata a dicembre 2026; marca e modelli stanno solo in lib/apparati.php, che il browser non legge). Su quella si tara la partenza del segnale;
    - quanto ferma ogni tipo di muro (in decibel, a 5 GHz) è il valore medio che si usa in progettazione: un muro vero può fare di più o di meno;
    - persone per apparato (GENTE) è una regola pratica di Idealogy, da rivedere con l'esperienza.
    Misure in metri. Le y crescono verso chi guarda. Un piano: { mq, n, w, d, stanze: [{x,y,w,h}], porte, punti, pc, fumo, radio: [[x,y]], spessi: [[x1,y1,x2,y2]], ap: { tipo, posti: [[x,y]] } se li ha messi una persona } */
@@ -9,7 +9,7 @@
 window.WIFI = (() => {
   const MURI = { cartongesso: { nome: 'Cartongesso', db: 4 }, mattone: { nome: 'Mattoni', db: 9 }, vetro: { nome: 'Vetro', db: 5 }, pietra: { nome: 'Pietra o muri antichi', db: 18 }, cemento: { nome: 'Cemento armato', db: 22 } };
   const SOFFITTI = { normale: { nome: 'Normale', h: 2.8 }, contro: { nome: 'Controsoffitto', h: 2.7 }, travi: { nome: 'Travi a vista', h: 3.2 }, alto: { nome: 'Alto, oltre 4 metri', h: 6 } };
-  const APPARATI = { lite: { nome: 'U7 Lite', area: 115 }, lr: { nome: 'U7 Long Range', area: 160 }, fuori: { nome: 'U7 Outdoor', area: 465 } };
+  const APPARATI = { lite: { nome: 'Da interni', area: 115 }, lr: { nome: 'Potenziato', area: 160 }, fuori: { nome: 'Da esterni', area: 465 } };
   const SPESSO = 18, BUONO = -67, DEBOLE = -75, CADE = 35, GENTE = 35, VICINO = 6, LARGO = 1.2, MAX = 22;
   const lim = (x, a, b) => Math.min(b, Math.max(a, x)), dec = x => Math.round(x * 10) / 10;
   /* Al bordo dell'area dichiarata, con poco più di una parete leggera di mezzo, il segnale è ancora buono */

@@ -260,7 +260,7 @@ function apri_sessione(array $u): array
 
 function chi_sono(array $u): array
 {
-    return ['id' => (int) $u['id'], 'nome' => $u['nome'], 'email' => $u['email'], 'ruolo' => $u['ruolo'], 'promemoria' => (bool) $u['promemoria']];
+    return ['id' => (int) $u['id'], 'nome' => $u['nome'], 'email' => $u['email'], 'ruolo' => $u['ruolo'], 'promemoria' => (bool) $u['promemoria'], 'apparati' => APPARATI_WIFI];
 }
 
 // Va rimandato a ogni modifica: un altro sito non lo può conoscere

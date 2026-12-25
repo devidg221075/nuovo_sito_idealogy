@@ -121,13 +121,13 @@
 
   /* ---------- Le parole ---------- */
   const profilo = () => S.persone <= 15 ? ['BASIC', 'fino a 10–15 postazioni'] : S.persone <= 30 ? ['PROFESSIONAL', 'fino a 30 postazioni'] : ['PREMIUM', 'oltre 30 postazioni'];
-  const oltre = (k, v) => v >= SCALE[k][SCALE[k].length - 1] ? `${v}+` : String(v), usi = () => Object.keys(USI).filter(k => S.usi[k]).map(k => USI[k]), dentro = () => stima ? [stima.lite ? `${stima.lite} U7 Lite` : '', stima.lr ? `${stima.lr} U7 Long Range` : ''].filter(Boolean).join(' e ') : '';
+  const oltre = (k, v) => v >= SCALE[k][SCALE[k].length - 1] ? `${v}+` : String(v), usi = () => Object.keys(USI).filter(k => S.usi[k]).map(k => USI[k]), dentro = () => !stima?.lr ? '' : stima.lite ? `, di cui ${stima.lr} ${stima.lr === 1 ? 'potenziato' : 'potenziati'}` : ' (potenziati)';
   const descrivi = p => `${tante(p.disegnato ? p.stanze.length : p.n, 'stanza', 'stanze')}, ${Math.round(W.area(p))} m²${p.file ? ', con la piantina' : ''}`;
   const quantiAp = () => aMano() ? String(stima.n) : `${stima.n}–${stima.fino}`, nomeTipo = () => $(`[name="wf-tipo"][value="${S.tipo}"]`).dataset.nome;
   const righe = () => [
     ['Attività', nomeTipo()], ...S.piani.map((p, i) => [S.piani.length > 1 ? PIANI[i] : 'Spazi', descrivi(p)]), ['Muri', W.MURI[S.muri].nome + (S.piani.some(p => p.spessi.length) ? ', con muri spessi segnati' : '')], ['Soffitti', W.SOFFITTI[S.soffitto].nome], ["All'aperto", S.fuori ? `circa ${oltre('fuori', S.fuori)} m²` : 'no'],
     ['Computer', conta('pc') || 'nessuno'], ['Punti di rete', conta('punti') || 'nessuno'], ...['fumo', 'radio'].filter(conta).map(k => [{ fumo: 'Sensori di fumo', radio: 'Altri apparati radio' }[k], conta(k)]), ['Persone insieme', oltre('persone', S.persone).replace('+', ' o più')], ['Rete ospiti', S.ospiti ? 'sì, separata' : 'no'], ['Ci deve funzionare', usi().join(', ') || 'navigazione ed email'],
-    ...(stima ? [['La stima', `${quantiAp()} apparati dentro (${dentro()})${stima.fuori ? `, ${stima.fuori} fuori (U7 Outdoor)` : ''}${aMano() ? ', disposti a mano' : ''}`]] : [])
+    ...(stima ? [['La stima', `${quantiAp()} apparati dentro${dentro()}${stima.fuori ? `, ${stima.fuori} fuori` : ''}${aMano() ? ', disposti a mano' : ''}`]] : [])
   ];
   const f = $('[data-richiesta] form'), parte = $('[data-richiesta]');
   const mostra = () => {
@@ -151,7 +151,7 @@
   const risultato = () => {
     const q = $('[data-quanti]'), d = $('[data-modelli]'), c = $('[data-consigli]'); if (!stima) { q.textContent = '…'; $('[data-quanti-fuori]').textContent = ''; d.innerHTML = ''; c.innerHTML = ''; return; }
     q.textContent = quantiAp(); $('[data-titolo-ap]').textContent = aMano() ? 'Con' : 'Ti servono circa'; $('[data-copre]').textContent = `Il segnale è buono su circa il ${Math.round(stima.piani[S.i].copre * 100)}% ${S.piani.length > 1 ? 'di questo piano' : 'dello spazio'}.`; $('[data-quanti-fuori]').textContent = (stima.fuori ? ` dentro e ${stima.fuori} fuori` : '') + (aMano() ? ', messi da te' : ''); $('[data-ap-tuoi]').hidden = !P().ap; for (const r of $$('[name="wf-modello"]')) r.checked = r.value === stima.piani[S.i].tipo; const voce = (n, nome, testo) => `<li><b>${n} × ${nome}</b><small>${testo}</small></li>`;
-    d.innerHTML = [stima.lr ? voce(stima.lr, 'U7 Long Range', 'Per gli ambienti grandi: Ubiquiti dichiara fino a 160 m² e oltre 300 dispositivi ciascuno.') : '', stima.lite ? voce(stima.lite, 'U7 Lite', 'Per stanze e uffici: Ubiquiti dichiara fino a 115 m² e oltre 200 dispositivi ciascuno.') : '', stima.fuori ? voce(stima.fuori, 'U7 Outdoor', 'Per l’aperto, a parete o su palo: resiste all’acqua, Ubiquiti dichiara fino a 465 m².') : ''].join('');
+    d.innerHTML = [stima.lr ? voce(stima.lr, 'Wi-Fi 7 potenziato', 'Per gli ambienti grandi: fino a 160 m² e oltre 300 dispositivi ciascuno.') : '', stima.lite ? voce(stima.lite, 'Wi-Fi 7 da interni', 'Per stanze e uffici: fino a 115 m² e oltre 200 dispositivi ciascuno.') : '', stima.fuori ? voce(stima.fuori, 'Wi-Fi 7 da esterni', 'Per l’aperto, a parete o su palo: resiste all’acqua, fino a 465 m².') : ''].join('');
     const [pr, per] = profilo(), manca = stima.n - stima.vicini, v = [TIPI[S.tipo].dice].filter(Boolean); const chi = [stima.lite && 'lite', stima.lr && 'lr'].filter(Boolean);
     v.push(manca <= 0 ? 'I punti di rete che hai segnato bastano per arrivare vicino a ogni apparato.' : `${conta('punti') ? 'Dai punti che hai segnato risulta' : 'Senza punti di rete segnati, ci sarà'} da portare un cavo a ${manca === 1 ? 'un apparato' : `circa ${manca} apparati`}: ognuno si alimenta dal cavo di rete, senza presa di corrente.`);
     if (conta('fumo')) v.push(`Gli apparati stanno a distanza ${conta('fumo') === 1 ? 'dal sensore di fumo' : `dai ${conta('fumo')} sensori di fumo`} che hai segnato.`); if (conta('radio')) v.push('Per gli altri apparati radio che hai segnato scegliamo canali che non si danno fastidio.');

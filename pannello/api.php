@@ -4,6 +4,7 @@
  * Senza accesso rispondono solo le voci di PORTA. Ogni modifica vuole il gettone della sessione (X-Gettone) e arriva solo da questo sito.
  */
 require dirname(__DIR__) . '/lib/persona.php';
+require dirname(__DIR__) . '/lib/apparati.php';
 require dirname(__DIR__) . '/lib/foto-3d.php';
 foreach (['base', 'accessi', 'email', 'richieste', 'conteggi', 'prezzi', 'impianti', 'avvisi', 'google'] as $f) {
     require dirname(__DIR__) . "/lib/pannello/$f.php";

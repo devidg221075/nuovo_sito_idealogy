@@ -1,4 +1,4 @@
-/* Arezzo e provincia: le vallate con i loro comuni, l'Arno, la Pieve in città, il castello di Poppi. La luce parte da Arezzo e accende una vallata alla volta.
+/* La provincia di Arezzo, per chi è vicino (pagina «Da Arezzo a tutta Italia»): le vallate con i loro comuni, l'Arno, la Pieve in città, il castello di Poppi. La luce parte da Arezzo e accende una vallata alla volta.
    I confini arrivano dal disegno SVG della pagina, che si rifà con strumenti/aggiorna-arezzo.py. */
 'use strict';
 HERO.scene.arezzo = gl => HERO.officina(gl, o => {
