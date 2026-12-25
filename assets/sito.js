@@ -41,6 +41,61 @@ if(modulo){
   modulo.querySelectorAll('[data-chiudi]').forEach(b=>b.addEventListener('click',()=>contatti(false)));
 }
 
+/* Rete di sicurezza dei moduli: se il server o la connessione fermano l'invio, chi scrive può mandare lo stesso testo
+   dalla sua posta. L'email si prepara solo al tocco e resta nel browser: mai dentro un link, o finirebbe nelle statistiche. */
+const POSTA='info@idealogy.it';
+function emailPronta(f){
+  const nome=e=>{ const c=e.cloneNode(true); c.querySelectorAll('.req').forEach(x=>x.remove()); return c.textContent.trim().replace(/[?:]$/,''); };
+  const dati=new Map(), testo=f.elements.messaggio, e=f.elements;
+  for(const c of e){
+    const v=(c.value||'').trim(), scelta=c.type==='radio'||c.type==='checkbox';
+    if(!c.name||!v||c===testo||c.type==='hidden'||c.name==='sito'||c.name==='privacy'||(scelta&&!c.checked)) continue;
+    const k=nome(scelta?c.closest('fieldset').querySelector('legend'):f.querySelector(`label[for="${c.id}"]`));
+    dati.set(k,dati.has(k)?dati.get(k)+', '+v:v);
+  }
+  const tipo=e.argomento&&e.argomento.value||{assistenza:'Assistenza',partner:'Diventa partner'}[e.pagina&&e.pagina.value]||'Messaggio';
+  const oggetto=`Dal sito: ${tipo} – ${e.nome.value.trim()}`, pagina=document.querySelector('link[rel="canonical"]');
+  const corpo=m=>[...[...dati].map(([k,v])=>`${k}: ${v}`),...(m?['',m]:[]),'',
+    ...(e.privacy&&e.privacy.checked?["Ho letto l'informativa privacy e acconsento a essere ricontattato."]:[]),...(pagina?['Scritto dalla pagina '+pagina.href]:[])].join('\n').replace(/\r?\n/g,'\r\n');
+  const link=m=>`mailto:${POSTA}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(corpo(m))}`;
+  /* Alcuni programmi di posta tagliano i testi oltre i 2000 caratteri: meglio accorciare e dirlo */
+  const intero=testo?testo.value.trim():''; let m=intero, lettere=[...intero];
+  while(link(m).length>1900&&lettere.length){ lettere=lettere.slice(0,Math.floor(lettere.length*.9)); m=lettere.join('')+'… [incolla qui il testo completo]'; }
+  return {link:link(m),testo:oggetto+'\r\n\r\n'+corpo(intero),corto:m!==intero};
+}
+async function copia(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(x){
+    const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.append(a); a.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(y){} a.remove(); return ok;
+  }
+}
+function salvagente(f){
+  const q=document.createElement('div'); q.className='salva'; q.setAttribute('role','alert'); q.hidden=true;
+  q.innerHTML=`<p class="salva-t"></p>
+    <p>Puoi riprovare, oppure mandarcelo dalla tua posta: è già tutto scritto, devi solo premere «Invia».</p>
+    <div class="salva-b"><button type="button" class="btn-dark">Mandalo con la tua email</button><button type="button" class="salva-c">Copia il messaggio</button></div>
+    <p class="note" role="status"></p>`;
+  f.querySelector('.form-err').after(q);
+  const nota=q.querySelector('.note'), [manda,prendi]=q.querySelectorAll('button');
+  manda.addEventListener('click',async()=>{
+    if(!f.reportValidity()) return;
+    const p=emailPronta(f), copiato=p.corto?copia(p.testo):null;
+    location.href=p.link;
+    nota.textContent=p.corto
+      ?(await copiato?"Il messaggio è lungo: l'abbiamo copiato per intero, incollalo nell'email.":'Il messaggio è lungo: tocca «Copia il messaggio» e incollalo nell\'email.')
+      :`Se la tua posta non si apre, tocca «Copia il messaggio» e incollalo in un'email a ${POSTA}.`;
+  });
+  prendi.addEventListener('click',async()=>{
+    if(!f.reportValidity()) return;
+    nota.textContent=await copia(emailPronta(f).testo)?`Copiato. Incollalo in un'email a ${POSTA}.`:`Non riesco a copiarlo: scrivici a ${POSTA} o chiama lo 0575 403643.`;
+  });
+  return {
+    mostra(t){ q.querySelector('.salva-t').textContent=t||"Il messaggio non è partito, ma non l'hai perso."; nota.textContent=`Puoi anche scriverci a ${POSTA} o chiamare lo 0575 403643.`; q.hidden=false; q.scrollIntoView({block:'nearest'}); },
+    nascondi(){ q.hidden=true; }
+  };
+}
+
 /* Controllo «sei una persona» dei moduli (al posto di un captcha: niente servizi esterni e niente cookie).
    Al tocco il browser fa un piccolo calcolo su un gettone firmato dal server (vedi lib/persona.php). */
 const K256=(()=>{ const k=[]; let n=2; while(k.length<64){ let primo=true; for(let i=2;i*i<=n;i++) if(n%i===0){ primo=false; break; } if(primo) k.push((Math.cbrt(n)%1)*4294967296|0); n++; } return k; })();
@@ -64,7 +119,7 @@ async function trovaProva(n,bit){
     await new Promise(ok=>setTimeout(ok));
   }
 }
-function controlloPersona(f){
+function controlloPersona(f,salva){
   const q=document.createElement('div'); q.className='umano';
   q.innerHTML=`<button type="button" role="checkbox" aria-checked="false" class="um-b">
     <svg class="um-luci" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">${[[17,3],[10,10],[17,10],[24,10],[3,17],[10,17],[17,17],[24,17],[31,17],[10,24],[17,24],[24,24],[17,31]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" style="--d:${Math.hypot(x-17,y-17)/14}"/>`).join('')}<path d="M10 17.5l5 5 9.5-10.5" pathLength="1"/></svg>
@@ -85,9 +140,9 @@ function controlloPersona(f){
         if(!g||Date.now()-g.preso>6600e3) await chiedi();
         prova=await trovaProva(g.n,g.bit);
       }
-      stato('fatto','Fatto, grazie');
+      stato('fatto','Fatto, grazie'); salva.nascondi();
       const e=f.querySelector('.form-err'); if(e.dataset.persona){ e.hidden=true; delete e.dataset.persona; }
-    }catch(x){ g=null; stato('','Non riesco a controllare: verifica la connessione e tocca di nuovo'); }
+    }catch(x){ g=null; stato('','Non riesco a controllare: verifica la connessione e tocca di nuovo'); salva.mostra('Il controllo non risponde, ma puoi scriverci lo stesso.'); }
   };
   b.addEventListener('click',()=>{ if(q.dataset.stato!=='fatto') conferma(); });
   return {
@@ -106,7 +161,7 @@ function controlloPersona(f){
    Un modulo senza action (anteprima pubblicata) non invia niente e mostra solo la conferma. */
 function mostraModulo(box){ box.querySelector('[data-da-inviare]').hidden=false; box.querySelector('[data-inviato]').hidden=true; }
 document.querySelectorAll('form[data-invio]').forEach(f=>{
-  const box=f.closest('[data-modulo]'), err=f.querySelector('.form-err'), btn=f.querySelector('[type="submit"]'), persona=controlloPersona(f);
+  const box=f.closest('[data-modulo]'), err=f.querySelector('.form-err'), btn=f.querySelector('[type="submit"]'), salva=salvagente(f), persona=controlloPersona(f,salva);
   f.addEventListener('submit',async e=>{
     e.preventDefault(); err.hidden=true;
     /* Campi in cui basta compilarne uno (es. email o telefono) */
@@ -115,6 +170,7 @@ document.querySelectorAll('form[data-invio]').forEach(f=>{
       err.textContent='Scrivi almeno uno tra email e telefono.'; err.hidden=false; uno.querySelector('input').focus(); return;
     }
     if(!persona.fatto()){ err.textContent='Manca un tocco su «Confermo che sono una persona».'; err.dataset.persona='1'; err.hidden=false; persona.fuoco(); return; }
+    salva.nascondi();
     const testo=btn.textContent; btn.disabled=true; btn.textContent='Invio in corso…';
     try{
       if(f.getAttribute('action')){
@@ -126,15 +182,18 @@ document.querySelectorAll('form[data-invio]').forEach(f=>{
         /* Pagina aperta da troppo tempo: gettone nuovo e si riprova una volta, senza disturbare */
         if(esito.rinnova){ persona.azzera(); await persona.conferma(); if(persona.fatto()) esito=await manda(); }
         if(esito.codice===403||esito.codice===409) persona.azzera();
-        if(!esito.bene||!esito.ok) throw new Error(esito.errore||'Il messaggio non è partito.');
+        if(!esito.bene||!esito.ok){
+          /* 422, 409 o 403 con spiegazione: c'è qualcosa da correggere nel modulo. In tutti gli altri casi il blocco non dipende da chi scrive */
+          const x=new Error(esito.errore||''); x.bloccato=esito.codice!==422&&esito.codice!==409&&!(esito.codice===403&&esito.errore); throw x;
+        }
       }
       misuraInvio(f.elements.pagina?f.elements.pagina.value:'');
       f.reset(); persona.azzera();
       box.querySelector('[data-da-inviare]').hidden=true;
       const fatto=box.querySelector('[data-inviato]'); fatto.hidden=false; fatto.focus();
     }catch(x){
-      err.textContent=(x instanceof TypeError?'Il messaggio non è partito: controlla la connessione.':x.message)+' Riprova, oppure chiama lo 0575 403643.';
-      err.hidden=false;
+      if(x instanceof TypeError||x.bloccato) salva.mostra(x.bloccato&&x.message);
+      else{ err.textContent=(x.message||'Il messaggio non è partito.')+' Riprova, oppure chiama lo 0575 403643.'; err.hidden=false; }
     }finally{ btn.disabled=false; btn.textContent=testo; }
   });
 });

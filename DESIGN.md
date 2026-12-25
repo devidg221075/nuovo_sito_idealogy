@@ -342,6 +342,10 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 ### Controllo «sei una persona»
 - Riquadro sopra il pulsante d'invio dei moduli (`.umano`): un tocco, tre stati (da toccare; sta controllando, con i pallini del simbolo che si accendono; fatto, blu notte con testo bianco). Mai immagini da riconoscere.
 
+### Rete di sicurezza dei moduli
+- Se il server o la connessione fermano l'invio, sotto il controllo compare il riquadro `.salva`: fondo giallo chiaro (`--sun-soft`), angoli 16px, titolo in grassetto, pulsante scuro «Mandalo con la tua email» e «Copia il messaggio» sottolineato. Non compare mai per gli errori di compilazione: quelli restano nella riga rossa (`.form-err`).
+- L'email si prepara solo al tocco: nome e messaggio non vanno mai dentro un link, perché i clic sui link email finiscono nelle statistiche.
+
 ## Icone
 
 **Tipo:** disegnate in SVG dentro le pagine, griglia 24×24, solo contorno, tratto 2 (2.2-3 per frecce e spunte); circa un terzo ha le estremità arrotondate.

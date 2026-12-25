@@ -115,6 +115,12 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .note{font-size:13px;color:var(--ink-2)}
 .todo{color:var(--req)}
 .form-err{font-size:14px;font-weight:500;color:var(--req)}
+/* Rete di sicurezza: l'invio è stato bloccato, il messaggio si può mandare dalla propria posta */
+.salva{background:var(--sun-soft);border-radius:16px;padding:18px 20px;font-size:15px}
+.salva-t{font-size:17px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.salva-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0 10px}
+.salva .btn-dark{margin:0}
+.salva-c{font:inherit;font-weight:600;min-height:44px;padding:8px 0;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* «Confermo che sono una persona»: i punti del logo si accendono durante il controllo */
 .um-b{font:inherit;width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;border:1.5px solid var(--field);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
 .um-b:hover{border-color:var(--navy)}
