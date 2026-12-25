@@ -1,4 +1,4 @@
-/* La città a Natale. Si carica solo nei giorni di festa (vedi data-natale in index.html) e aggiunge alla scena della città:
+/* La città a Natale. Si carica solo nei giorni di festa (le date sono in assets/calendario.js) e aggiunge alla scena della città:
    neve che cade, lucine rosse e oro, un albero e un pupazzo di neve davanti alla porta, la stella sul campanile e
    Babbo Natale sulla slitta, che scrive gli auguri nel cielo con la sua scia e poi gira intorno alla città.
    Il 6 gennaio si carica anche befana.js: al posto della slitta vola la Befana e al posto del pupazzo di neve ci sono le calze. */
