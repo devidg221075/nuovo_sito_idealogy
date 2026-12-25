@@ -322,6 +322,13 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - La richiesta `.uf-richiesta` compare al tocco: foto 8:5 con angoli 22px, riepilogo e modulo bianco con angoli 28px.
 - Senza 3D restano scelte, riepilogo e modulo in una colonna sola.
 
+### Wi-Fi aziendale
+- **Dove:** `wifi-aziendale/` (stile in `wifi.css`, sopra a `costruisci.css`). Passi numerati a sinistra perché sono davvero una sequenza; piantina 3D a destra, ferma in alto sul telefono.
+- **Pavimento colorato:** è il segnale stimato. Verde `#27C07A` forte, giallo del marchio buono, arancio `#FF8C42` debole, rosso `#D64545` quasi niente. Sempre con la legenda; questi colori non si usano per altro nella pagina.
+- **Oggetti:** muri tagliati bassi, computer, persone e apparati più grandi del vero per vederli. Muri di mattoni terracotta, cartongesso bianco, vetro trasparente, pietra sabbia, cemento grigio.
+- **Comandi:** pastiglie per una scelta sola, interruttori per sì/no, attrezzi con icona e nome per segnare sulla piantina.
+- **Senza 3D:** la stessa piantina disegnata piatta. Con movimento ridotto la scena sta ferma e si gira solo trascinando.
+
 ### Lancio nella home
 - `.lancio`: riquadro blu notte con angoli 28px, testo e pulsante giallo a sinistra, foto della stanza a destra che sfuma nel fondo. Tutto il riquadro è un link.
 

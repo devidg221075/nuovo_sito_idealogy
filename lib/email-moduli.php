@@ -187,7 +187,7 @@ function posta_con_password(): array
  * Spedisce. Con la password usa il server di posta; se non risponde, prova con il programma di posta dell'hosting.
  * $immagini: nome cid => file in assets/
  */
-function invia_email_modulo(string $destinatario, string $oggetto, string $html, string $testo, string $rispondiA, string $nomeRisposta, string $daNome, array $immagini, bool $automatica = false): bool
+function invia_email_modulo(string $destinatario, string $oggetto, string $html, string $testo, string $rispondiA, string $nomeRisposta, string $daNome, array $immagini, bool $automatica = false, array $allegati = []): bool
 {
     $conPassword = posta_con_password();
     foreach ($conPassword ? [$conPassword, []] : [[]] as $posta) {
@@ -226,6 +226,10 @@ function invia_email_modulo(string $destinatario, string $oggetto, string $html,
                     continue;
                 }
                 $mailer->addEmbeddedImage(__DIR__ . '/../assets/' . $file, $cid, basename($file), PHPMailer::ENCODING_BASE64, 'image/png');
+            }
+            // [nome, contenuto, tipo]: le piantine del modulo Wi-Fi
+            foreach ($allegati as $file) {
+                $mailer->addStringAttachment($file[1], $file[0], PHPMailer::ENCODING_BASE64, $file[2]);
             }
             $mailer->isHTML();
             $mailer->Subject = $oggetto;

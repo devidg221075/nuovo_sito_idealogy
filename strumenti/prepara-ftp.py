@@ -167,7 +167,7 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'neve.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
+    for nome in ('sito.js', 'neve.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'condivisione-wifi.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
@@ -177,7 +177,7 @@ def main():
     # Chiave per il controllo «sei una persona» dei moduli: nuova a ogni pacchetto, mai su GitHub
     (USCITA / 'lib' / 'segreto.php').write_text("<?php\nreturn '" + secrets.token_hex(32) + "';\n", encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'email', USCITA / 'assets' / 'email')
-    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'centralino-cloud', 'datacenter-cloud', 'intelligenza-artificiale', 'costruisci-in-3d')
+    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'centralino-cloud', 'datacenter-cloud', 'intelligenza-artificiale', 'costruisci-in-3d', 'wifi-aziendale')
     for sezione in sezioni:
         for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js', '.webp')):
             dest = USCITA / stile.relative_to(RADICE)

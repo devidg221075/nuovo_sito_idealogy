@@ -16,7 +16,8 @@ DOMINIO = 'https://www.idealogy.it/'
 FUORI = {'pacchetto', 'design'}
 # immagine per le condivisioni (WhatsApp, LinkedIn…): una per tutte, salvo le pagine che ne hanno una loro. 1200×630, in assets/
 IMMAGINE = ('condivisione.jpg', 'Idealogy – Connessi. Sempre. Fibra, telefonia, centralino e cloud per le aziende')
-IMMAGINI = {'costruisci-in-3d': ('condivisione-3d.jpg', 'Un negozio costruito in 3D, con gli scaffali, la cassa e il Wi-Fi per i clienti')}
+IMMAGINI = {'costruisci-in-3d': ('condivisione-3d.jpg', 'Un negozio costruito in 3D, con gli scaffali, la cassa e il Wi-Fi per i clienti'),
+            'wifi-aziendale': ('condivisione-wifi.jpg', "Un ufficio in 3D visto dall'alto, con gli apparati Wi-Fi e il segnale colorato sul pavimento")}
 VECCHI = re.compile(r'\n?[ \t]*(?:<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|<link rel="canonical"[^>]*>)')
 PERCORSO = re.compile(r'\n?<script type="application/ld\+json">\s*\{\s*"@context": "https://schema.org",\s*"@type": "BreadcrumbList".*?</script>', re.S)
 

@@ -1,6 +1,6 @@
 <?php
 /*
- * Invio dei moduli del sito («Scrivi» della home, pagine Contatti, Assistenza, Verifica copertura, Diventa partner e Costruiscilo in 3D).
+ * Invio dei moduli del sito («Scrivi» della home, pagine Contatti, Assistenza, Verifica copertura, Diventa partner, Costruiscilo in 3D e Wi-Fi aziendale).
  * Riceve il modulo in POST e invia una notifica interna e, se presente un indirizzo email, una conferma al cliente.
  * Risponde in JSON alla pagina (fetch); senza JavaScript mostra una pagina semplice con l'esito.
  * Aperto con ?controllo dà alla pagina il gettone per il controllo «sei una persona» (vedi lib/persona.php).
@@ -41,6 +41,7 @@ const INTERESSI = [
     'suite-voce' => 'Suite Voce',
     'suite-ai' => 'Suite AI',
     'videosorveglianza' => 'Videosorveglianza e citofonia',
+    'wifi-aziendale' => 'Wi-Fi aziendale',
     'wifi-clienti' => 'Wi-Fi per i clienti',
     'wifi-condominio' => 'Wi-Fi nelle parti comuni',
 ];
@@ -82,6 +83,16 @@ const SERVIZI_CONDOMINIO = [
     'citofono' => 'Citofonia',
     'comuni' => 'Wi-Fi nelle parti comuni',
 ];
+
+// Wi-Fi aziendale: gli stessi nomi di wifi-aziendale/wifi.js e calcolo.js. Si accetta solo quello che è in questi elenchi.
+const TIPI_WIFI = [
+    'azienda' => 'Azienda', 'studio' => 'Studio', 'negozio' => 'Negozio', 'farmacia' => 'Farmacia', 'ristorante' => 'Ristorante o bar', 'hotel' => 'Hotel o B&B',
+    'ambulatorio' => 'Ambulatorio', 'magazzino' => 'Magazzino', 'centro' => 'Centro commerciale', 'condominio' => 'Condominio', 'altro' => 'Altra attività',
+];
+const PIANI_WIFI = ['Piano terra', 'Primo piano', 'Secondo piano', 'Terzo piano', 'Quarto piano', 'Quinto piano'];
+const MURI_WIFI = ['cartongesso' => 'Cartongesso', 'mattone' => 'Mattoni', 'vetro' => 'Vetro', 'pietra' => 'Pietra o muri antichi', 'cemento' => 'Cemento armato'];
+const SOFFITTI_WIFI = ['normale' => 'Normali', 'contro' => 'Controsoffitto', 'travi' => 'Travi a vista', 'alto' => 'Alti, oltre 4 metri'];
+const USI_WIFI = ['telefonate' => 'Telefonate in Wi-Fi', 'video' => 'Videochiamate', 'casse' => 'Casse e POS', 'telecamere' => 'Telecamere', 'lettori' => 'Lettori e palmari', 'sensori' => 'Sensori e allarmi'];
 
 function vuole_json(): bool
 {
@@ -180,6 +191,105 @@ function leggi_3d(string $codice): ?array
     ];
 }
 
+// Wi-Fi aziendale: legge il progetto scritto da wifi-aziendale/wifi.js (testo JSON in base64, com'è fatto è spiegato lì) e ne fa le righe per l'email.
+// Si tengono solo numeri nei limiti e nomi degli elenchi. Se non torna: null.
+function leggi_wifi(string $codice, string $stima): ?array
+{
+    if (!preg_match('/^[A-Za-z0-9_-]{10,8000}$/D', $codice)) {
+        return null;
+    }
+    $j = json_decode((string) base64_decode(strtr($codice, '-_', '+/')), true, 8);
+    if (!is_array($j) || !is_array($j['p'] ?? null) || !$j['p'] || count($j['p']) > 6) {
+        return null;
+    }
+    $numero = function ($v, int $da, int $a): int { return is_int($v) || is_float($v) ? (int) min($a, max($da, $v)) : $da; };
+    // Le cose segnate sul piano sono un numero, oppure l'elenco delle posizioni: due misure ciascuna, quattro per i muri
+    $quante = function ($v, int $misure = 2) use ($numero): int { return is_array($v) ? min(60, intdiv(count($v), $misure)) : $numero($v, 0, 60); };
+    $nome = function (array $elenco, $k): string { return is_string($k) ? $elenco[$k] ?? '' : ''; };
+    $tot = ['mq' => 0, 'k' => 0, 'c' => 0, 'e' => 0, 'i' => 0, 'x' => 0];
+    $spazi = [];
+    $aMano = false;
+    foreach (array_values($j['p']) as $n => $p) {
+        if (!is_array($p)) {
+            return null;
+        }
+        $mq = $numero($p['q'] ?? 0, 0, 5000);
+        $stanze = $numero($p['n'] ?? 0, 0, 30);
+        $tot['mq'] += $mq;
+        foreach (['k', 'c', 'e', 'i'] as $k) {
+            $tot[$k] += $quante($p[$k] ?? 0);
+        }
+        $tot['x'] += $quante($p['x'] ?? 0, 4);
+        $aMano = $aMano || is_array($p['j'] ?? null);
+        $come = ['f' => ', dalla piantina', 'd' => ', disegnato'][is_string($p['t'] ?? null) ? $p['t'] : ''] ?? '';
+        $spazi[] = PIANI_WIFI[$n] . ": $mq m², " . ($stanze === 1 ? '1 stanza' : "$stanze stanze") . $come;
+    }
+    $usi = array_values(array_intersect_key(USI_WIFI, array_flip(explode('.', is_string($j['u'] ?? null) ? $j['u'] : ''))));
+    $piani = count($spazi);
+    $persone = $numero($j['g'] ?? 1, 1, 300);
+    $fuori = $numero($j['f'] ?? 0, 0, 3000);
+    $tipo = $nome(TIPI_WIFI, $j['y'] ?? '') ?: 'Altra attività';
+    // La stima la fa la pagina: dentro da-a, quanti Lite, quanti Long Range, quanti fuori
+    $apparati = '';
+    if (preg_match('/^(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d)$/D', $stima, $m)) {
+        $modelli = array_filter([(int) $m[3] ? (int) $m[3] . ' U7 Lite' : '', (int) $m[4] ? (int) $m[4] . ' U7 Long Range' : '']);
+        $apparati = ($aMano ? (int) $m[1] . ' dentro' : (int) $m[1] . '–' . (int) $m[2] . ' dentro') . ($modelli ? ' (' . implode(' e ', $modelli) . ')' : '') . ((int) $m[5] ? "\n" . (int) $m[5] . ' fuori (U7 Outdoor)' : '') . ($aMano ? "\nDisposti a mano da chi scrive" : '');
+    }
+    $si = function (int $n, string $no): string { return $n ? (string) $n : $no; };
+    return [
+        'tipo' => $tipo,
+        'quanti' => "{$tot['mq']} m²" . ($piani > 1 ? " su $piani piani" : ''),
+        'link' => 'https://www.idealogy.it/wifi-aziendale/#p=' . $codice,
+        'righe' => [
+            'Stima del sito' => $apparati,
+            'Spazi' => $piani > 1 ? implode("\n", $spazi) : substr($spazi[0], strlen(PIANI_WIFI[0]) + 2),
+            'Muri' => $nome(MURI_WIFI, $j['m'] ?? '') . ($tot['x'] ? ', più ' . ($tot['x'] === 1 ? '1 muro spesso segnato' : "{$tot['x']} muri spessi segnati") : ''),
+            'Soffitti' => $nome(SOFFITTI_WIFI, $j['s'] ?? ''),
+            "All'aperto" => $fuori ? "Circa $fuori m²" . ($fuori === 3000 ? ' o più' : '') : 'No',
+            'Persone insieme' => $persone . ($persone === 300 ? ' o più' : ''),
+            'Ci deve funzionare' => implode("\n", $usi) ?: 'Navigazione ed email',
+            'Rete per gli ospiti' => empty($j['o']) ? 'No' : 'Sì, separata',
+            'Computer' => $si($tot['c'], 'Nessuno'),
+            'Punti di rete' => $si($tot['k'], 'Nessuno'),
+            'Sensori di fumo' => $si($tot['e'], ''),
+            'Altri apparati radio' => $si($tot['i'], ''),
+        ],
+    ];
+}
+
+// Le piantine, una per piano: foto (la pagina le riduce a 1600 punti) oppure PDF. Le foto si ridisegnano da capo, così passa solo l'immagine.
+// I PDF si allegano così come sono, ma non quelli che contengono comandi o altri file. Quello che non va bene si segna in «scartate».
+function piantine_wifi(): array
+{
+    $buone = [];
+    $scartate = [];
+    $peso = 0;
+    foreach (PIANI_WIFI as $n => $piano) {
+        $f = $_FILES["piantina$n"] ?? null;
+        if (!is_array($f) || ($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            continue;
+        }
+        $file = 'piantina-' . strtolower(str_replace(' ', '-', $piano));
+        $dati = ($f['error'] === UPLOAD_ERR_OK && is_string($f['tmp_name'] ?? null) && is_uploaded_file($f['tmp_name']) && filesize($f['tmp_name']) <= 4200000) ? (string) file_get_contents($f['tmp_name']) : '';
+        $misure = $dati !== '' ? @getimagesizefromstring($dati) : false;
+        $pronta = null;
+        if ($misure && $misure[2] === IMAGETYPE_JPEG && max($misure[0], $misure[1]) <= 1600 && function_exists('imagecreatefromstring') && ($foto = @imagecreatefromstring($dati))) {
+            ob_start();
+            imagejpeg($foto, null, 82);
+            $pronta = ["$file.jpg", (string) ob_get_clean(), 'image/jpeg'];
+        } elseif (strncmp($dati, '%PDF-', 5) === 0 && !preg_match('#/(JavaScript|JS|Launch|EmbeddedFile|RichMedia)\b#', $dati)) {
+            $pronta = ["$file.pdf", $dati, 'application/pdf'];
+        }
+        $peso += $pronta ? strlen($pronta[1]) : 0;
+        if ($pronta && $peso <= 9000000) {
+            $buone[] = $pronta;
+        } else {
+            $scartate[] = $piano;
+        }
+    }
+    return [$buone, $scartate];
+}
+
 // La foto di quello che è stato costruito, da mettere nell'email per Idealogy. La prepara la pagina ed è sempre un JPEG 960×600:
 // tutto il resto si scarta senza avvisare, la richiesta parte lo stesso. Si ridisegna da capo, così passa solo l'immagine.
 function foto_3d(): string
@@ -253,10 +363,12 @@ $verifica = $pagina === 'verifica';
 $partner = $pagina === 'partner';
 // Costruiscilo in 3D: le scelte arrivano in un codice corto
 $in3d = $pagina === 'ufficio' ? leggi_3d(riga('ufficio', 90)) : null;
+// Wi-Fi aziendale: il progetto arriva in un codice, con la stima fatta dalla pagina
+$wifi = $pagina === 'wifi' ? leggi_wifi(trim(campo('progetto')), riga('stima', 24)) : null;
 $messaggio = trim(str_replace("\r\n", "\n", campo('messaggio')));
 $messaggio = mb_substr(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', '', $messaggio) ?? '', 0, 5000);
 
-if ($pagina === 'ufficio' && !$in3d) {
+if ($pagina === 'ufficio' && !$in3d || $pagina === 'wifi' && !$wifi) {
     rispondi(422, 'Non riesco a leggere le tue scelte: ricarica la pagina.');
 }
 if ($nome === '') {
@@ -281,7 +393,10 @@ if ($verifica) {
     if ($partner && $azienda === '') {
         rispondi(422, "Scrivi il nome dell'azienda.");
     }
-    if (!$partner && !$in3d && $messaggio === '') {
+    if ($wifi && ($indirizzo === '' || $comune === '')) {
+        rispondi(422, "Scrivi l'indirizzo con il numero civico e il comune.");
+    }
+    if (!$partner && !$in3d && !$wifi && $messaggio === '') {
         rispondi(422, 'Scrivi il messaggio.');
     }
 }
@@ -289,7 +404,7 @@ if ($verifica) {
 if ($partner && $piva !== '' && !preg_match('/^[0-9]{11}$/', $piva)) {
     rispondi(422, 'Controlla la partita IVA: sono 11 cifre.');
 }
-if ($verifica && $cap !== '' && !preg_match('/^[0-9]{5}$/', $cap)) {
+if (($verifica || $wifi) && $cap !== '' && !preg_match('/^[0-9]{5}$/', $cap)) {
     rispondi(422, 'Controlla il CAP: sono 5 cifre.');
 }
 if (empty($_POST['privacy'])) {
@@ -340,7 +455,7 @@ if ($prima !== '' && ($prima === mb_strtolower($prima) || $prima === mb_strtoupp
     $prima = mb_convert_case($prima, MB_CASE_TITLE);
 }
 $luogo = trim("$cap $comune" . ($provincia !== '' ? " ($provincia)" : ''));
-$moduli = ['verifica' => 'Verifica copertura', 'contatti' => 'Contatti', 'assistenza' => 'Assistenza', 'partner' => 'Diventa partner', 'ufficio' => 'Costruiscilo in 3D'];
+$moduli = ['verifica' => 'Verifica copertura', 'contatti' => 'Contatti', 'assistenza' => 'Assistenza', 'partner' => 'Diventa partner', 'ufficio' => 'Costruiscilo in 3D', 'wifi' => 'Wi-Fi aziendale'];
 $modulo = $moduli[$pagina] ?? 'Scrivici';
 // Pagina da cui è partita la richiesta (la finestra «Scrivici» si apre da molte pagine)
 $percorso = (string) parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH);
@@ -350,6 +465,8 @@ $percorso = preg_match('#^/[a-z0-9/_\-]{1,80}$#i', $percorso) ? ' (' . $percorso
 $preventivo = $argomento === 'Preventivo';
 if ($in3d) {
     $interesse = $in3d['interesse'];
+} elseif ($wifi) {
+    $interesse = INTERESSI['wifi-aziendale'];
 } elseif (!$preventivo && $argomento !== 'Informazioni commerciali') {
     $interesse = '';
 } elseif (!in_array($interesse, INTERESSI, true)) {
@@ -378,6 +495,11 @@ if ($verifica) {
     $tipo = "{$in3d['nome']} costruito in 3D sul sito";
     $frase = [$azienda_ . 'Vuole un preventivo per:', $in3d['quanti'] . ($in3d['altre'] !== '' ? ', ' . $in3d['altre'] : '')];
     $rispostaOggetto = $in3d['tuo'] . ' in 3D: la proposta di Idealogy';
+} elseif ($wifi) {
+    $oggetto = "Preventivo Wi-Fi – {$wifi['tipo']}, {$wifi['quanti']} – $nome";
+    $tipo = 'Nuovo progetto Wi-Fi dal sito';
+    $frase = [$azienda_ . 'Vuole il Wi-Fi per:', "{$wifi['tipo']}, {$wifi['quanti']}"];
+    $rispostaOggetto = "Il Wi-Fi in $indirizzo, $comune: la proposta di Idealogy";
 } elseif ($preventivo) {
     $oggetto = 'Preventivo – ' . ($interesse !== '' ? "$interesse – " : '') . $nome;
     $tipo = 'Nuova richiesta di preventivo';
@@ -407,6 +529,14 @@ if ($verifica) {
     $dati['In 3D'] = [$in3d['nome'] . ': ' . $in3d['quanti'], $in3d['link'], 'Aprilo e giralo in 3D'];
     $dati += $in3d['righe'];
     $dati['Comune'] = $comune;
+} elseif ($wifi) {
+    $dati['Progetto'] = [$wifi['tipo'] . ': ' . $wifi['quanti'], $wifi['link'], 'Aprilo in 3D e modificalo'];
+    $dati['Sede'] = ["$indirizzo\n$luogo" . ($zona !== '' ? "\nZona: $zona" : ''), 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode("$indirizzo, $luogo"), 'Apri la mappa'];
+    $dati += $wifi['righe'];
+    $dati['Linea attuale'] = $linea . ($operatore !== '' ? ($linea !== '' ? ' con ' : '') . $operatore : '');
+    $dati['Fibra Idealogy'] = empty($_POST['copertura']) ? 'Non ha chiesto la verifica' : 'Vuole sapere quale arriva qui: verificare la copertura';
+    list($piantine, $scartate) = piantine_wifi();
+    $dati['Piantine'] = implode("\n", array_merge($piantine ? [count($piantine) === 1 ? 'Allegata a questa email' : count($piantine) . ' allegate a questa email'] : [], $scartate ? ['Non arrivata: ' . implode(', ', $scartate) . '. Da richiedere a chi scrive'] : []));
 } else {
     $dati['Argomento'] = $argomento;
     $dati['Interessa'] = $interesse;
@@ -415,9 +545,9 @@ $dati[$in3d && $in3d['nome'] === 'Condominio' ? 'Nome del condominio' : 'Azienda
 $dati['Telefono'] = $telefono !== '' ? [$telefono, 'tel:' . preg_replace('/(?!^\+)[^0-9]/', '', $telefono), ''] : '';
 $dati['Email'] = $email !== '' ? [$email, 'mailto:' . $email, ''] : '';
 
-$foto = $in3d ? foto_3d() : '';
+$foto = $in3d || $wifi ? foto_3d() : '';
 list($html, $testo) = email_interna([
-    'foto' => $foto !== '' ? [$in3d['link'], $in3d['nome'] . ' costruito in 3D'] : [],
+    'foto' => $foto !== '' ? ($wifi ? [$wifi['link'], 'Il progetto Wi-Fi in 3D'] : [$in3d['link'], $in3d['nome'] . ' costruito in 3D']) : [],
     'oggetto' => $oggetto,
     'quando' => $giorno . ', ' . date('H:i'),
     'tipo' => $tipo,
@@ -435,7 +565,7 @@ list($html, $testo) = email_interna([
     'coda' => "Arrivata dal modulo $modulo di idealogy.it$percorso. Informativa privacy accettata il $giorno " . date('Y') . ' alle ' . date('H:i') . '.'
         . ($email !== '' ? ' Se rispondi a questa email, la risposta va direttamente a ' . ($prima !== '' ? $prima : 'chi ha scritto') . '.' : ' Non ha lasciato un indirizzo email: va richiamato per telefono.'),
 ]);
-if (!invia_email_modulo(DESTINATARIO, $oggetto, $html, $testo, $email, $nome, 'Sito Idealogy', ['logo' => 'logo-email.png'] + ($foto !== '' ? ['foto' => ['in-3d.jpg', $foto]] : []))) {
+if (!invia_email_modulo(DESTINATARIO, $oggetto, $html, $testo, $email, $nome, 'Sito Idealogy', ['logo' => 'logo-email.png'] + ($foto !== '' ? ['foto' => ['in-3d.jpg', $foto]] : []), false, $piantine ?? [])) {
     libera_gettone($gettone);
     rispondi(500, 'Il messaggio non è partito per un problema del server.');
 }
@@ -488,6 +618,16 @@ if ($email !== '' && sotto_il_tetto('conferme', mb_strtolower($email), 2, 86400)
             'passi' => [$ricevuta, ['Guardiamo cosa ti serve', 'Controlliamo le tue scelte e quale linea è giusta per te.'], ['Ti ricontattiamo', 'Entro 5 giorni lavorativi, per preparare insieme la proposta.']],
             'nota' => 'La richiesta è gratuita e non ti impegna.',
         ];
+    } elseif ($wifi) {
+        $conferma = [
+            'disegno' => 'copertura',
+            'titolo' => 'ora tocca a noi.',
+            'testo' => 'Abbiamo ricevuto il tuo progetto Wi-Fi. Guardiamo gli spazi, i muri e quanti apparati servono davvero.' . (empty($scartate) ? '' : ' La piantina però non è arrivata: rispondi a questa email e allegala.'),
+            'sotto_disegno' => ['Il tuo Wi-Fi', $wifi['tipo'] . ', ' . $wifi['quanti']],
+            'pulsante' => [$wifi['link'], 'Riaprilo in 3D'],
+            'passi' => [$ricevuta, ['Controlliamo il progetto', empty($_POST['copertura']) ? 'Verifichiamo la stima. Se serve, organizziamo un sopralluogo.' : 'Verifichiamo la stima e quale linea arriva al tuo indirizzo. Se serve, organizziamo un sopralluogo.'], ['Vi risentiamo', 'Entro 5 giorni lavorativi, per preparare insieme la proposta.']],
+            'nota' => 'Il numero di apparati che hai visto è una stima. La richiesta è gratuita e non ti impegna.',
+        ];
     } elseif ($preventivo) {
         $conferma = [
             'disegno' => 'contatti',
@@ -507,7 +647,7 @@ if ($email !== '' && sotto_il_tetto('conferme', mb_strtolower($email), 2, 86400)
             'nota' => '',
         ];
     }
-    $oggettoConferma = $verifica ? 'Stiamo verificando la copertura alla tua sede' : ($assistenza ? 'Abbiamo ricevuto la tua richiesta di assistenza' : ($partner ? 'Abbiamo ricevuto la tua candidatura' : ($in3d ? $in3d['tuo'] . ' in 3D: richiesta ricevuta' : ($preventivo ? 'Abbiamo ricevuto la tua richiesta di preventivo' : 'Abbiamo ricevuto il tuo messaggio'))));
+    $oggettoConferma = $verifica ? 'Stiamo verificando la copertura alla tua sede' : ($assistenza ? 'Abbiamo ricevuto la tua richiesta di assistenza' : ($partner ? 'Abbiamo ricevuto la tua candidatura' : ($in3d ? $in3d['tuo'] . ' in 3D: richiesta ricevuta' : ($wifi ? 'Il tuo progetto Wi-Fi: richiesta ricevuta' : ($preventivo ? 'Abbiamo ricevuto la tua richiesta di preventivo' : 'Abbiamo ricevuto il tuo messaggio')))));
     list($html, $testo) = email_cliente($conferma + ['oggetto' => $oggettoConferma, 'nome' => $prima, 'giallo' => $giallo, 'modulo' => $modulo]);
     // Se la conferma non parte, la richiesta è comunque arrivata a Idealogy.
     invia_email_modulo($email, $oggettoConferma, $html, $testo, DESTINATARIO, 'Idealogy', 'Idealogy', ['logo' => 'logo-email.png', 'disegno' => 'email/' . $conferma['disegno'] . '.png'], true);
