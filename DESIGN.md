@@ -337,6 +337,7 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - Barra gialla dei contatti in alto, poi menù blu notte con logo, voci a pillola e pulsante giallo «Scrivici».
 - La voce della pagina aperta ha una riga gialla sotto.
 - Tendine bianche con angoli 20px e icone nei cerchi.
+- Dal 1° dicembre al 6 gennaio un po' di neve sul logo (`assets/neve.js`): bianca con l'ombra azzurra, sopra le lettere e i puntini. Il logo resta com'è.
 - Piede blu notte profondo, testi `--on-dark`, sei colonne che diventano 3, 2 e 1.
 - Sopra l'ultima riga del piede: loghi del finanziamento europeo su fondo bianco (angoli 10px, larghi 380px) con il testo accanto; sul telefono uno sotto l'altro.
 - Il menù e il piede si cambiano **solo** in `index.html`, poi `python3 strumenti/aggiorna-menu.py`.

@@ -34,7 +34,8 @@
   - Quello che si è costruito sta in un codice corto, `?ufficio=negozio-2-1-1-backup.cassa.wifi` (tipo, persone, telefoni, altre sedi, servizi), uguale nel link, nel modulo e nelle email. Lo leggono sia `costruisci.js` sia `invia.php` (`leggi_3d`): se cambia, cambia in tutti e due, e **i link già mandati ai clienti devono continuare ad aprirsi**.
   - `?tipo=negozio` (studio, azienda) apre la pagina unica già su quel tipo. L'anteprima per WhatsApp è `assets/condivisione-3d.jpg`.
   - Mai prezzi. I profili della linea sono quelli di `connettivita-fibra/` e restano «da confermare». Idealogylogòs e il lavoro da casa accendono anche il centralino.
-- **Prove non ancora nel sito** (`design/prove-…`): la neve sul logo (`prove-neve`) e la parte con l'intelligenza artificiale vera di `prove-logos`. Entrano nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
+- **Neve sul logo** (`assets/neve.js`), in tutte le pagine dal 1° dicembre al 6 gennaio, ora italiana. Il logo non si tocca: è uno strato sopra. Le date stanno in fondo a `assets/sito.js` e **devono essere uguali a `data-natale`** in `index.html`. Per provare: `?natale`, `?natale=no`. Se cambia il disegno del logo va rifatto il profilo in `neve.js`.
+- **Prove non ancora nel sito** (`design/prove-…`): la parte con l'intelligenza artificiale vera di `prove-logos`. Entra nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
 
 ## Pulsanti verso Contatti
 

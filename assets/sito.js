@@ -326,3 +326,12 @@ if(misuraAttiva){
   if(scelta) avviaGoogle(scelta); else bannerConsenso();
   document.querySelectorAll('[data-preferenze]').forEach(x=>{ x.hidden=false; x.addEventListener('click',()=>bannerConsenso(true)); });
 }
+
+/* Neve sul logo dal 1° dicembre al 6 gennaio, ora italiana, come la città della home (data-natale in index.html): il file si carica solo in quei giorni.
+   Per vederla in ogni momento, nell'indirizzo: ?natale (?natale=no per toglierla) */
+{
+  const q=new URLSearchParams(location.search), prova=q.get('natale'), g=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'}).slice(5);
+  if(prova!=='no'&&!q.has('stagione')&&(prova!==null||g>='12-01'||g<='01-06')){
+    const s=document.createElement('script'); s.async=true; s.src=document.currentScript.src.replace('sito.js','neve.js'); document.head.appendChild(s);
+  }
+}
