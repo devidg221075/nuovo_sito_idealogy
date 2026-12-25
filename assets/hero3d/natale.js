@@ -4,8 +4,8 @@
    Il 6 gennaio si carica anche befana.js: al posto della slitta vola la Befana e al posto del pupazzo di neve ci sono le calze. */
 'use strict';
 HERO.natale = (gl, parole, { alt, faccia, strada }) => {
-  const { V, rnd, lim, morbido } = HERO, R = rnd(2512), bulbi = [];
-  const ORO = [1, .74, .26], CALDA = [1, .88, .62], ROSSA = [1, .045, .03];
+  const { V, rnd, lim, morbido } = HERO, R = rnd(2512), bulbi = [], sera = !!HERO.befana; /* sera: è il giorno della Befana, il rosso diventa viola */
+  const ORO = [1, .74, .26], CALDA = [1, .88, .62], ROSSA = sera ? [.62, .10, 1] : [1, .045, .03];
   const bulbo = (p, g, quando, c = [ORO, CALDA, ROSSA, ORO, ROSSA][R() * 5 | 0]) => bulbi.push(...p, g, quando, R(), ...c);
 
   /* Lucine sotto la gronda, sul lato che guarda verso di noi. */
@@ -38,7 +38,7 @@ HERO.natale = (gl, parole, { alt, faccia, strada }) => {
       scatola(x, y, z, a, b, e, c, g) { for (const [n, u, v] of [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [0, 1, 0], [1, 0, 0]]]) quad([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [x + (n[0] + u[0] * i + v[0] * j) * a, y + (n[1] + u[1] * i + v[1] * j) * b, z + (n[2] + u[2] * i + v[2] * j) * e]), [n, n, n, n], c, g); }
     }; return O;
   };
-  const ROSSO = [.86, .055, .05, .16], SCURO = [.52, .03, .04, .06], BIANCO = [.95, .95, .98, .16], PELLE = [.95, .62, .46, .08], DORO = [1, .68, .18, .34], NERO = [.05, .05, .07, 0], PELO = [.50, .29, .15, .05], PELO2 = [.66, .46, .30, .05], CORNA = [.78, .62, .42, .10], BLU = [.24, .42, .96, .12], NEVE = [.80, .87, 1, .06], CAROTA = [1, .42, .08, .15];
+  const ROSSO = sera ? [.52, .13, .86, .20] : [.86, .055, .05, .16], SCURO = sera ? [.27, .07, .48, .10] : [.52, .03, .04, .06], BIANCO = [.95, .95, .98, .16], PELLE = [.95, .62, .46, .08], DORO = [1, .68, .18, .34], NERO = [.05, .05, .07, 0], PELO = [.50, .29, .15, .05], PELO2 = [.66, .46, .30, .05], CORNA = [.78, .62, .42, .10], BLU = [.24, .42, .96, .12], NEVE = [.80, .87, 1, .06], CAROTA = [1, .42, .08, .15];
 
   const befana = HERO.befana ? HERO.befana(officina, { alt, AX, AZ, tinte: { ROSSO, SCURO, BIANCO, PELLE, DORO, NERO, BLU } }) : null;
   const slitta = officina();
@@ -158,7 +158,7 @@ HERO.natale = (gl, parole, { alt, faccia, strada }) => {
       if (Q.vola) {
         const passo = 1 / 170, n0 = Math.floor(t / passo); let n = 0;
         for (let j = 0; j < QUANTE; j++) { const i = n0 - j, q = i * passo, eta = t - q; if (q < ARRIVA - DURA * .72 || eta > 2.4 || (t >= GIRO) !== (q >= GIRO)) continue; const p = Q.rotto(q), dir = coda ? V.norm(V.sub(Q.rotto(q + .05), Q.rotto(q - .05))) : [0, 0, 0], r = f => caso[(i * f) % 97] - .5, k = Q.sc, v = 1 - eta / 2.4, br = .5 + .5 * Math.sin(t * 9 + i), rosso = i % 6 === 0, l = v * v * (.35 + .75 * br);
-          sDati.set([p[0] - dir[0] * coda * k + r(7) * k * (.7 + eta * 1.3), p[1] - dir[1] * coda * k - k * (coda ? .45 : .8) + r(13) * k * (.6 + eta * 1.1) - eta * eta * .35 * k, p[2] - dir[2] * coda * k + r(29) * k * (.7 + eta), (.16 + .3 * caso[(i * 41) % 97]) * k * (.5 + v), l, l * (rosso ? .16 : .72), l * (rosso ? .1 : .28), 1], n * 8); n++; }
+          sDati.set([p[0] - dir[0] * coda * k + r(7) * k * (.7 + eta * 1.3), p[1] - dir[1] * coda * k - k * (coda ? .45 : .8) + r(13) * k * (.6 + eta * 1.1) - eta * eta * .35 * k, p[2] - dir[2] * coda * k + r(29) * k * (.7 + eta), (.16 + .3 * caso[(i * 41) % 97]) * k * (.5 + v), rosso && sera ? l * .6 : l, l * (rosso ? .16 : .72), l * (rosso ? sera ? 1 : .1 : .28), 1], n * 8); n++; }
         if (n) { gl.bindVertexArray(sVao); gl.bindBuffer(gl.ARRAY_BUFFER, sBuf); gl.bufferData(gl.ARRAY_BUFFER, sDati, gl.DYNAMIC_DRAW); pScia.usa({ vp: cam.m, px }); gl.drawArrays(gl.POINTS, 0, n); }
       }
       pNeve.usa({ vp: cam.m, centro: [pos[0] - cam.z[0] * 46, pos[1] - cam.z[1] * 46, pos[2] - cam.z[2] * 46], occhio: pos, ora: t + 40, px }); mF.disegna(gl.POINTS);

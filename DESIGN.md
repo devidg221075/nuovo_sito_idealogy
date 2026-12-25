@@ -40,7 +40,8 @@ colors:
   ok-ink: "#165A2E"
   ok-soft: "#DDF3E4"
   req: "#B42318"
-  natale: "#B3121D"   # solo versione di Natale della home, dal 1° dicembre al 6 gennaio
+  natale: "#B3121D"   # solo versione di Natale della home, dal 1° dicembre al 5 gennaio
+  befana: "#6A2BB0"   # solo il 6 gennaio, al posto del rosso
 typography:
   fontFamily: "Poppins, system-ui, sans-serif"
   fontFiles: "assets/fonts/ (woff2 300-800, serviti dal sito, nessuna chiamata a Google)"
@@ -293,6 +294,7 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Sul telefono** (sotto 640px) le slide hanno tutte l'altezza della più lunga: titoli su due righe, testo di cinque righe al massimo e niente etichette `.chips`, così nessuna slide resta con un vuoto in fondo.
 - **Colori:** solo blu notte, blu vivo, blu chiaro, giallo e bianco, con bagliore sulle parti luminose. I valori sono scritti nelle scene in formato WebGL e corrispondono alle variabili di `assets/sito.css`.
 - **Natale:** il rosso `--natale` `#B3121D` esiste solo per questa versione (etichetta della prima slide, slitta, luci), sempre insieme all'oro. Fuori dalle date di `data-natale` non si usa.
+- **Befana (solo il 6 gennaio):** al posto del rosso il viola `--befana` `#6A2BB0`, con oro e arancio: etichetta, fazzoletto, lucine, palline dell'albero e scia sono tutti coordinati. Il rosso di Natale quel giorno non c'è.
 - **Stagioni:** negli altri giorni la città cambia con il calendario (`stagioni.js`). Ogni stagione ha un suo cielo e pochi elementi riconoscibili: primavera viola-rosa con alberi in fiore, papaveri e rondini; estate arancio con girasoli, lucciole e mongolfiere con il simbolo Idealogy; autunno ramato con foglie, stormo e luna grande; inverno blu con neve, luna piena, camini e pupazzo di neve. Finestre gialle, fibra e archi di luce restano **sempre uguali**: sono il marchio. Questi colori valgono solo dentro la scena, mai per testi, pulsanti o schede.
 - **Movimento ridotto:** la scena resta ferma sul fotogramma finale. Senza scheda grafica restano i disegni SVG.
 

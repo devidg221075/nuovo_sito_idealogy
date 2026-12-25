@@ -14,7 +14,7 @@
 @font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/poppins-800-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/poppins-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
-  --navy:#0B1130; --navy-2:#1A2350; --navy-3:#151D45; --navy-line:#1E2858; --navy-dot:#26306A; --navy-edge:#3A4680;--natale:#B3121D; --navy-deep:#070B22;
+  --navy:#0B1130; --navy-2:#1A2350; --navy-3:#151D45; --navy-line:#1E2858; --navy-dot:#26306A; --navy-edge:#3A4680;--natale:#B3121D; --befana:#6A2BB0; --navy-deep:#070B22;
   --ink:#0E1430; --ink-2:#4A5068; --bg:#F4F5F9; --surface:#FFFFFF; --line:#E3E6F0; --field:#C9CEE0; --chip:#EEF0F6;
   --sun:#F2C94C; --sun-dot:#E0B232; --sun-soft:#FCF1D2;
   --blue:#3D6BF5; --link:#2F5BE0; --link-hover:#1C3FAF; --blue-soft:#E6EAF7; --blue-light:#7F98F5; --blue-pale:#9DB2FF;
@@ -476,8 +476,9 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
   align-items: center;
 }
 
-/* Giorni di festa: l'etichetta della prima scena diventa rossa e oro (data-auguri lo mette index.html) */
+/* Giorni di festa: l'etichetta della prima scena diventa rossa e oro, viola e oro il giorno della Befana (data-auguri lo mette index.html) */
 [data-auguri] #prima-etichetta{background:var(--natale);border-color:var(--sun);color:#fff}
+[data-auguri="Buona Befana"] #prima-etichetta{background:var(--befana)}
 
 /* Testata 3D: la tela sta dietro ai testi. La classe .tre-d arriva da assets/hero3d/regia.js solo se il 3D funziona */
 .palco{display:none}
