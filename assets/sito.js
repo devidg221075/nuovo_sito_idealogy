@@ -340,6 +340,20 @@ if(misuraAttiva){
     document.querySelectorAll('[data-prezzi-detto]').forEach(e=>{ if(Object.keys(p).some(k=>k.startsWith(e.dataset.prezziDetto+'-'))) e.textContent='prezzi al mese + IVA'; });
   }).catch(()=>{});
 
+  /* Guasti e manutenzioni: si accendono dal pannello (avviso.php). Se non risponde, o non c'è niente da dire, le pagine restano come sono. avvisi.js si carica solo se serve. */
+  const stato=document.querySelector('[data-stato]');
+  if(web) fetch(CASA+'avviso.php').then(r=>r.ok?r.json():{}).then(d=>{
+    const l=d.avvisi; if(!l||!l.length&&!stato) return;
+    const s=document.createElement('script'); s.src=document.querySelector('script[src*="assets/sito.js"]').src.replace('sito.js','avvisi.js');
+    s.onload=()=>{
+      if(l.length) document.querySelector('.topbar')?.before(AVVISI.barra(l,d.ora,stato?'#stato':CASA+'assistenza/#stato'));
+      if(!stato) return;
+      stato.querySelector('[data-stato-qui]').replaceChildren(...(l.length?l.map(a=>AVVISI.scheda(a,d.ora)):[AVVISI.niente()])); stato.hidden=false;
+      if(location.hash==='#stato') stato.scrollIntoView();
+    };
+    document.head.append(s);
+  }).catch(()=>{});
+
   /* Visite: le contiamo noi, senza cookie e senza seguire nessuno (conta.php salva solo i totali del giorno; è spiegato nella pagina Privacy).
      Chi non vuole essere contato lo dice dalla pagina Cookie: la scelta resta nel suo browser. */
   const NO='idealogy-non-contare', escluso=()=>{ try{ return localStorage.getItem(NO)==='1'; }catch(e){ return false; } };

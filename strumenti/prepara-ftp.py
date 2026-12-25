@@ -174,12 +174,12 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'condivisione-wifi.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
+    for nome in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'avvisi.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'condivisione-wifi.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'hero3d', USCITA / 'assets' / 'hero3d')
-    for nome in ('invia.php', 'conta.php', 'prezzi.php'):
+    for nome in ('invia.php', 'conta.php', 'prezzi.php', 'avviso.php'):
         shutil.copy(RADICE / nome, USCITA / nome)
     shutil.copytree(RADICE / 'lib', USCITA / 'lib', ignore=shutil.ignore_patterns('segreto.php', 'posta.php', 'dati.php', 'logos-chiave.php', 'logos-spesa.json'))
     # Chiave per il controllo «sei una persona» dei moduli: nuova a ogni pacchetto, mai su GitHub
@@ -196,8 +196,8 @@ def main():
         shutil.copy(RADICE / 'pannello' / nome, USCITA / 'pannello' / nome)
 
     v_css = versione(USCITA / 'assets' / 'sito.css')
-    # sito.js carica calendario.js, neve.js e logo-festa.js con lo stesso numero: se ne cambia uno, cambia il numero
-    v_js = hashlib.sha256(b''.join((USCITA / 'assets' / n).read_bytes() for n in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js'))).hexdigest()[:8]
+    # sito.js carica calendario.js, neve.js, logo-festa.js e avvisi.js con lo stesso numero: se ne cambia uno, cambia il numero
+    v_js = hashlib.sha256(b''.join((USCITA / 'assets' / n).read_bytes() for n in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'avvisi.js'))).hexdigest()[:8]
     # Testata 3D: un numero solo per motore e scene, che regia.js riusa per caricare gli altri file
     v_3d = hashlib.sha256(b''.join(f.read_bytes() for f in sorted((USCITA / 'assets' / 'hero3d').rglob('*.js')))).hexdigest()[:8]
     pagine = [RADICE / 'index.html'] + sorted(p for p in RADICE.glob('*/index.html') if USCITA not in p.parents)

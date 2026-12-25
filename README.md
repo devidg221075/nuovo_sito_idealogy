@@ -35,6 +35,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `lib/` | Parti usate da `invia.php`: `email-moduli.php` (grafica delle email), `persona.php` (controllo «sono una persona»), `posta.esempio.php` (modello per la password della posta), PHPMailer |
 | `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icona del sito (scheda del browser, schermata Home del telefono) |
 | `invia.php` | Invio dei moduli per e-mail |
+| `avviso.php`, `assets/avvisi.js` | Gli avvisi di guasti e manutenzioni accesi nel pannello: la barra in cima alle pagine e «Stato dei servizi» in Assistenza |
 | `strumenti/aggiorna-menu.py` | Copia menù e piede della home in tutte le altre pagine |
 | `strumenti/aggiorna-google.py` | Scrive in ogni pagina indirizzo ufficiale, anteprime per le condivisioni e percorso per Google, partendo da titolo e descrizione |
 | `strumenti/prepara-ftp.py` | Prepara i file da caricare via FTP (`pacchetto/` e `pacchetto.zip`, esclusi da git) |

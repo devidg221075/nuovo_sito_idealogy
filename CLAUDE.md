@@ -70,16 +70,17 @@ Se i testi cambiano si aggiorna la data in fondo. «Accetta tutti» vale solo pe
 
 ## Pannello (back office, `pannello/`)
 
-Serve solo a chi lavora in Idealogy: richieste ricevute e risposte, statistiche, prezzi, impianti Wi-Fi, risposte pronte, impostazioni.
+Serve solo a chi lavora in Idealogy: richieste ricevute e risposte, statistiche, prezzi, impianti Wi-Fi, risposte pronte, avvisi sul sito, impostazioni.
 
 - **Dati separati dal sito**: stanno in un database MySQL. Le chiavi per aprirlo le scrive il pannello stesso in `lib/dati.php` alla prima apertura. Quel file **non va mai su GitHub né nello zip**: caricare un sito nuovo non tocca né le richieste né gli accessi.
-- **Senza database il sito funziona lo stesso**: i moduli mandano le email come sempre, le visite non si contano, i prezzi restano «su richiesta». Ogni modifica a `invia.php`, `conta.php` e `prezzi.php` va provata anche con il database spento e senza `lib/dati.php`.
+- **Senza database il sito funziona lo stesso**: i moduli mandano le email come sempre, le visite non si contano, i prezzi restano «su richiesta». Ogni modifica a `invia.php`, `conta.php`, `prezzi.php` e `avviso.php` va provata anche con il database spento e senza `lib/dati.php`.
 - **I dati dei clienti non escono dal pannello**: mai in file, commit, esempi o foto. Per le prove si usano nomi inventati.
 - **Dove stanno le cose**: pagina unica `pannello/index.html`; `pannello.js` (ingresso e navigazione), `viste.js` (le pagine), `grafici.js` (disegni e numeri), `wifi.js` (la barra «Salva nel pannello» in `wifi-aziendale/?pannello=numero`). Dal server risponde solo `pannello/api.php`; il lavoro sta in `lib/pannello/`, un file per argomento.
 - **Accessi**: ognuno ha il suo, con password e codice sul telefono. I ruoli sono amministratore e collaboratore: quello che un collaboratore non può fare si controlla **sul server**, in `api.php`, non solo nascondendo il pulsante.
 - **Tempi**: cinque giorni lavorativi, senza festivi e senza le chiusure scritte in Impostazioni. Il promemoria parte quando mancano 2 giorni, l'ultimo giorno e ogni giorno lavorativo se è scaduta.
 - **Statistiche**: senza cookie, solo totali del giorno (`lib/pannello/conteggi.php`). Non si aggiunge niente che permetta di riconoscere una persona. Se si conta una cosa nuova, prima si aggiorna `privacy/`.
 - **Prezzi**: si scrivono solo nel pannello e il sito li legge da `prezzi.php`. Nelle pagine il posto è segnato con `data-prezzo`, il testo di partenza resta «su richiesta».
+- **Avvisi sul sito** (guasti, manutenzioni, comunicazioni): si accendono solo dal pannello, voce «Avvisi», e li può accendere anche un collaboratore. Regole e orari in `lib/pannello/avvisi.php`; il sito li legge da `avviso.php` e li mostra con `assets/avvisi.js`: barra in cima a ogni pagina e «Stato dei servizi» in `assistenza/#stato`. Se il pannello non risponde non compare niente, **nemmeno «nessun guasto»**: non si dice una cosa che non si sa. I testi si scrivono sempre come testo, mai come HTML, e il nome di chi scrive non esce dal pannello.
 - **Tabelle nuove o cambiate**: si alza `VERSIONE_TABELLE` in `lib/pannello/base.php` e si scrive il passaggio dalla versione vecchia. Mai cancellare colonne con dati dentro.
 - Il codice PHP resta compatibile con **PHP 7.4**.
 

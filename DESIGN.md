@@ -208,7 +208,7 @@ Pochi colori, sempre gli stessi. Ogni colore ha un nome (variabile CSS in `asset
 
 ### Stati
 - **Verde ok** (`--ok` `#22A559`), **testo verde** (`--ok-ink` `#165A2E`), **fondo verde** (`--ok-soft` `#DDF3E4`): «attivo», «online», conferme.
-- **Rosso obbligatorio** (`--req` `#B42318`): asterisco dei campi obbligatori ed errori.
+- **Rosso obbligatorio** (`--req` `#B42318`): asterisco dei campi obbligatori, errori e barra dei guasti in corso.
 
 **Regola dei due colori.** In ogni schermata il blu notte e il giallo sono i protagonisti; il blu vivo resta un dettaglio.
 **Regola del giallo che chiama.** Il giallo pieno serve solo per l'azione principale (Chiama, Scrivi, Verifica) e per le fasce di invito: mai per grandi blocchi di testo.
@@ -313,6 +313,9 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Colori:** armadi blu, giallo per i punti da toccare e per la fibra, rosso solo per il guasto simulato, verde per quello che è ripartito.
 - **Testi:** in basso resta scritto «Ricostruzione illustrativa».
 
+### Cambio di operatore (Wiki)
+- **Scena:** due telefoni su due pedane, grigio il vecchio e bianco con il bordo giallo il nuovo. Sulla fattura si accende il codice, poi le quattro cifre dello 0575 saltano una alla volta sul telefono nuovo, che squilla. Giro di 11 secondi.
+
 ### Il viaggio di una chiamata (Centralino in cloud)
 - **Dove:** `centralino-cloud/`, sezione «Il viaggio di una chiamata.». La scena resta ferma sullo schermo e lo scorrimento fa avanzare la telefonata: cliente, risponditore, coda, collega, report. Tornando indietro torna indietro anche la chiamata.
 - **Testi:** a sinistra le cinque tappe, grande solo quella in corso; sul telefono la tappa in corso sta in basso. Una riga gialla in fondo dice a che punto sei. «Salta il viaggio» porta alla sezione dopo.
@@ -355,6 +358,12 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Grafici:** barre di un colore solo, ridisegnate alla larghezza vera. Il numero del giorno compare con mouse, dito o frecce della tastiera.
 - **Ingresso:** scena 3D dello scudo a sinistra, modulo a destra. Dentro il pannello niente 3D: si deve aprire subito.
 - **Barra in «Wi-Fi aziendale»:** pillola blu notte in basso con il nome del cliente e «Salva nel pannello». La vede solo chi arriva dal pannello.
+
+### Avvisi di guasti e manutenzioni
+- **Dove:** una barra sopra quella gialla dei contatti, in tutte le pagine, e le schede «Stato dei servizi» in `assistenza/#stato`. Stili `.avviso` e `.stato-…` in `assets/sito.css`, testi e disegni in `assets/avvisi.js`, usato anche per l'anteprima nel pannello.
+- **Colori:** rosso `--req` guasto in corso, blu `--link` manutenzione, blu notte `--navy-2` comunicazione, verde `--ok-ink` risolto. Testo sempre bianco. Il colore non basta mai da solo: c'è sempre il disegno e la parola («Guasto in corso»).
+- **Una barra sola:** mostra l'avviso più importante; se ce ne sono altri il rimando dice quanti sono. Non lampeggia e non si muove.
+- **Testi:** cosa succede, da quando e, se si sa, entro quando si risolve. Niente scuse lunghe e niente orari inventati.
 
 ### Menù e piede
 - Barra gialla dei contatti in alto, poi menù blu notte con logo, voci a pillola e pulsante giallo «Scrivici».
