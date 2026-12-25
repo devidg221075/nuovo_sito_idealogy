@@ -10,8 +10,8 @@ require_once __DIR__ . '/PHPMailer/Exception.php';
 require_once __DIR__ . '/PHPMailer/PHPMailer.php';
 require_once __DIR__ . '/PHPMailer/SMTP.php';
 
-// Dati della società in fondo alle email ai clienti (art. 2250 del codice civile): uguali al piede del sito
-const DATI_SOCIETA = 'P.IVA 02074470515 · REA AR-159828 · Capitale sociale 10.000 euro interamente versato';
+// Dati della società in fondo alle email ai clienti (art. 2250 del codice civile): gli stessi del piede del sito (i.v. = interamente versato)
+const DATI_SOCIETA = 'P.IVA 02074470515 · REA AR-159828 · Capitale sociale 10.000 euro i.v.';
 
 const FONT_EMAIL = "font-family:Poppins,'Segoe UI',Helvetica,Arial,sans-serif";
 const TEMPO_RISPOSTA = 'entro 5 giorni lavorativi';
