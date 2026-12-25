@@ -313,9 +313,10 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Colori:** giallo per il cliente e per la chiamata che si muove, verde per chi è libero, rosso per chi è occupato e per la chiamata da richiamare.
 - **Senza 3D o con movimento ridotto:** le cinque tappe scritte, una accanto all'altra sul computer.
 
-### Costruiscilo in 3D (pagina unica, Aziende, Studi, Negozi)
+### Costruiscilo in 3D (pagina unica, Aziende, Studi, Negozi, Privati e condomini)
 - Sezione `.uf` su blu notte: a sinistra le scelte (404px), a destra la stanza `.uf-palco`, che resta ferma mentre si scorre. Sotto i 1060px la stanza sta in alto, ferma, alta il 44% dello schermo.
 - Bottoni tondi da 44px per più e meno, interruttori `.uf-int` gialli quando sono accesi, riga scelta con fondo `--navy-2`. In fondo «Mandaci…» giallo e «Condividi» con il solo bordo.
+- Il condominio è aperto sul davanti come una casa di bambola: finestre e stanze spente sono blu, con la fibra si accendono calde una dopo l'altra. La fibra è gialla, la chiamata del citofono verde.
 - La richiesta `.uf-richiesta` compare al tocco: foto 8:5 con angoli 22px, riepilogo e modulo bianco con angoli 28px.
 - Senza 3D restano scelte, riepilogo e modulo in una colonna sola.
 

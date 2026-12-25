@@ -1,5 +1,5 @@
 /* Costruiscilo in 3D: a sinistra le scelte, a destra la stanza che si riempie. Sul telefono la stanza resta ferma in alto mentre si sceglie.
-   Lo usano questa pagina, studi-professionali, negozi-retail e aziende. */
+   Lo usano questa pagina, studi-professionali, negozi-retail, aziende e privati-condomini. */
 .uf{background:var(--navy);color:#fff}
 .uf-in{display:grid;grid-template-columns:minmax(0,404px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;max-width:1480px;margin:0 auto;padding:40px 24px 56px max(24px,calc((100vw - 1480px) / 2 + 24px))}
 .uf-testi{grid-column:1;grid-row:1}
@@ -15,6 +15,7 @@
 .uf-tre canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .uf-tre canvas.gira{cursor:grabbing}
 .uf-tre.accesa{-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 86%,transparent),linear-gradient(transparent,#000 13%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 15%,#000 86%,transparent),linear-gradient(transparent,#000 13%,#000 88%,transparent);mask-composite:intersect}
+.uf-tre[data-stanza=condominio].accesa{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 13%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 13%,#000 88%,transparent)}
 .uf-conto{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);padding:9px 20px;border:1px solid var(--navy-edge);border-radius:var(--pill);background:var(--navy-2);font-size:15px;font-weight:600;white-space:nowrap}
 .uf-nota{position:absolute;left:0;right:0;bottom:12px;font-size:13px;color:var(--on-dark-2);text-align:center}
 
@@ -22,7 +23,7 @@
 .uf-scelte{grid-column:1;grid-row:2;display:grid;gap:26px;align-content:start;margin-top:28px}
 .uf-scelte fieldset{min-width:0;margin:0;padding:0;border:0}
 .uf-scelte legend{padding:0;margin-bottom:10px;font-size:17px;font-weight:700}
-.uf-esempi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.uf-esempi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .uf-esempi button{min-height:46px;padding:0 8px;border:1.5px solid var(--navy-edge);border-radius:var(--pill);background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .uf-esempi button:hover{border-color:var(--sun);color:var(--sun)}
 .uf-esempi button[aria-pressed=true]{border-color:var(--sun);background:var(--sun);color:var(--navy)}
@@ -78,8 +79,8 @@ input:focus-visible+.uf-int{outline:3px solid var(--sun);outline-offset:3px}
 .ri-form .f-tel{flex:1 1 150px}
 .uf-richiesta .sent{margin-top:0;outline:0}
 
-/* Sotto, solo nella pagina unica: i tre punti di partenza */
-.uf-tre-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+/* Sotto, solo nella pagina unica: i quattro punti di partenza */
+.uf-tre-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
 .uf-c{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--navy);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .uf-c:hover{color:#fff;transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,17,48,.22)}
 .uf-c img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
@@ -91,7 +92,7 @@ input:focus-visible+.uf-int{outline:3px solid var(--sun);outline-offset:3px}
   .uf-in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:28px 16px 40px;column-gap:0}
   .uf-testi,.uf-scelte{grid-column:1;grid-row:auto}
   .uf-palco{top:0;grid-column:1;grid-row:auto;z-index:2;height:44vh;height:44svh;min-height:290px;max-height:560px;margin:10px -16px 0;background:var(--navy);box-shadow:0 14px 18px -10px var(--navy)}
-  .uf-tre.accesa{-webkit-mask:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+  .uf-tre.accesa,.uf-tre[data-stanza=condominio].accesa{-webkit-mask:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
   .uf-conto{bottom:10px;font-size:14px;padding:6px 16px}
   .uf-nota{position:absolute;inset:8px 0 auto;font-size:12px}
   .uf-scelte{margin-top:22px}

@@ -65,6 +65,7 @@ const TIPI_3D = [
     'studio' => ['Studio', 'Il tuo studio', 'altra sede', 'altre sedi', 'Studi professionali'],
     'negozio' => ['Negozio', 'Il tuo negozio', 'altro negozio', 'altri negozi', 'Negozi e retail'],
     'azienda' => ['Ufficio', 'Il tuo ufficio', 'altra sede', 'altre sedi', 'Aziende'],
+    'condominio' => ['Condominio', 'Il tuo condominio', '', '', 'Privati e condomini'],
 ];
 const SERVIZI_3D = [
     'centralino' => 'Centralino in cloud',
@@ -74,6 +75,12 @@ const SERVIZI_3D = [
     'casa' => 'Lavoro da casa',
     'cassa' => 'Cassa e POS',
     'wifi' => 'Wi-Fi per i clienti',
+];
+const SERVIZI_CONDOMINIO = [
+    'fibra' => 'Fibra negli appartamenti',
+    'voce' => 'Telefono di casa',
+    'citofono' => 'Citofonia',
+    'comuni' => 'Wi-Fi nelle parti comuni',
 ];
 
 function vuole_json(): bool
@@ -118,30 +125,58 @@ function riga(string $chiave, int $max): string
 }
 
 // Costruiscilo in 3D: legge il codice di quello che è stato costruito, per esempio «negozio-2-1-1-backup.cassa.wifi»
-// (tipo, persone, telefoni, altre sedi, servizi). È lo stesso che scrive costruisci-in-3d/costruisci.js. Se non torna: null.
+// (tipo, persone, telefoni, altre sedi, servizi) o «condominio-12-2-4-fibra.citofono» (tipo, appartamenti, scale, telecamere, servizi).
+// È lo stesso che scrive costruisci-in-3d/costruisci.js. Se non torna: null. In «righe» c'è quello che va nella tabella dell'email.
 function leggi_3d(string $codice): ?array
 {
-    if (!preg_match('/^(studio|negozio|azienda)-(\d{1,2})-(\d{1,2})-(\d)(?:-([a-z.]{1,60}))?$/D', $codice, $m)) {
+    if (!preg_match('/^(studio|negozio|azienda|condominio)-(\d{1,2})-(\d{1,2})-(\d)(?:-([a-z.]{1,60}))?$/D', $codice, $m)) {
         return null;
+    }
+    $condominio = $m[1] === 'condominio';
+    $elenco = $condominio ? SERVIZI_CONDOMINIO : SERVIZI_3D;
+    $scelti = array_values(array_intersect(array_keys($elenco), explode('.', $m[5] ?? '')));
+    list($nome, $tuo, $una, $piu, $interesse) = TIPI_3D[$m[1]];
+    $link = function (array $numeri) use ($m, &$scelti): string {
+        return 'https://www.idealogy.it/costruisci-in-3d/?ufficio=' . implode('-', array_filter(array_merge([$m[1]], $numeri, [implode('.', $scelti)]), function ($x) { return $x !== ''; }));
+    };
+    if ($condominio) {
+        $case = min(31, max(2, (int) $m[2]));
+        $scale = min(4, intdiv($case, 2), max(1, (int) $m[3]));
+        $telecamere = min(8, (int) $m[4]);
+        $servizi = array_values(array_intersect_key($elenco, array_flip($scelti)));
+        return [
+            'nome' => $nome, 'tuo' => $tuo, 'interesse' => $interesse,
+            'quanti' => ($case > 30 ? 'più di 30' : $case) . ' appartamenti', 'altre' => $scale > 3 ? '4 o più scale' : ($scale === 1 ? '1 scala' : "$scale scale"),
+            'servizi' => $telecamere ? array_merge(['Videosorveglianza'], $servizi) : $servizi,
+            'righe' => [
+                'Scale' => $scale > 3 ? '4 o più' : (string) $scale,
+                'Telecamere' => $telecamere > 7 ? '8 o più' : ($telecamere ? (string) $telecamere : 'Nessuna'),
+                'Ha scelto' => implode("\n", $servizi) ?: ($telecamere ? 'Solo la videosorveglianza' : 'Niente: da capire insieme'),
+                'Non ha scelto' => implode(', ', array_diff_key($elenco, array_flip($scelti))),
+            ],
+            'link' => $link([$case, $scale, $telecamere]),
+        ];
     }
     $persone = min(31, max(1, (int) $m[2]));
     $telefoni = min((int) $m[3], $persone, 30);
     $sedi = min(6, (int) $m[4]);
-    $scelti = array_values(array_intersect(array_keys(SERVIZI_3D), explode('.', $m[5] ?? '')));
     if (array_intersect(['ia', 'casa'], $scelti) && !in_array('centralino', $scelti, true)) {
         array_unshift($scelti, 'centralino');
     }
-    list($nome, $tuo, $una, $piu, $interesse) = TIPI_3D[$m[1]];
     $quanti = $persone > 30 ? 'più di 30 persone' : $persone . ($persone === 1 ? ' persona' : ' persone');
     $altre = $sedi > 5 ? "6 o più $piu" : ($sedi === 1 ? "1 $una" : "$sedi $piu");
+    $servizi = array_map(function ($k) { return SERVIZI_3D[$k]; }, $scelti);
     return [
-        'nome' => $nome, 'tuo' => $tuo, 'interesse' => $interesse, 'quanti' => $quanti, 'altre' => $sedi ? $altre : '',
-        'telefoni' => $telefoni ? $telefoni . ' da tavolo' . (in_array('centralino', $scelti, true) && $persone > $telefoni ? ($persone - $telefoni === 1 ? ", l'altra persona usa le app" : ', gli altri usano le app') : '') : (in_array('centralino', $scelti, true) ? 'Nessuno da tavolo, si usano le app' : 'Nessuno'),
-        'servizi' => array_map(function ($k) { return SERVIZI_3D[$k]; }, $scelti),
-        'non' => array_values(array_diff_key(SERVIZI_3D, array_flip($scelti))),
-        // Gli stessi profili della pagina Connettività in fibra
-        'profilo' => $sedi ? 'SU PROGETTO' : ($persone <= 15 ? 'BASIC' : ($persone <= 30 ? 'PROFESSIONAL' : 'PREMIUM')),
-        'link' => 'https://www.idealogy.it/costruisci-in-3d/?ufficio=' . implode('-', array_filter([$m[1], $persone, $telefoni, $sedi, implode('.', $scelti)], function ($x) { return $x !== ''; })),
+        'nome' => $nome, 'tuo' => $tuo, 'interesse' => $interesse, 'quanti' => $quanti, 'altre' => $sedi ? $altre : '', 'servizi' => $servizi,
+        'righe' => [
+            'Telefoni' => $telefoni ? $telefoni . ' da tavolo' . (in_array('centralino', $scelti, true) && $persone > $telefoni ? ($persone - $telefoni === 1 ? ", l'altra persona usa le app" : ', gli altri usano le app') : '') : (in_array('centralino', $scelti, true) ? 'Nessuno da tavolo, si usano le app' : 'Nessuno'),
+            'Da collegare' => $sedi ? $altre : '',
+            'Ha scelto' => implode("\n", $servizi) ?: 'Solo la linea',
+            'Non ha scelto' => implode(', ', array_diff_key(SERVIZI_3D, array_flip($scelti))),
+            // Gli stessi profili della pagina Connettività in fibra
+            'Profilo linea' => ($sedi ? 'SU PROGETTO' : ($persone <= 15 ? 'BASIC' : ($persone <= 30 ? 'PROFESSIONAL' : 'PREMIUM'))) . ', da confermare con la copertura',
+        ],
+        'link' => $link([$persone, $telefoni, $sedi]),
     ];
 }
 
@@ -370,17 +405,13 @@ if ($verifica) {
     $dati['Quanto è grave'] = $urgenza;
 } elseif ($in3d) {
     $dati['In 3D'] = [$in3d['nome'] . ': ' . $in3d['quanti'], $in3d['link'], 'Aprilo e giralo in 3D'];
-    $dati['Telefoni'] = $in3d['telefoni'];
-    $dati['Da collegare'] = $in3d['altre'];
-    $dati['Ha scelto'] = implode("\n", $in3d['servizi']) ?: 'Solo la linea';
-    $dati['Non ha scelto'] = implode(', ', $in3d['non']);
-    $dati['Profilo linea'] = $in3d['profilo'] . ', da confermare con la copertura';
+    $dati += $in3d['righe'];
     $dati['Comune'] = $comune;
 } else {
     $dati['Argomento'] = $argomento;
     $dati['Interessa'] = $interesse;
 }
-$dati['Azienda'] = $azienda;
+$dati[$in3d && $in3d['nome'] === 'Condominio' ? 'Nome del condominio' : 'Azienda'] = $azienda;
 $dati['Telefono'] = $telefono !== '' ? [$telefono, 'tel:' . preg_replace('/(?!^\+)[^0-9]/', '', $telefono), ''] : '';
 $dati['Email'] = $email !== '' ? [$email, 'mailto:' . $email, ''] : '';
 
