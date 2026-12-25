@@ -7,7 +7,7 @@
     ['Telefonia', [['Chiamate chiare,'], ['numeri tuoi.', 'cielo']], 'Linee VoIP in HD con i numeri che hai già, anche da ISDN. Flat o a consumo, come preferisci.', 'Scopri la telefonia VoIP', 'Chiedi un preventivo'],
     ['Centralino', [['Il centralino'], ['che vive'], ['nel cloud.', 'sole']], 'Chiamate, chat e collaborazione in un’unica piattaforma, su qualsiasi dispositivo.', 'Scopri Idealogy PBX', 'Richiedi una demo'],
     ['Intelligenza artificiale', [['Dalla voce'], ['al significato.', 'cielo']], 'Idealogylogòs ascolta, risponde a ogni ora e passa la chiamata al collega giusto con un riassunto.', 'Scopri Idealogylogòs', 'Prenota una demo'],
-    ['Datacenter', [['Server al sicuro,'], ['in Italia.', 'sole']], 'Server virtuali, backup con ripartenza in caso di guasto e housing nel datacenter Idealogy.', 'Scopri il datacenter', 'Chiedi un preventivo']
+    ['Datacenter', [['Server al sicuro,'], ['in Italia.', 'sole']], 'Server virtuali, backup con ripartenza in caso di guasto e housing in un datacenter in Italia.', 'Scopri il datacenter', 'Chiedi un preventivo']
   ];
   $('#servizi').innerHTML = SERVIZI.map((s, i) => `<div class="serv" data-i="${i + 1}"><h2 class="titolo">${s[1].map(r => `<span class="riga ${r[1] || ''}"><span>${r[0]}</span></span>`).join('')}</h2><p class="guida">${s[2]}</p><div class="azioni"><a href="#" class="btn btn-sun">${s[3]}</a><a href="#" class="btn btn-ghost">${s[4]}</a></div></div>`).join('') + `<nav class="indice" aria-label="Servizi">${SERVIZI.map((s, i) => `<button type="button" data-serv="${i + 1}" aria-label="${s[0]}">${s[0]}</button>`).join('')}</nav>`;
 

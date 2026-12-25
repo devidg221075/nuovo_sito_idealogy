@@ -395,6 +395,13 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .sec-sub{margin:14px 0 0;color:var(--ink-2);font-size:17px;max-width:640px}
 .prof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
 .prof{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+/* Bollini AGCOM (delibere 292/18 e 207/26): verde = fibra fino in sede, giallo = misto fibra-rame. Scritta bianca e colori sono fissati dalla regola */
+.boll{float:right;display:flex;flex-direction:column;align-items:center;justify-content:center;width:76px;height:76px;margin:-8px -8px 8px 12px;border-radius:50%;color:#fff;text-align:center;line-height:1.05}
+.boll b{font-size:25px;font-weight:700}
+.boll i{white-space:nowrap;margin-top:2px;font-size:10px;font-style:normal;font-weight:700}
+.boll~dl{clear:right}
+.boll-f{background:#00A64F}
+.boll-fr{background:#FFA300}
 .prof-k{font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--link)}
 .prof h3{margin:6px 0 12px;font-size:22px}
 .prof-d{color:var(--ink-2);font-size:15px}

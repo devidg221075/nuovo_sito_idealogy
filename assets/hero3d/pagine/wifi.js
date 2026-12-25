@@ -50,7 +50,7 @@ HERO.scene.wifi = gl => {
     const apparato = () => { const g = gruppo(cil(.50, .13, CH, { sm: .055, r: .25 }), cil(.30, .02, '#DDE4FF', { sm: .008, r: .3 }).metti(0, -.066, 0), cil(.17, .03, C.blu, { sm: .01, e: 1.8 }).metti(0, .066, 0), cil(.022, 1.1, '#C6CEEC', { sm: .01, m: .4 }).metti(0, .60, 0)); return g; };
     const soffitto = gruppo(); casa.mette(soffitto); const dischi = lista(soffitto, apparato), stampo = o.toro(1, .012, C.sole, { e: 1.3, op: .9 }); stampo.senzaOmbra = true; stampo.ruota(PI / 2, 0, 0);
     const cerchi = lista(soffitto, () => o.copia(stampo)), fili = lista(soffitto, () => { const g = gruppo(); g.v = cavo(C.sole, .045); g.o = cavo(C.sole, .045); g.mette(g.v, g.o); return g; });
-    const nomi = { lite: o.nome('U7 Lite', { fondo: '#080D2A', c: '#fff' }), lr: o.nome('U7 Long Range', { fondo: '#080D2A', c: '#fff' }), fuori: o.nome('U7 Outdoor', { fondo: '#080D2A', c: '#fff' }) }; for (const k in nomi) { nomi[k].e = .3; nomi[k].ru = 1; nomi[k].senzaOmbra = true; }
+    const nomi = { lite: o.nome('Wi-Fi 7', { fondo: '#080D2A', c: '#fff' }), lr: o.nome('Wi-Fi 7 potenziato', { fondo: '#080D2A', c: '#fff' }), fuori: o.nome('Wi-Fi 7 da esterni', { fondo: '#080D2A', c: '#fff' }) }; for (const k in nomi) { nomi[k].e = .3; nomi[k].ru = 1; nomi[k].senzaOmbra = true; }
     const cartelli = { lite: lista(casa, () => o.copia(nomi.lite)), lr: lista(casa, () => o.copia(nomi.lr)) }, cartello = nomi.fuori; casa.mette(cartello);
 
     /* ---------- All'aperto ---------- */

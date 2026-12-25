@@ -10,13 +10,13 @@ Sito pubblico di Idealogy (idealogy.it).
 | `contatti/index.html` | Pagina Contatti |
 | `connettivita-fibra/index.html` | Servizio Connettività in fibra: tecnologie (FTTH, FTTC, FTTO, GBE) con tabella di confronto, sempre inclusi, profili, come si parte |
 | `datacenter-cloud/index.html` | Servizio Datacenter e cloud: server virtuali, backup e disaster recovery, housing, il datacenter, per chi è, fibra, come si parte, domande frequenti |
-| `siti-web-domini-email/index.html` | Servizio Web, domini ed email: servizi, nel dettaglio, datacenter Idealogy, come lavoriamo, domande frequenti |
+| `siti-web-domini-email/index.html` | Servizio Web, domini ed email: servizi, nel dettaglio, dove stanno sito e posta, come lavoriamo, domande frequenti |
 | `intelligenza-artificiale/index.html` | Servizio Intelligenza artificiale (Idealogylogòs): funzioni, conversazione di esempio, per chi è, funziona con il centralino, come si parte, domande frequenti |
 | `centralino-cloud/index.html` | Servizio Centralino in cloud (Idealogy PBX): funzioni, viaggio di una chiamata, perché nel cloud, integrazioni, come si parte, domande frequenti |
 | `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |
 | `aziende/`, `studi-professionali/`, `negozi-retail/`, `privati-condomini/` | Pagine «Soluzioni» (per chi lavoriamo): esigenze, soluzioni con link ai servizi, come si parte. Si generano tutte e quattro con `strumenti/genera-soluzioni.py` (testi e illustrazioni sono lì dentro), poi si lancia `aggiorna-menu.py` |
 | `chi-siamo/index.html` | Chi siamo: chi è Idealogy, la nostra mission, i nostri valori, cosa facciamo e il nostro ruolo (testi dal sito attuale, sistemati) |
-| `arezzo/index.html` | Arezzo e provincia: le cinque vallate in 3D con i loro comuni, i servizi, la sede, domande frequenti. Comuni e disegno li scrive `strumenti/aggiorna-arezzo.py` |
+| `arezzo/index.html` | Da Arezzo a tutta Italia: l'Italia in 3D con le linee che partono da Arezzo, come lavoriamo, i servizi, le cinque vallate con i loro comuni, la sede, domande frequenti. Comuni e disegni li scrive `strumenti/aggiorna-arezzo.py` |
 | `diventa-partner/index.html` | Diventa partner: per chi è, cosa offriamo, come funziona, modulo di candidatura (link nel piede) |
 | `non-trovata/index.html` | Pagina «non trovata» (404): `prepara-ftp.py` la trasforma in `404.html` e il `.htaccess` la mostra per ogni indirizzo inesistente |
 | `privacy/index.html`, `cookie/index.html` | Informativa privacy e cookie policy (link nel piede e nei moduli) |
@@ -40,7 +40,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `strumenti/aggiorna-google.py` | Scrive in ogni pagina indirizzo ufficiale, anteprime per le condivisioni e percorso per Google, partendo da titolo e descrizione |
 | `strumenti/prepara-ftp.py` | Prepara i file da caricare via FTP (`pacchetto/` e `pacchetto.zip`, esclusi da git) |
 | `strumenti/mappa-italia.py` | Ridisegna la mappa d'Italia di «Verifica copertura» (110 province e tutti i comuni, in `verifica-copertura/province/`) dai confini Istat. Una volta l'anno, quando l'Istat li aggiorna; poi `aggiorna-mappa.py` e `aggiorna-arezzo.py` |
-| `strumenti/aggiorna-arezzo.py` | Scrive nella pagina «Arezzo e provincia» le vallate, i comuni e il disegno, dai dati della mappa |
+| `strumenti/aggiorna-arezzo.py` | Scrive nella pagina «Da Arezzo a tutta Italia» l'Italia, la provincia, le vallate e i comuni, dai dati della mappa |
 | `DESIGN.md` | Stile del sito: colori, caratteri, forme, ombre, movimento, componenti e differenze note (non va online) |
 | `design/tavola-grafica.html`, `.png` | Tavola grafica: tutto lo stile a colpo d'occhio, con il CSS vero del sito (non va online) |
 

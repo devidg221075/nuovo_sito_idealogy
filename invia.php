@@ -45,7 +45,7 @@ const INTERESSI = [
     'wifi-aziendale' => 'Wi-Fi aziendale',
     'wifi-clienti' => 'Wi-Fi per i clienti',
     'wifi-condominio' => 'Wi-Fi nelle parti comuni',
-    'arezzo' => 'Arezzo e provincia',
+    'arezzo' => 'Da Arezzo a tutta Italia',
 ];
 // Campi in più del modulo Assistenza: si accettano solo questi valori.
 const SERVIZI = [
@@ -60,9 +60,9 @@ const SERVIZI = [
 const URGENZE = ['Non funziona niente', 'Funziona male', 'È una domanda'];
 // Campi in più del modulo Verifica copertura.
 const POSTAZIONI = ['Fino a 5', 'Da 6 a 15', 'Da 16 a 30', 'Più di 30', 'Non so'];
-const LINEE = ['Nessuna linea', 'ADSL', 'Fibra FTTC', 'Fibra FTTH', 'Radio o FWA', 'Non so'];
+const LINEE = ['Nessuna linea', 'ADSL', 'FTTC (misto fibra-rame)', 'Fibra FTTH', 'Radio o FWA', 'Non so'];
 // Campi in più del modulo Diventa partner.
-const TIPI_PARTNER = ['Installatore o elettricista', 'System integrator o informatico', 'Agente o segnalatore', 'Operatore (wholesale)', 'Altro'];
+const TIPI_PARTNER = ['Impiantista o elettricista', 'Sistemista o assistenza informatica', 'Negozio di informatica o telefonia', 'Software house o agenzia web', 'Studio tecnico, consulente o amministratore', 'Agente o segnalatore', 'Altro mestiere'];
 // Costruiscilo in 3D: tipo => nome, come si chiama nella conferma, cosa si collega (uno, più di uno), interesse dell'elenco qui sopra.
 const TIPI_3D = [
     'studio' => ['Studio', 'Il tuo studio', 'altra sede', 'altre sedi', 'Studi professionali'],
@@ -231,11 +231,11 @@ function leggi_wifi(string $codice, string $stima): ?array
     $persone = $numero($j['g'] ?? 1, 1, 300);
     $fuori = $numero($j['f'] ?? 0, 0, 3000);
     $tipo = $nome(TIPI_WIFI, $j['y'] ?? '') ?: 'Altra attività';
-    // La stima la fa la pagina: dentro da-a, quanti Lite, quanti Long Range, quanti fuori
+    // La stima la fa la pagina: dentro da-a, quanti da interni, quanti potenziati, quanti fuori. I modelli li legge solo Idealogy
     $apparati = '';
     if (preg_match('/^(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d)$/D', $stima, $m)) {
-        $modelli = array_filter([(int) $m[3] ? (int) $m[3] . ' U7 Lite' : '', (int) $m[4] ? (int) $m[4] . ' U7 Long Range' : '']);
-        $apparati = ($aMano ? (int) $m[1] . ' dentro' : (int) $m[1] . '–' . (int) $m[2] . ' dentro') . ($modelli ? ' (' . implode(' e ', $modelli) . ')' : '') . ((int) $m[5] ? "\n" . (int) $m[5] . ' fuori (U7 Outdoor)' : '') . ($aMano ? "\nDisposti a mano da chi scrive" : '');
+        $modelli = array_filter([(int) $m[3] ? (int) $m[3] . ' ' . APPARATI_WIFI['lite'] : '', (int) $m[4] ? (int) $m[4] . ' ' . APPARATI_WIFI['lr'] : '']);
+        $apparati = ($aMano ? (int) $m[1] . ' dentro' : (int) $m[1] . '–' . (int) $m[2] . ' dentro') . ($modelli ? ' (' . implode(' e ', $modelli) . ')' : '') . ((int) $m[5] ? "\n" . (int) $m[5] . ' fuori (' . APPARATI_WIFI['fuori'] . ')' : '') . ($aMano ? "\nDisposti a mano da chi scrive" : '');
     }
     $si = function (int $n, string $no): string { return $n ? (string) $n : $no; };
     return [
@@ -293,6 +293,7 @@ function piantine_wifi(): array
 }
 
 require_once __DIR__ . '/lib/persona.php';
+require_once __DIR__ . '/lib/apparati.php';
 require_once __DIR__ . '/lib/foto-3d.php';
 
 // Fa una cosa nel pannello, se è acceso. Qualsiasi problema resta nei registri del server: chi scrive dal sito non se ne accorge.

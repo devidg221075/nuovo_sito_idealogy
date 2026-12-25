@@ -305,7 +305,8 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Come va:** si vede tutta l'Italia con le 110 province, che si alza a onda partendo da Arezzo. Si tocca la provincia (o si scrive il comune): la luce parte da Arezzo, la provincia si allarga e salgono i suoi comuni. «Tutta l'Italia» torna indietro.
 - **Colori:** sette blu, mai uguali tra due vicini, con un solco sottile in mezzo; blu più chiaro sotto il mouse; giallo solo per quello che hai scelto, per Arezzo (la sede) e per i fili di luce. Segnaposto bianco. L'altezza dei blocchi segue le montagne vere.
 - **Testi:** la mappa non promette la copertura. Porta sempre al modulo con il comune già scritto. In basso restano le fonti: confini Istat, posizione dei paesi GeoNames (CC BY 4.0).
-- **La provincia di Arezzo** (`arezzo/`): stessa grafica, una provincia sola. Ogni vallata ha il suo blu e a turno, ogni 3,4 secondi, si accende d'oro con i suoi comuni; i monumenti (Pieve, castello di Poppi) sono forme semplici, bianche e oro. Nel disegno senza 3D gli stessi colori.
+- **Da Arezzo a tutta Italia** (`arezzo/`, testata): la stessa Italia, più bassa e in cinque blu, con la provincia di Arezzo in giallo. Otto linee di luce raggiungono otto città; ogni 2,1 secondi una si accende e mostra il nome. Senza 3D lo stesso disegno, con le linee che si allungano.
+- **La provincia di Arezzo** (`arezzo/`, più in basso, in un riquadro blu notte da 24px): stessa grafica, una provincia sola. Ogni vallata ha il suo blu e a turno, ogni 3,4 secondi, si accende d'oro con i suoi comuni; i monumenti (Pieve, castello di Poppi) sono forme semplici, bianche e oro. Nel disegno senza 3D gli stessi colori.
 
 ### Datacenter da esplorare (Datacenter e cloud)
 - **Dove:** `datacenter-cloud/`. Elenco delle otto parti a sinistra, sala 3D a destra; sul telefono la sala sta sopra e sotto c'è la scheda della parte scelta con le frecce.

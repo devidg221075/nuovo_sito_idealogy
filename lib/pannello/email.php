@@ -73,8 +73,8 @@ function email_risposta(array $r, string $oggetto, string $testo, string $firma,
         $righe .= '<tr><td class="lati" style="padding:10px 40px 0"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td bgcolor="#F4F5F9" style="background:#F4F5F9;border-radius:16px;padding:18px 22px;font-size:14px;line-height:22px;color:#4A5068;overflow-wrap:anywhere;word-break:break-word">'
             . '<strong style="color:#0E1430">La tua richiesta del ' . $e($quando) . '</strong><br>' . nl2br($e(mb_substr($sua, 0, 1500)), false) . '</td></tr></table></td></tr>';
     }
-    $righe .= '<tr><td class="lati" style="padding:24px 40px 30px;font-size:13px;line-height:21px;color:#4A5068">Idealogy S.r.l., Via XXV Aprile 12, 52100 Arezzo<br>Puoi rispondere a questa email. Come usiamo i tuoi dati: <a href="https://www.idealogy.it/privacy/" style="color:#2F5BE0">informativa privacy</a></td></tr>';
-    $semplice = $testo . "\n\n$firma\nIdealogy S.r.l.\n0575 403643\n" . ($sua !== '' ? "\n---\nLa tua richiesta del $quando\n" . mb_substr($sua, 0, 1500) . "\n" : '') . "\nInformativa privacy: https://www.idealogy.it/privacy/\n";
+    $righe .= '<tr><td class="lati" style="padding:24px 40px 30px;font-size:13px;line-height:21px;color:#4A5068">Idealogy S.r.l., Via XXV Aprile 12, 52100 Arezzo<br>' . nl2br(DATI_SOCIETA, false) . '<br>Puoi rispondere a questa email. Come usiamo i tuoi dati: <a href="https://www.idealogy.it/privacy/" style="color:#2F5BE0">informativa privacy</a></td></tr>';
+    $semplice = $testo . "\n\n$firma\nIdealogy S.r.l.\n0575 403643\n" . ($sua !== '' ? "\n---\nLa tua richiesta del $quando\n" . mb_substr($sua, 0, 1500) . "\n" : '') . "\nIdealogy S.r.l., Via XXV Aprile 12, 52100 Arezzo\n" . DATI_SOCIETA . "\nInformativa privacy: https://www.idealogy.it/privacy/\n";
     $inizio = preg_split('/\n+/', $testo) ?: [''];
     return invia_email_modulo($r['email'], $oggetto, guscio_email($oggetto, mb_substr(implode(' ', $inizio), 0, 140), $righe), $semplice, DESTINATARIO, 'Idealogy', 'Idealogy', ['logo' => 'logo-email.png'], false, $allegati, $copia ? DESTINATARIO : '');
 }
