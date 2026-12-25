@@ -11,7 +11,7 @@ require_once __DIR__ . '/PHPMailer/PHPMailer.php';
 require_once __DIR__ . '/PHPMailer/SMTP.php';
 
 // Dati della società in fondo alle email ai clienti (art. 2250 del codice civile): gli stessi del piede del sito (i.v. = interamente versato)
-const DATI_SOCIETA = 'P.IVA 02074470515 · REA AR-159828 · Capitale sociale 10.000 euro i.v.';
+const DATI_SOCIETA = "P.IVA e Registro imprese di Arezzo-Siena 02074470515\nREA AR-159828 · Capitale sociale 10.000 euro i.v.";
 
 const FONT_EMAIL = "font-family:Poppins,'Segoe UI',Helvetica,Arial,sans-serif";
 const TEMPO_RISPOSTA = 'entro 5 giorni lavorativi';
@@ -105,7 +105,7 @@ function email_cliente(array $c): array
         . '<p style="margin:6px 0 18px;font-size:16px;line-height:24px">' . escape_email($c['giallo'][1])
         . ' dal lunedì al venerdì: <span style="white-space:nowrap">9:00–12:30</span> e <span style="white-space:nowrap">15:00–18:00</span>.</p>'
         . pulsante_email('tel:+390575403643', 'Chiama 0575 403643', '#0B1130', '#FFFFFF', '#0B1130') . '</td></tr>'
-        . '<tr><td class="lati" style="padding:24px 40px 30px;font-size:13px;line-height:21px;color:#4A5068"><strong style="color:#0E1430">Idealogy S.r.l.</strong><br>Via XXV Aprile 12, 52100 Arezzo<br>' . DATI_SOCIETA . '<br>'
+        . '<tr><td class="lati" style="padding:24px 40px 30px;font-size:13px;line-height:21px;color:#4A5068"><strong style="color:#0E1430">Idealogy S.r.l.</strong><br>Via XXV Aprile 12, 52100 Arezzo<br>' . nl2br(DATI_SOCIETA, false) . '<br>'
         . '<a href="mailto:info@idealogy.it" style="color:#2F5BE0">info@idealogy.it</a><br><br>Ricevi questa email perché il tuo indirizzo è stato scritto nel modulo ' . escape_email($c['modulo'])
         . ' di idealogy.it. Se la richiesta non è tua, ignorala.</td></tr>';
 
