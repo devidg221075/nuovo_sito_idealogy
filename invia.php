@@ -1,6 +1,6 @@
 <?php
 /*
- * Invio dei moduli del sito («Scrivi» della home, pagine Contatti, Assistenza, Verifica copertura e Diventa partner).
+ * Invio dei moduli del sito («Scrivi» della home, pagine Contatti, Assistenza, Verifica copertura, Diventa partner e Costruiscilo in 3D).
  * Riceve il modulo in POST e invia una notifica interna e, se presente un indirizzo email, una conferma al cliente.
  * Risponde in JSON alla pagina (fetch); senza JavaScript mostra una pagina semplice con l'esito.
  * Aperto con ?controllo dà alla pagina il gettone per il controllo «sei una persona» (vedi lib/persona.php).
@@ -60,6 +60,21 @@ const POSTAZIONI = ['Fino a 5', 'Da 6 a 15', 'Da 16 a 30', 'Più di 30', 'Non so
 const LINEE = ['Nessuna linea', 'ADSL', 'Fibra FTTC', 'Fibra FTTH', 'Radio o FWA', 'Non so'];
 // Campi in più del modulo Diventa partner.
 const TIPI_PARTNER = ['Installatore o elettricista', 'System integrator o informatico', 'Agente o segnalatore', 'Operatore (wholesale)', 'Altro'];
+// Costruiscilo in 3D: tipo => nome, come si chiama nella conferma, cosa si collega (uno, più di uno), interesse dell'elenco qui sopra.
+const TIPI_3D = [
+    'studio' => ['Studio', 'Il tuo studio', 'altra sede', 'altre sedi', 'Studi professionali'],
+    'negozio' => ['Negozio', 'Il tuo negozio', 'altro negozio', 'altri negozi', 'Negozi e retail'],
+    'azienda' => ['Ufficio', 'Il tuo ufficio', 'altra sede', 'altre sedi', 'Aziende'],
+];
+const SERVIZI_3D = [
+    'centralino' => 'Centralino in cloud',
+    'ia' => 'Idealogylogòs (IA che risponde)',
+    'backup' => 'Linea di backup',
+    'server' => 'Server e copie nel datacenter',
+    'casa' => 'Lavoro da casa',
+    'cassa' => 'Cassa e POS',
+    'wifi' => 'Wi-Fi per i clienti',
+];
 
 function vuole_json(): bool
 {
@@ -100,6 +115,55 @@ function riga(string $chiave, int $max): string
     $v = trim(campo($chiave));
     $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v) ?? '';
     return mb_substr($v, 0, $max);
+}
+
+// Costruiscilo in 3D: legge il codice di quello che è stato costruito, per esempio «negozio-2-1-1-backup.cassa.wifi»
+// (tipo, persone, telefoni, altre sedi, servizi). È lo stesso che scrive costruisci-in-3d/costruisci.js. Se non torna: null.
+function leggi_3d(string $codice): ?array
+{
+    if (!preg_match('/^(studio|negozio|azienda)-(\d{1,2})-(\d{1,2})-(\d)(?:-([a-z.]{1,60}))?$/D', $codice, $m)) {
+        return null;
+    }
+    $persone = min(31, max(1, (int) $m[2]));
+    $telefoni = min((int) $m[3], $persone, 30);
+    $sedi = min(6, (int) $m[4]);
+    $scelti = array_values(array_intersect(array_keys(SERVIZI_3D), explode('.', $m[5] ?? '')));
+    if (array_intersect(['ia', 'casa'], $scelti) && !in_array('centralino', $scelti, true)) {
+        array_unshift($scelti, 'centralino');
+    }
+    list($nome, $tuo, $una, $piu, $interesse) = TIPI_3D[$m[1]];
+    $quanti = $persone > 30 ? 'più di 30 persone' : $persone . ($persone === 1 ? ' persona' : ' persone');
+    $altre = $sedi > 5 ? "6 o più $piu" : ($sedi === 1 ? "1 $una" : "$sedi $piu");
+    return [
+        'nome' => $nome, 'tuo' => $tuo, 'interesse' => $interesse, 'quanti' => $quanti, 'altre' => $sedi ? $altre : '',
+        'telefoni' => $telefoni ? $telefoni . ' da tavolo' . (in_array('centralino', $scelti, true) && $persone > $telefoni ? ($persone - $telefoni === 1 ? ", l'altra persona usa le app" : ', gli altri usano le app') : '') : (in_array('centralino', $scelti, true) ? 'Nessuno da tavolo, si usano le app' : 'Nessuno'),
+        'servizi' => array_map(function ($k) { return SERVIZI_3D[$k]; }, $scelti),
+        'non' => array_values(array_diff_key(SERVIZI_3D, array_flip($scelti))),
+        // Gli stessi profili della pagina Connettività in fibra
+        'profilo' => $sedi ? 'SU PROGETTO' : ($persone <= 15 ? 'BASIC' : ($persone <= 30 ? 'PROFESSIONAL' : 'PREMIUM')),
+        'link' => 'https://www.idealogy.it/costruisci-in-3d/?ufficio=' . implode('-', array_filter([$m[1], $persone, $telefoni, $sedi, implode('.', $scelti)], function ($x) { return $x !== ''; })),
+    ];
+}
+
+// La foto di quello che è stato costruito, da mettere nell'email per Idealogy. La prepara la pagina ed è sempre un JPEG 960×600:
+// tutto il resto si scarta senza avvisare, la richiesta parte lo stesso. Si ridisegna da capo, così passa solo l'immagine.
+function foto_3d(): string
+{
+    $f = $_FILES['foto'] ?? null;
+    if (!is_array($f) || ($f['error'] ?? 1) !== UPLOAD_ERR_OK || !is_string($f['tmp_name'] ?? null) || !is_uploaded_file($f['tmp_name']) || filesize($f['tmp_name']) > 400000) {
+        return '';
+    }
+    $misure = @getimagesize($f['tmp_name']);
+    if (!$misure || $misure[0] !== 960 || $misure[1] !== 600 || $misure[2] !== IMAGETYPE_JPEG || !function_exists('imagecreatefromjpeg')) {
+        return '';
+    }
+    $foto = @imagecreatefromjpeg($f['tmp_name']);
+    if (!$foto) {
+        return '';
+    }
+    ob_start();
+    imagejpeg($foto, null, 84);
+    return (string) ob_get_clean();
 }
 
 require_once __DIR__ . '/lib/persona.php';
@@ -152,9 +216,14 @@ $zona = riga('zona', 80);
 $tipoPartner = riga('tipo_partner', 40);
 $verifica = $pagina === 'verifica';
 $partner = $pagina === 'partner';
+// Costruiscilo in 3D: le scelte arrivano in un codice corto
+$in3d = $pagina === 'ufficio' ? leggi_3d(riga('ufficio', 90)) : null;
 $messaggio = trim(str_replace("\r\n", "\n", campo('messaggio')));
 $messaggio = mb_substr(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', '', $messaggio) ?? '', 0, 5000);
 
+if ($pagina === 'ufficio' && !$in3d) {
+    rispondi(422, 'Non riesco a leggere le tue scelte: ricarica la pagina.');
+}
 if ($nome === '') {
     rispondi(422, 'Scrivi nome e cognome.');
 }
@@ -177,7 +246,7 @@ if ($verifica) {
     if ($partner && $azienda === '') {
         rispondi(422, "Scrivi il nome dell'azienda.");
     }
-    if (!$partner && $messaggio === '') {
+    if (!$partner && !$in3d && $messaggio === '') {
         rispondi(422, 'Scrivi il messaggio.');
     }
 }
@@ -236,7 +305,7 @@ if ($prima !== '' && ($prima === mb_strtolower($prima) || $prima === mb_strtoupp
     $prima = mb_convert_case($prima, MB_CASE_TITLE);
 }
 $luogo = trim("$cap $comune" . ($provincia !== '' ? " ($provincia)" : ''));
-$moduli = ['verifica' => 'Verifica copertura', 'contatti' => 'Contatti', 'assistenza' => 'Assistenza', 'partner' => 'Diventa partner'];
+$moduli = ['verifica' => 'Verifica copertura', 'contatti' => 'Contatti', 'assistenza' => 'Assistenza', 'partner' => 'Diventa partner', 'ufficio' => 'Costruiscilo in 3D'];
 $modulo = $moduli[$pagina] ?? 'Scrivici';
 // Pagina da cui è partita la richiesta (la finestra «Scrivici» si apre da molte pagine)
 $percorso = (string) parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH);
@@ -244,7 +313,9 @@ $percorso = preg_match('#^/[a-z0-9/_\-]{1,80}$#i', $percorso) ? ' (' . $percorso
 
 // Preventivi e informazioni: per cosa, scelto nel modulo oppure ricavato dalla pagina da cui si scrive
 $preventivo = $argomento === 'Preventivo';
-if (!$preventivo && $argomento !== 'Informazioni commerciali') {
+if ($in3d) {
+    $interesse = $in3d['interesse'];
+} elseif (!$preventivo && $argomento !== 'Informazioni commerciali') {
     $interesse = '';
 } elseif (!in_array($interesse, INTERESSI, true)) {
     $interesse = $percorso !== '' ? INTERESSI[explode('/', trim($percorso, ' (/)'))[0]] ?? '' : '';
@@ -267,6 +338,11 @@ if ($verifica) {
     $tipo = 'Nuova richiesta di assistenza';
     $frase = [$azienda_ . ($urgenza !== '' ? "$urgenza:" : 'Chiede aiuto per:'), $servizio !== '' && $servizio !== 'Non so' ? $servizio : 'servizio da capire'];
     $rispostaOggetto = 'La tua richiesta di assistenza' . ($servizio !== '' && $servizio !== 'Non so' ? ": $servizio" : '');
+} elseif ($in3d) {
+    $oggetto = "Preventivo in 3D – {$in3d['nome']}, {$in3d['quanti']} – $nome";
+    $tipo = "{$in3d['nome']} costruito in 3D sul sito";
+    $frase = [$azienda_ . 'Vuole un preventivo per:', $in3d['quanti'] . ($in3d['altre'] !== '' ? ', ' . $in3d['altre'] : '')];
+    $rispostaOggetto = $in3d['tuo'] . ' in 3D: la proposta di Idealogy';
 } elseif ($preventivo) {
     $oggetto = 'Preventivo – ' . ($interesse !== '' ? "$interesse – " : '') . $nome;
     $tipo = 'Nuova richiesta di preventivo';
@@ -292,6 +368,14 @@ if ($verifica) {
 } elseif ($assistenza) {
     $dati['Servizio'] = $servizio !== '' ? $servizio : 'Non indicato';
     $dati['Quanto è grave'] = $urgenza;
+} elseif ($in3d) {
+    $dati['In 3D'] = [$in3d['nome'] . ': ' . $in3d['quanti'], $in3d['link'], 'Aprilo e giralo in 3D'];
+    $dati['Telefoni'] = $in3d['telefoni'];
+    $dati['Da collegare'] = $in3d['altre'];
+    $dati['Ha scelto'] = implode("\n", $in3d['servizi']) ?: 'Solo la linea';
+    $dati['Non ha scelto'] = implode(', ', $in3d['non']);
+    $dati['Profilo linea'] = $in3d['profilo'] . ', da confermare con la copertura';
+    $dati['Comune'] = $comune;
 } else {
     $dati['Argomento'] = $argomento;
     $dati['Interessa'] = $interesse;
@@ -300,7 +384,9 @@ $dati['Azienda'] = $azienda;
 $dati['Telefono'] = $telefono !== '' ? [$telefono, 'tel:' . preg_replace('/(?!^\+)[^0-9]/', '', $telefono), ''] : '';
 $dati['Email'] = $email !== '' ? [$email, 'mailto:' . $email, ''] : '';
 
+$foto = $in3d ? foto_3d() : '';
 list($html, $testo) = email_interna([
+    'foto' => $foto !== '' ? [$in3d['link'], $in3d['nome'] . ' costruito in 3D'] : [],
     'oggetto' => $oggetto,
     'quando' => $giorno . ', ' . date('H:i'),
     'tipo' => $tipo,
@@ -318,7 +404,7 @@ list($html, $testo) = email_interna([
     'coda' => "Arrivata dal modulo $modulo di idealogy.it$percorso. Informativa privacy accettata il $giorno " . date('Y') . ' alle ' . date('H:i') . '.'
         . ($email !== '' ? ' Se rispondi a questa email, la risposta va direttamente a ' . ($prima !== '' ? $prima : 'chi ha scritto') . '.' : ' Non ha lasciato un indirizzo email: va richiamato per telefono.'),
 ]);
-if (!invia_email_modulo(DESTINATARIO, $oggetto, $html, $testo, $email, $nome, 'Sito Idealogy', ['logo' => 'logo-email.png'])) {
+if (!invia_email_modulo(DESTINATARIO, $oggetto, $html, $testo, $email, $nome, 'Sito Idealogy', ['logo' => 'logo-email.png'] + ($foto !== '' ? ['foto' => ['in-3d.jpg', $foto]] : []))) {
     libera_gettone($gettone);
     rispondi(500, 'Il messaggio non è partito per un problema del server.');
 }
@@ -360,6 +446,17 @@ if ($email !== '' && sotto_il_tetto('conferme', mb_strtolower($email), 2, 86400)
             'passi' => [['Candidatura ricevuta', "$quandoGrande."], ['Leggiamo la tua attività', 'Vediamo insieme quali servizi si adattano ai tuoi clienti.'], ['Ti ricontattiamo per conoscerci', 'Entro 5 giorni lavorativi, per telefono o per email.']],
             'nota' => '',
         ];
+    } elseif ($in3d) {
+        $servizi = count($in3d['servizi']);
+        $conferma = [
+            'disegno' => 'contatti',
+            'titolo' => 'ora tocca a noi.',
+            'testo' => 'Abbiamo ricevuto quello che hai costruito in 3D. Lo guardiamo e prepariamo la proposta insieme a te.',
+            'sotto_disegno' => [$in3d['tuo'], $in3d['quanti'] . ($servizi ? ", $servizi " . ($servizi === 1 ? 'servizio' : 'servizi') : '')],
+            'pulsante' => [$in3d['link'], 'Riaprilo in 3D'],
+            'passi' => [$ricevuta, ['Guardiamo cosa ti serve', 'Controlliamo le tue scelte e quale linea è giusta per te.'], ['Ti ricontattiamo', 'Entro 5 giorni lavorativi, per preparare insieme la proposta.']],
+            'nota' => 'La richiesta è gratuita e non ti impegna.',
+        ];
     } elseif ($preventivo) {
         $conferma = [
             'disegno' => 'contatti',
@@ -379,7 +476,7 @@ if ($email !== '' && sotto_il_tetto('conferme', mb_strtolower($email), 2, 86400)
             'nota' => '',
         ];
     }
-    $oggettoConferma = $verifica ? 'Stiamo verificando la copertura alla tua sede' : ($assistenza ? 'Abbiamo ricevuto la tua richiesta di assistenza' : ($partner ? 'Abbiamo ricevuto la tua candidatura' : ($preventivo ? 'Abbiamo ricevuto la tua richiesta di preventivo' : 'Abbiamo ricevuto il tuo messaggio')));
+    $oggettoConferma = $verifica ? 'Stiamo verificando la copertura alla tua sede' : ($assistenza ? 'Abbiamo ricevuto la tua richiesta di assistenza' : ($partner ? 'Abbiamo ricevuto la tua candidatura' : ($in3d ? $in3d['tuo'] . ' in 3D: richiesta ricevuta' : ($preventivo ? 'Abbiamo ricevuto la tua richiesta di preventivo' : 'Abbiamo ricevuto il tuo messaggio'))));
     list($html, $testo) = email_cliente($conferma + ['oggetto' => $oggettoConferma, 'nome' => $prima, 'giallo' => $giallo, 'modulo' => $modulo]);
     // Se la conferma non parte, la richiesta è comunque arrivata a Idealogy.
     invia_email_modulo($email, $oggettoConferma, $html, $testo, DESTINATARIO, 'Idealogy', 'Idealogy', ['logo' => 'logo-email.png', 'disegno' => 'email/' . $conferma['disegno'] . '.png'], true);

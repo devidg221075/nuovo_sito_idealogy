@@ -1,0 +1,5 @@
+/* Neve sul logo: strato sopra il logo, non si può toccare e non sposta niente */
+.neve{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fiocco{animation:fiocco linear infinite}
+@keyframes fiocco{0%{opacity:0;transform:translate(0,0)}12%{opacity:.95}55%{transform:translate(calc(var(--dx)*.9),calc(var(--dy)*.55))}90%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@media (prefers-reduced-motion:reduce){.fiocco{display:none}}

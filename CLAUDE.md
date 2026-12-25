@@ -28,7 +28,13 @@
 - **Datacenter da esplorare** (`datacenter-cloud/`): l'elenco nella pagina è l'unica fonte dei testi, la scena `assets/hero3d/pagine/esplora.js` mostra la parte scelta. Si sceglie dai punti gialli, dall'elenco o da tastiera; senza 3D resta l'elenco. La sala è una **ricostruzione illustrativa** e lo dice: niente numeri o macchine che non abbiamo.
 - **La sfera di Idealogylogòs** (`intelligenza-artificiale/`, sezione `#prova`): è una **dimostrazione con risposte già scritte**, senza intelligenza artificiale, e la pagina lo dice. Le risposte stanno in `risposte.js`: vince la prima voce che corrisponde. **Se cambia il sito si aggiornano anche quelle**: solo cose scritte nel sito, niente prezzi né promesse. Quello che scrive il visitatore resta nel suo browser.
 - **Il viaggio di una chiamata** (`centralino-cloud/`): lo scorrimento della pagina fa avanzare la telefonata in cinque tappe. La scena è `assets/hero3d/pagine/viaggio.js`, il legame con lo scorrimento `centralino-cloud/viaggio.js`. I testi delle tappe stanno solo nella pagina; senza 3D restano quelli. «Salta il viaggio» resta sempre visibile: la sezione è lunga e chi ha fretta deve poterla passare.
-- **Prove non ancora nel sito** (`design/prove-…`): «Costruisci il tuo ufficio» in 3D (`prove-ufficio`) e la parte con l'intelligenza artificiale vera di `prove-logos`. Entrano nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
+- **Costruiscilo in 3D** (`costruisci-in-3d/`, e con un tipo solo in `aziende/`, `studi-professionali/` e `negozi-retail/`, subito dopo «Cosa ti proponiamo»): si sceglie quanti si è e cosa serve, la stanza si riempie e la richiesta parte come preventivo.
+  - La sezione si modifica **solo in `costruisci-in-3d/index.html`**, tra «inizio» e «fine», poi `python3 strumenti/aggiorna-3d.py` la copia nelle altre tre. È lei la testata della pagina unica: lì non c'è un'altra scena.
+  - La scena è `assets/hero3d/pagine/ufficio.js`; scelte, parole e modulo in `costruisci-in-3d/costruisci.js`.
+  - Quello che si è costruito sta in un codice corto, `?ufficio=negozio-2-1-1-backup.cassa.wifi` (tipo, persone, telefoni, altre sedi, servizi), uguale nel link, nel modulo e nelle email. Lo leggono sia `costruisci.js` sia `invia.php` (`leggi_3d`): se cambia, cambia in tutti e due, e **i link già mandati ai clienti devono continuare ad aprirsi**.
+  - `?tipo=negozio` (studio, azienda) apre la pagina unica già su quel tipo. L'anteprima per WhatsApp è `assets/condivisione-3d.jpg`.
+  - Mai prezzi. I profili della linea sono quelli di `connettivita-fibra/` e restano «da confermare». Idealogylogòs e il lavoro da casa accendono anche il centralino.
+- **Prove non ancora nel sito** (`design/prove-…`): la neve sul logo (`prove-neve`) e la parte con l'intelligenza artificiale vera di `prove-logos`. Entrano nel sito **solo dopo l'ok di Idealogy**. La chiave dell'intelligenza artificiale sta solo sul server, in `lib/logos-chiave.php`: mai su GitHub.
 
 ## Pulsanti verso Contatti
 
@@ -41,7 +47,7 @@ Richiesta di Idealogy: **ogni volta che si aggiunge qualcosa** si controlla che 
 - raccoglie un dato nuovo, o lo manda in un'email o a qualcuno di nuovo?
 - salva qualcosa nel browser o sul server, e per quanto?
 - carica qualcosa da fuori? Se sì, solo dopo il consenso, e va nominato nel banner.
-- manda qualcosa ad Analytics? Mai nomi, email o testi scritti da chi visita.
+- manda qualcosa ad Analytics? Mai nomi, email o testi scritti da chi visita. A Google va solo la pagina: quello che sta dopo il «?» lo toglie `soloPagina` in `assets/sito.js`, tranne i codici delle campagne.
 
 Se i testi cambiano si aggiorna la data in fondo. «Accetta tutti» vale solo per gli strumenti nominati nel banner: quando si attiva Google Ads il consenso si richiede da capo (lo fa già il codice) e nelle due pagine si toglie «per ora non è attivo».
 

@@ -313,6 +313,15 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Colori:** giallo per il cliente e per la chiamata che si muove, verde per chi è libero, rosso per chi è occupato e per la chiamata da richiamare.
 - **Senza 3D o con movimento ridotto:** le cinque tappe scritte, una accanto all'altra sul computer.
 
+### Costruiscilo in 3D (pagina unica, Aziende, Studi, Negozi)
+- Sezione `.uf` su blu notte: a sinistra le scelte (404px), a destra la stanza `.uf-palco`, che resta ferma mentre si scorre. Sotto i 1060px la stanza sta in alto, ferma, alta il 44% dello schermo.
+- Bottoni tondi da 44px per più e meno, interruttori `.uf-int` gialli quando sono accesi, riga scelta con fondo `--navy-2`. In fondo «Mandaci…» giallo e «Condividi» con il solo bordo.
+- La richiesta `.uf-richiesta` compare al tocco: foto 8:5 con angoli 22px, riepilogo e modulo bianco con angoli 28px.
+- Senza 3D restano scelte, riepilogo e modulo in una colonna sola.
+
+### Lancio nella home
+- `.lancio`: riquadro blu notte con angoli 28px, testo e pulsante giallo a sinistra, foto della stanza a destra che sfuma nel fondo. Tutto il riquadro è un link.
+
 ### La sfera di Idealogylogòs (Intelligenza artificiale)
 - **Dove:** `intelligenza-artificiale/`, sezione «Fagli una domanda.». Conversazione a sinistra, sfera blu con i pallini gialli del marchio a destra; sul telefono la sfera sta sopra.
 - **Come si comporta:** ascolta mentre scrivi, i pallini girano mentre pensa, si muovono mentre risponde. Le domande pronte sono pillole blu; dopo ogni risposta ne arrivano altre tre.

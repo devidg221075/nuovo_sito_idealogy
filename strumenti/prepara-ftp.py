@@ -167,7 +167,7 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
+    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
@@ -177,9 +177,9 @@ def main():
     # Chiave per il controllo «sei una persona» dei moduli: nuova a ogni pacchetto, mai su GitHub
     (USCITA / 'lib' / 'segreto.php').write_text("<?php\nreturn '" + secrets.token_hex(32) + "';\n", encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'email', USCITA / 'assets' / 'email')
-    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'centralino-cloud', 'datacenter-cloud', 'intelligenza-artificiale')
+    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'centralino-cloud', 'datacenter-cloud', 'intelligenza-artificiale', 'costruisci-in-3d')
     for sezione in sezioni:
-        for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js')):
+        for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js', '.webp')):
             dest = USCITA / stile.relative_to(RADICE)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(stile, dest)
@@ -195,8 +195,8 @@ def main():
         html = re.sub(r'(assets/sito\.css)"', r'\1?v=' + v_css + '"', html)
         html = re.sub(r'(assets/sito\.js)"', r'\1?v=' + v_js + '"', html)
         html = re.sub(r'(assets/hero3d/(?:regia|stanza)\.js)"', r'\1?v=' + v_3d + '"', html)
-        # script di una sola pagina (es. verifica-copertura/mappa.js)
-        html = re.sub(r'<script src="([\w-]+\.js)"', lambda m: f'<script src="{m.group(1)}?v={versione(pagina.parent / m.group(1))}"', html)
+        # script di una sola pagina (es. verifica-copertura/mappa.js) o di poche (costruisci-in-3d/costruisci.js)
+        html = re.sub(r'<script src="((?:\.\./costruisci-in-3d/)?[\w-]+\.js)"', lambda m: f'<script src="{m.group(1)}?v={versione(pagina.parent / m.group(1))}"', html)
         # fogli di stile delle sezioni (Suite, Wiki…): numero di versione anche per loro, dal contenuto del file
         def css_sezione(m):
             file = (pagina.parent / m.group(1)).resolve()

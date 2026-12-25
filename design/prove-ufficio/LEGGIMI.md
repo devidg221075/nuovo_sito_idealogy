@@ -1,5 +1,7 @@
 # Costruisci il tuo ufficio (prova, dicembre 2026)
 
+**È entrata nel sito il 25 dicembre 2026**, con il negozio e lo studio veri: vedi `costruisci-in-3d/`. Qui resta la prova com'era.
+
 Un ufficio in 3D che si riempie mentre il cliente sceglie: persone, telefoni, altre sedi, centralino, intelligenza artificiale, linea di backup, server, lavoro da casa, cassa, Wi-Fi.
 Alla fine c'è la richiesta già compilata, con la foto dell'ufficio.
 

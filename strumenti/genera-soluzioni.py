@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Uso, dalla cartella del sito: python3 strumenti/genera-soluzioni.py, poi python3 strumenti/aggiorna-menu.py
+# Uso, dalla cartella del sito: python3 strumenti/genera-soluzioni.py, poi python3 strumenti/aggiorna-menu.py e python3 strumenti/aggiorna-3d.py (rimette «Costruiscilo in 3D»)
 # Genera le 4 pagine «Per chi lavoriamo» con lo stesso schema
 import pathlib, re
 R = pathlib.Path(__file__).resolve().parent.parent

@@ -180,6 +180,8 @@ document.querySelectorAll('form[data-invio]').forEach(f=>{
           return {bene:r.ok,codice:r.status,...await r.json().catch(()=>({}))};
         };
         let esito=await manda();
+        /* Bloccato senza spiegazioni: un modulo che allega una foto (Costruiscilo in 3D) può chiedere di riprovare senza */
+        if(!esito.bene&&!esito.errore&&!f.dispatchEvent(new CustomEvent('bloccato',{cancelable:true}))) esito=await manda();
         /* Pagina aperta da troppo tempo: gettone nuovo e si riprova una volta, senza disturbare */
         if(esito.rinnova){ persona.azzera(); await persona.conferma(); if(persona.fatto()) esito=await manda(); }
         if(esito.codice===403||esito.codice===409) persona.azzera();
@@ -239,6 +241,11 @@ function salvaScelta(stat,pubbl){
   try{ localStorage.setItem(CHIAVE,JSON.stringify(c)); }catch(e){}
   return c;
 }
+/* A Google va solo la pagina visitata: nell'indirizzo possono esserci via e comune scritti nella home, o quello che è stato costruito in 3D.
+   Restano soltanto i codici delle campagne, che servono a sapere da quale annuncio si arriva. */
+function soloPagina(u){
+  try{ const x=new URL(u); [...x.searchParams.keys()].forEach(k=>{ if(!/^(utm_\w+|gclid|gbraid|wbraid|gad_\w+)$/.test(k)) x.searchParams.delete(k); }); x.hash=''; return x.href; }catch(e){ return ''; }
+}
 function avviaGoogle(c){
   const usaStat=c.stat&&vero(MISURA.analytics), usaAds=c.pubbl&&vero(MISURA.ads);
   const stato={analytics_storage:usaStat?'granted':'denied',ad_storage:usaAds?'granted':'denied',ad_user_data:usaAds?'granted':'denied',ad_personalization:usaAds?'granted':'denied'};
@@ -248,6 +255,7 @@ function avviaGoogle(c){
     window.gtag=function(){ dataLayer.push(arguments); };
     gtag('consent','default',stato);
     gtag('js',new Date());
+    gtag('set',{page_location:soloPagina(location.href),page_referrer:soloPagina(document.referrer)});
     const s=document.createElement('script'); s.async=true;
     s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(usaStat?MISURA.analytics:MISURA.ads);
     document.head.appendChild(s); gtagPronto=true;
