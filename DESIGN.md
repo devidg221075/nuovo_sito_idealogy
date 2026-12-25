@@ -300,10 +300,11 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Logo a festa:** `neve.js` e `logo-festa.js` appoggiano un disegno sopra il logo senza toccarlo. Pezzi piccoli, sulle punte delle lettere, mai sopra «Communications and Cloud Computing».
 - **Movimento ridotto:** la scena resta ferma sul fotogramma finale. Senza scheda grafica restano i disegni SVG.
 
-### Mappa dei comuni (Verifica copertura e home)
+### Mappa d'Italia (Verifica copertura e home)
 - **Dove:** `verifica-copertura/`; la stessa mappa sta nella home, nella fascia «Tre passi per essere connessi», senza pannello e con i bordi sfumati. Pannello blu notte con angoli da 28px (22px sul telefono): testi e campo a sinistra, mappa a destra; sotto 1060px la mappa sta tra il campo e il risultato.
-- **Colori:** comuni in blu di toni diversi, blu più chiaro sotto il mouse, giallo solo per il comune scelto, per Arezzo (la sede) e per il filo di luce che li unisce.
-- **Testi:** la mappa non promette la copertura. Porta sempre al modulo con il comune già scritto. In basso resta la fonte dei confini (Istat, CC BY 3.0).
+- **Come va:** si vede tutta l'Italia con le 110 province, che si alza a onda partendo da Arezzo. Si tocca la provincia (o si scrive il comune): la luce parte da Arezzo, la provincia si allarga e salgono i suoi comuni. «Tutta l'Italia» torna indietro.
+- **Colori:** sette blu, mai uguali tra due vicini, con un solco sottile in mezzo; blu più chiaro sotto il mouse; giallo solo per quello che hai scelto, per Arezzo (la sede) e per i fili di luce. Segnaposto bianco. L'altezza dei blocchi segue le montagne vere.
+- **Testi:** la mappa non promette la copertura. Porta sempre al modulo con il comune già scritto. In basso restano le fonti: confini Istat, posizione dei paesi GeoNames (CC BY 4.0).
 
 ### Datacenter da esplorare (Datacenter e cloud)
 - **Dove:** `datacenter-cloud/`. Elenco delle otto parti a sinistra, sala 3D a destra; sul telefono la sala sta sopra e sotto c'è la scheda della parte scelta con le frecce.

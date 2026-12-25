@@ -37,7 +37,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `strumenti/aggiorna-menu.py` | Copia menù e piede della home in tutte le altre pagine |
 | `strumenti/aggiorna-google.py` | Scrive in ogni pagina indirizzo ufficiale, anteprime per le condivisioni e percorso per Google, partendo da titolo e descrizione |
 | `strumenti/prepara-ftp.py` | Prepara i file da caricare via FTP (`pacchetto/` e `pacchetto.zip`, esclusi da git) |
-| `strumenti/mappa-comuni.py` | Ridisegna la mappa dei comuni di «Verifica copertura» dai confini Istat (serve se cambiano i comuni o si aggiunge una provincia) |
+| `strumenti/mappa-italia.py` | Ridisegna la mappa d'Italia di «Verifica copertura» (110 province e tutti i comuni, in `verifica-copertura/province/`) dai confini Istat. Una volta l'anno, quando l'Istat li aggiorna; poi `aggiorna-mappa.py` |
 | `DESIGN.md` | Stile del sito: colori, caratteri, forme, ombre, movimento, componenti e differenze note (non va online) |
 | `design/tavola-grafica.html`, `.png` | Tavola grafica: tutto lo stile a colpo d'occhio, con il CSS vero del sito (non va online) |
 

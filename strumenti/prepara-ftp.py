@@ -187,7 +187,7 @@ def main():
     shutil.copytree(RADICE / 'assets' / 'email', USCITA / 'assets' / 'email')
     sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'centralino-cloud', 'datacenter-cloud', 'intelligenza-artificiale', 'costruisci-in-3d', 'wifi-aziendale', 'pannello')
     for sezione in sezioni:
-        for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js', '.webp')):
+        for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js', '.webp', '.json')):
             dest = USCITA / stile.relative_to(RADICE)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(stile, dest)
