@@ -62,7 +62,7 @@ const URGENZE = ['Non funziona niente', 'Funziona male', 'È una domanda'];
 const POSTAZIONI = ['Fino a 5', 'Da 6 a 15', 'Da 16 a 30', 'Più di 30', 'Non so'];
 const LINEE = ['Nessuna linea', 'ADSL', 'Fibra FTTC', 'Fibra FTTH', 'Radio o FWA', 'Non so'];
 // Campi in più del modulo Diventa partner.
-const TIPI_PARTNER = ['Installatore o elettricista', 'System integrator o informatico', 'Agente o segnalatore', 'Operatore (wholesale)', 'Altro'];
+const TIPI_PARTNER = ['Impiantista o elettricista', 'Sistemista o assistenza informatica', 'Negozio di informatica o telefonia', 'Software house o agenzia web', 'Studio tecnico, consulente o amministratore', 'Agente o segnalatore', 'Altro mestiere'];
 // Costruiscilo in 3D: tipo => nome, come si chiama nella conferma, cosa si collega (uno, più di uno), interesse dell'elenco qui sopra.
 const TIPI_3D = [
     'studio' => ['Studio', 'Il tuo studio', 'altra sede', 'altre sedi', 'Studi professionali'],

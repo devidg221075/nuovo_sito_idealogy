@@ -10,7 +10,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `contatti/index.html` | Pagina Contatti |
 | `connettivita-fibra/index.html` | Servizio Connettività in fibra: tecnologie (FTTH, FTTC, FTTO, GBE) con tabella di confronto, sempre inclusi, profili, come si parte |
 | `datacenter-cloud/index.html` | Servizio Datacenter e cloud: server virtuali, backup e disaster recovery, housing, il datacenter, per chi è, fibra, come si parte, domande frequenti |
-| `siti-web-domini-email/index.html` | Servizio Web, domini ed email: servizi, nel dettaglio, datacenter Idealogy, come lavoriamo, domande frequenti |
+| `siti-web-domini-email/index.html` | Servizio Web, domini ed email: servizi, nel dettaglio, dove stanno sito e posta, come lavoriamo, domande frequenti |
 | `intelligenza-artificiale/index.html` | Servizio Intelligenza artificiale (Idealogylogòs): funzioni, conversazione di esempio, per chi è, funziona con il centralino, come si parte, domande frequenti |
 | `centralino-cloud/index.html` | Servizio Centralino in cloud (Idealogy PBX): funzioni, viaggio di una chiamata, perché nel cloud, integrazioni, come si parte, domande frequenti |
 | `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |

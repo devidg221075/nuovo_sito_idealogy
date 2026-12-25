@@ -95,8 +95,8 @@ HERO.scene.ufficio = gl => {
     const palo = gruppo(o.cil(.17, .04, '#C6CEEC', { sm: .015, m: .4 }).metti(0, .02, 0), o.cil(.022, 1.10, '#C6CEEC', { sm: .01, m: .4 }).metti(0, .57, 0), o.sfera(.055, C.sole, { e: 1.6 }).metti(0, 1.14, 0)), archi = [.16, .28, .40].map(R => o.toro(R, .020, C.sole, { da: PI * .25, a: PI * .75, e: 1 }).metti(0, 1.16, 0)), testa = gruppo(...archi); G.wifi.mette(palo, testa, ...[[-.52, C.verde, .5], [.50, '#F3F5FF', -.5]].map(([x, c, r]) => { const g = new o.Nodo({ s: .82 }).mette(o.omino(c), o.lastra(.13, .24, .03, .03, C.notte, { r: .2 }).metti(0, .52, .34).ruota(-.5, 0, 0), o.lastra(.11, .20, .008, .02, '#8FB0FF', { e: 1.2 }).metti(0, .528, .357).ruota(-.5, 0, 0)); return g.metti(x, 0, .10).ruota(0, r, 0); })); const nWifi = dice('wifi', 'Wi-Fi clienti');
     /* Chi lavora da casa */
     const casa = o.casa(); casa.accendi(1); const lei = new o.Nodo({ s: .82 }).mette(o.omino(C.blu), cuffie()).metti(.95, .09, .62).ruota(0, .3, 0); G.casa.mette(pedana(2.3, 1.9), gruppo(casa).metti(-.12, .09, -.18), lei, o.albero(.6).metti(-.92, .09, .62)); const fCasa = cavo(C.sole, .016), nCasa = dice('casa', 'Da casa');
-    /* Il datacenter Idealogy */
-    const racks = [-.52, .52].map(x => o.rack(7).metti(x, .09, 0)); G.server.mette(pedana(2.5, 1.3), ...racks); const fSer = cavo(C.sole, .016), nSer = dice('server', 'Datacenter Idealogy');
+    /* Il datacenter (esterno, in Italia) */
+    const racks = [-.52, .52].map(x => o.rack(7).metti(x, .09, 0)); G.server.mette(pedana(2.5, 1.3), ...racks); const fSer = cavo(C.sole, .016), nSer = dice('server', 'Datacenter in Italia');
     /* Le altre sedi */
     const palazzi = PIANI.map(([p, c], i) => { const b = o.palazzo(p, c, { d: .72, c: i % 2 ? '#3D55B8' : '#4A62D6' }), g = gruppo(pedana(1.35, 1.25), b.metti(0, .09, -.05)); g.b = b; g.visto = false; g.alto = b.alto + .1; g.filo = cavo(C.sole, .016); g.nome = dice('sedi', 'Sede ' + (i + 2)); metti(g); return g; });
 
