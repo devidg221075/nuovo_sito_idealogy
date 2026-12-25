@@ -5,10 +5,15 @@
 const tendine=[...document.querySelectorAll('.has-drop')].map(li=>{
   const b=li.querySelector('button'); return {li,b,m:document.getElementById(b.getAttribute('aria-controls'))};
 });
-function tendina(v,apri){ v.m.hidden=!apri; v.b.setAttribute('aria-expanded',apri); }
+function tendina(v,apri){
+  v.m.hidden=!apri; v.b.setAttribute('aria-expanded',apri);
+  // su uno schermo basso (o con la barra di un avviso) la tendina non esce dal fondo: si accorcia e scorre
+  if(apri){ const m=v.m.style; m.maxHeight=m.overflowY=''; const posto=innerHeight-v.m.getBoundingClientRect().top-12; if(v.m.offsetHeight>posto){ m.maxHeight=posto-28+'px'; m.overflowY='auto'; } } // 28 = bordo interno della tendina, sopra e sotto
+}
 tendine.forEach(v=>{
   v.b.addEventListener('click',()=>{ const apri=v.m.hidden; tendine.forEach(w=>tendina(w,false)); tendina(v,apri); });
-  v.li.addEventListener('mouseleave',()=>tendina(v,false));
+  // uscendo col mouse si chiude dopo un quarto di secondo, e solo se il mouse è davvero fuori: chi sborda per sbaglio non la perde
+  v.li.addEventListener('mouseleave',()=>{ clearTimeout(v.esce); v.esce=setTimeout(()=>{ if(!v.li.matches(':hover')) tendina(v,false); },250); });
   // scelta una voce il menù si chiude: serve quando porta a un punto della pagina già aperta (es. La nostra mission)
   v.m.addEventListener('click',e=>{ if(e.target.closest('a')) tendina(v,false); });
 });

@@ -153,7 +153,7 @@
     const scegli = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { try { const j = JSON.parse(await scegli.files[0].text()); let k = 0; for (const r of j.righe || []) { const c = campi[r.codice]; if (!c) continue; k++; for (const x of ['mese', 'attivazione']) c[x].value = r[x] === null || r[x] === undefined ? '' : eu(r[x]); if (r.nota) c.nota.value = r.nota; } if (!k) throw 0; segna(); detto(`${k} prezzi letti dal file: controllali e salva`); } catch { detto('Questo file non contiene prezzi', true); } scegli.value = ''; } });
     const nodo = h('div', testa('Prezzi', 'Scrivili qui una volta: cambiano da soli in tutte le pagine dove compaiono. Quelli spenti restano «su richiesta».', puo ? [scegli, h('button.b.vuoto', { type: 'button', onclick: () => scegli.click() }, 'Riempi da un file')] : ''),
       h('div.prezzi', gruppi.map(g => h('section.rq', h('h2', { style: 'margin:0 0 16px' }, g), h('div.pz.capo', h('span', 'Voce'), h('span', 'Al mese'), h('span', 'Attivazione'), h('span', 'Nota per voi'), h('span')), righe.filter(r => r.gruppo === g).map(riga))),
-        h('p', { style: 'margin:0;color:var(--ink-2)' }, 'Scrivi i prezzi senza IVA. Sul sito si leggono così: «da 70 € al mese + IVA». Nella tabella di confronto compare da solo il più basso tra quelli accesi.')), err, giu); prima = foto(); segna(); return nodo;
+        h('p', { style: 'margin:0;color:var(--ink-2)' }, 'Scrivi i prezzi senza IVA. Sul sito si leggono così: «da … € al mese + IVA». Nella tabella di confronto compare da solo il più basso tra quelli accesi.')), err, giu); prima = foto(); segna(); return nodo;
   };
 
   /* ---------- Impianti Wi-Fi: stima del sito e montato davvero ---------- */
