@@ -122,6 +122,9 @@ VECCHI = [
     ('POSTER\\ A3_1\\.pdf', 'assets/poster-ar4business.pdf'),
     ('(?:sitemap_index|wp-sitemap|(?:post|page|category|post_tag|author)-sitemap)\\.xml', 'sitemap.xml'),
 ]
+# Il .htaccess sul server non si tocca da uno zip (può avere righe dell'hosting): i vecchi indirizzi scoperti dopo la messa online
+# diventano anche una paginetta che rimanda subito, e Google la considera un trasloco definitivo
+PAGINETTE = {'vdsl-100mb': 'connettivita-fibra/', 'centralino-virtuale-cloud': 'centralino-cloud/', 'fax-facile-virtuale': 'telefonia-voip/', 'google3': ''}
 # pagine di esempio del vecchio tema grafico: tolte per sempre, Google le cancella dai risultati
 TOLTE = '(?:message-module|google-map|social-networks)-shortcode|sample-page(?:-2)?'
 
@@ -230,6 +233,12 @@ def main():
     html = html.replace('href="#contenuto"', 'href="404.html#contenuto"')
     (USCITA / '404.html').write_text(html, encoding='utf-8')
     shutil.rmtree(USCITA / 'non-trovata')
+
+    if BASE == '/' and not PROVA:
+        for vecchio, nuovo in PAGINETTE.items():
+            (USCITA / vecchio).mkdir()
+            (USCITA / vecchio / 'index.html').write_text(f'<!DOCTYPE html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n<title>Idealogy</title>\n<meta http-equiv="refresh" content="0; url=/{nuovo}">\n'
+                f'<link rel="canonical" href="{DOMINIO}/{nuovo}">\n</head>\n<body><p>La pagina ha un nuovo indirizzo: <a href="/{nuovo}">vai alla pagina nuova</a>.</p></body>\n</html>\n', encoding='utf-8')
 
     # Mappa del sito per i motori di ricerca (non ci sono la pagina «non trovata» e quelle da non indicizzare)
     oggi = datetime.date.today().isoformat()
