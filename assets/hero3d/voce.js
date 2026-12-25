@@ -11,7 +11,7 @@ HERO.scene.voce = gl => {
   const parla = (testo, chi, t0) => { let t = t0; const parole = testo.split(' ').map(w => { const q = t, sill = Math.max(1, (w.match(/[aeiouàèéìòù]+/gi) || []).length); for (let k = 0; k < sill; k++) { colpi.push([t, .55 + R() * .45, chi]); t += .125 + R() * .04; } t += /[,.!?]$/.test(w) ? .26 : .055; return [w, q]; }); return { parole, fine: t }; };
   const metti = (s, fine) => { const A = parla(s.a[0], 0, s.da), B = parla(s.b[0], 1, A.fine + .75); battute.push({ chi: 0, parole: A.parole, dove: s.a[1], da: s.da, a: fine }, { chi: 1, parole: B.parole, dove: s.b[1], da: A.fine + .75, a: fine }); };
   scambi.forEach((s, i) => metti(s, (scambi[i + 1] ? scambi[i + 1].da : FINALE) - .55));
-  metti({ da: FINALE, a: ['Le parole sono tue.', ''], b: ['La linea è nostra.', ''] }, 1e9);
+  metti({ da: FINALE, a: ['Le parole sono tue.', ''], b: ['Alla linea pensiamo noi.', ''] }, 1e9);
   const forza = (t, chi) => { let m = 0; for (const c of colpi) { if (c[2] !== chi) continue; const d = t - c[0]; if (d < -.05 || d > .6) continue; m = Math.max(m, c[1] * (d < .035 ? morbido(d, -.05, .035) : Math.exp(-(d - .035) * 6.5))); } return m; };
 
   const tex = gl.createTexture(), dati = new Float32Array(NT * 4); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, NT, 1, 0, gl.RGBA, gl.FLOAT, dati);
