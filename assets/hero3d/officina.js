@@ -94,6 +94,26 @@
     const T = triangola(c); for (const z of [1, -1]) { const b = P.length / 8; for (const p of c) P.push(p[0], p[1], z * sp / 2, 0, 0, z, ...uv(p[0], p[1])); for (let i = 0; i < T.length; i += 3) z > 0 ? I.push(b + T[i], b + T[i + 1], b + T[i + 2]) : I.push(b + T[i], b + T[i + 2], b + T[i + 1]); }
     return indicizza(P, [3, 3, 2], I);
   };
+  /* Tanti blocchi in un pezzo solo, appoggiati a terra e senza la faccia di sotto (la mappa d'Italia): [{ c: contorno, fori, h: altezza, sm: smusso }].
+     Lo smusso si stringe da solo dove il bordo è frastagliato; se il disegno si accavalla lo stesso si riprova più stretto. «gonfia» allarga un filo il contorno */
+  const blocco = ({ c, h, sm, fori = [] }, gonfia, P, I) => {
+    const giri = [c, ...fori].map((a, i) => (area(a) > 0) === (i === 0) ? a : a.slice().reverse()).map(a => { const n = a.length, lati = a.map((p, i) => { const q = a[(i + 1) % n], x = q[0] - p[0], y = q[1] - p[1], l = Math.hypot(x, y) || 1e-9; return [y / l, -x / l, l]; }); return { a, n, lati, m: a.map((_, i) => { const u = lati[(i + n - 1) % n], v = lati[i], x = u[0] + v[0], y = u[1] + v[1], l = Math.hypot(x, y) || 1, k = Math.min(1.6, 1 / Math.max(.4, (u[0] * x + u[1] * y) / l)); return [x / l, y / l, k, Math.min(1, .42 * Math.min(u[2], v[2]) / (sm * k)), u[0] * v[0] + u[1] * v[1] < .72]; }) }; });
+    const spinto = (g, d) => g.a.map((p, i) => { const m = g.m[i], q = m[2] * (gonfia - d * m[3]); return [p[0] + m[0] * q, p[1] + m[1] * q]; });
+    const chiudi = d => { const L = giri.map(g => spinto(g, d)); let t = L[0].slice(), vera = Math.abs(area(L[0])); for (const f of L.slice(1)) { vera -= Math.abs(area(f)); let m = [1e9, 0, 0]; t.forEach((a, i) => f.forEach((b, j) => { const e = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2; if (e < m[0]) m = [e, i, j]; })); t = [...t.slice(0, m[1] + 1), ...f.slice(m[2]), ...f.slice(0, m[2] + 1), ...t.slice(m[1])]; } const T = triangola(t); let somma = 0; for (let i = 0; i < T.length; i += 3) somma += Math.abs(area([t[T[i]], t[T[i + 1]], t[T[i + 2]]])); return { t, T, male: Math.abs(somma / (vera || 1) - 1) }; };
+    let quanto = 1, su = chiudi(sm); for (const q of [.5, .2, 0]) { if (su.male < .01) break; const x = chiudi(sm * q); if (x.male < su.male) { su = x; quanto = q; } }
+    for (const g of giri) {
+      const base = P.length / 8, righe = [[0, 1, 1], [.707, .707, 1], [1, 0, 1], [1, 0, 0]];
+      for (const [lato, av, alto] of righe) { const L = spinto(g, sm * quanto * (1 - lato)); for (let i = 0; i < g.n; i++) for (let q = 0; q < 2; q++) { const m = g.m[i], N = m[4] ? g.lati[q ? i : (i + g.n - 1) % g.n] : m; P.push(L[i][0], L[i][1], alto ? h - sm * quanto * (1 - av) : 0, N[0] * lato, N[1] * lato, av, 0, 0); } }
+      for (let r = 0; r < righe.length - 1; r++) for (let i = 0; i < g.n; i++) { const j = (i + 1) % g.n, a = base + (r * g.n + i) * 2 + 1, b = base + (r * g.n + j) * 2, e = a + g.n * 2, f = b + g.n * 2; I.push(a, e, b, b, e, f); }
+    }
+    const b = P.length / 8; for (const p of su.t) P.push(p[0], p[1], h, 0, 0, 1, 0, 0); for (const i of su.T) I.push(b + i);
+    return su.male;
+  };
+  /* Dai disegni della pagina alle forme: tracciato SVG (in movimenti relativi, chiuso con z) → contorni con i loro buchi, grande S volte; «dentro» dice se un punto sta nel contorno */
+  HERO.contorni = (d, cx, cy, S) => { const L = []; let segno = 0; for (const s of d.split('z')) { if (!s) continue; const n = s.match(/-?\d+/g).map(Number), a = []; let x = n[0], y = n[1], ar = 0; a.push([(x - cx) * S, (cy - y) * S]); for (let i = 2; i < n.length; i += 2) { x += n[i]; y += n[i + 1]; a.push([(x - cx) * S, (cy - y) * S]); } a.forEach((p, i) => { const q = a[(i + 1) % a.length]; ar += p[0] * q[1] - q[0] * p[1]; }); segno ||= Math.sign(ar); if (Math.sign(ar) === segno || !L.length) L.push({ c: a, fori: [], area: Math.abs(ar) / 2 }); else L[L.length - 1].fori.push(a); } return L; };
+  HERO.dentro = (x, y, a) => { let c = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if ((a[i][1] > y) !== (a[j][1] > y) && x < (a[j][0] - a[i][0]) * (y - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) c = !c; return c; };
+  const mosaico = (pezzi, { gonfia = 0 } = {}) => { const P = [], I = []; for (const p of pezzi) blocco(p, gonfia, P, I); return indicizza(P, [3, 3, 2], I); };
+  HERO.blocco = blocco; /* per le prove */
   /* Solido di rivoluzione: il profilo [raggio, altezza] gira attorno all'asse */
   const rivolto = prof => { const P = [], I = [], S = 56, n = prof.length; for (let i = 0; i < n; i++) { const a = prof[Math.max(0, i - 1)], b = prof[Math.min(n - 1, i + 1)], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; for (let j = 0; j <= S; j++) { const f = j / S * TAU, c = Math.cos(f), s = Math.sin(f); P.push(prof[i][0] * c, prof[i][1], prof[i][0] * s, y / l * c, -x / l, y / l * s, 0, 0); } } for (let i = 0; i < n - 1; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j, c = a + S + 1; I.push(a, c, a + 1, a + 1, c, c + 1); } return indicizza(P, [3, 3, 2], I); };
   /* Corpo scolpito: dal centro si va in ogni direzione fino alla superficie descritta da «d» (distanza) */
@@ -132,7 +152,7 @@
     void main(){
       if(specchio>0.&&P.y<0.)discard;
       vec3 n=normalize(N),v=normalize(occhio-P);if(dot(n,v)<0.&&vetro==1)n=-n;vec3 base=k.rgb,luce=vec3(0);float r=m.x,met=m.y,op=m.w;int tipo=int(m.z+.5);float opaco=0.;
-      if(tipo==1){if(U.x>t.x)discard;float f=fract(U.x*t.y-ora*t.z+t.w),q=pow(f,7.);luce=base*k.a*(.22+q*2.6+smoothstep(.12,0.,t.x-U.x)*2.);base*=.3;}
+      if(tipo==1){if(U.x>t.x||U.x<m.w-1.)discard;float f=fract(U.x*t.y-ora*t.z+t.w),q=pow(f,7.);luce=base*k.a*(.22+q*2.6+smoothstep(.12,0.,t.x-U.x)*2.);base*=.3;}
       else if(tipo==2){bool avanti=forma==2?Nl.y>.6:Nl.z>.6;if(avanti){vec4 q=texture(atl,mix(t.xy,t.zw,vec2(U.x,1.-U.y)));vec3 g=lin(q.rgb/max(q.a,.01));base=mix(base,g,q.a);luce=g*q.a*k.a;opaco=q.a*(1.-step(.8,k.a));}}
       else if(tipo==3){vec4 q=texture(atl,mix(t.xy,t.zw,vec2(U.x,1.-U.y)));float a=q.a*op*(Nl.z>.6?1.:0.)*(specchio>0.?.22*exp(-P.y*1.1):1.);if(a<.01)discard;o=vec4(srg(lin(q.rgb/max(q.a,.01))*base*(.9+k.a))*a,a);return;}
       else luce=base*k.a;
@@ -149,13 +169,13 @@
 
   HERO.officina = (gl, monta, opz = {}) => {
     const O = { largo: 3.7, alto: 3, mira: [0, 1.25, 0], giro: -.42, alza: .24, fov: 24, fine: 6, terra: true, bagliore: .55, soglia: .97, dondola: .16, polvere: 1, ombraR: 3.6, tel: 1, ...opz };
-    const forme = [], radice = new Nodo(), luci = [], atl = document.createElement('canvas'); atl.width = atl.height = 2048; const x2 = atl.getContext('2d', { willReadFrequently: false }); let ax = 4, ay = 4, ah = 0;
+    const forme = [], radice = new Nodo(), luci = [], AT = opz.atlante || 2048, atl = document.createElement('canvas'); atl.width = atl.height = AT; const x2 = atl.getContext('2d', { willReadFrequently: false }); let ax = 4, ay = 4, ah = 0;
     const forma = (g, tipo) => {
-      const [dati, mis, ind] = g, vao = gl.createVertexArray(), ib = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, dati, gl.STATIC_DRAW);
+      const [dati, mis, ind] = g, vao = gl.createVertexArray(), ib = gl.createBuffer(), vb = gl.createBuffer(), eb = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, dati, gl.STATIC_DRAW);
       let q = 0; mis.forEach((m, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, m, gl.FLOAT, false, 32, q * 4); q += m; });
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ind, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ind, gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, ib); for (let i = 0; i < 7; i++) { gl.enableVertexAttribArray(3 + i); gl.vertexAttribPointer(3 + i, 4, gl.FLOAT, false, 112, i * 16); gl.vertexAttribDivisor(3 + i, 1); } gl.bindVertexArray(null);
-      const f = { vao, ib, n: ind.length, tipo, dati: new Float32Array(28 * 32), pieni: [], vetri: [] }; forme.push(f); return f;
+      const f = { vao, ib, vb, eb, n: ind.length, tipo, dati: new Float32Array(28 * 32), pieni: [], vetri: [] }; forme.push(f); return f;
     };
     const FS1 = forma(scatola(), 1), FS2 = forma(tornio(), 2), FS3 = forma(lastra(), 3), gia = {};
     /* Materiale: colore, r = ruvido, m = metallo, e = luce propria, op = trasparenza */
@@ -169,14 +189,17 @@
       sfera: (r, c, q = {}) => pezzo(FS2, [r, r, 1, r], c, q),
       tubo: (via, r, c, q = {}) => { const g = tubo(via, r, q.lati, q.chiuso), n = pezzo(forma(g, 0), [1, 1, 1, 0], c, q); n.lungo = g[3]; return n; },
       toro: (R, r, c, q = {}) => { const a0 = q.da ?? 0, a1 = q.a ?? TAU, v = [], k = 72; for (let i = 0; i <= k; i++) { const a = a0 + (a1 - a0) * i / k; v.push([Math.cos(a) * R, Math.sin(a) * R, 0]); } return o.tubo(v, r, c, { lati: 16, chiuso: a1 - a0 > 6.28, ...q }); },
-      /* Filo di luce: «arriva» da 0 a 1 lo fa comparire, la luce corre da sola */
-      filo: (via, c = HERO.C.sole, { r = .022, e = 2.2, ogni = 1.6, vel = .55, fase = 0, n = 14, liscio = true } = {}) => { const g = o.tubo(liscio ? HERO.curva(via, n) : via, r, c, { lati: 8, e, tipo: 1, t: [99, 1 / ogni, vel, fase] }); g.arriva = k => { g.t[0] = k >= 1 ? 99 : k * g.lungo; g.visto = k > 0; return g; }; g.senzaOmbra = true; return g; },
+      /* Filo di luce: «arriva» da 0 a 1 lo fa comparire, la luce corre da sola; «lascia» da 0 a 1 lo spegne a partire dalla coda */
+      filo: (via, c = HERO.C.sole, { r = .022, e = 2.2, ogni = 1.6, vel = .55, fase = 0, n = 14, liscio = true } = {}) => { const g = o.tubo(liscio ? HERO.curva(via, n) : via, r, c, { lati: 8, e, tipo: 1, t: [99, 1 / ogni, vel, fase] }); g.arriva = k => { g.t[0] = k >= 1 ? 99 : k * g.lungo; g.visto = k > 0; return g; }; g.lascia = k => { g.op = 1 + k * g.lungo; if (k >= 1) g.visto = false; return g; }; g.senzaOmbra = true; return g; },
       estrudi: (s, sp, c, q = {}) => pezzo(q.nome && gia[q.nome] || (gia[q.nome || Symbol()] = forma(estruso(s, sp, q.sm ?? Math.min(.05, sp / 2), q.fori), 0)), [1, 1, 1, 0], c, q),
+      mosaico: (pezzi, c, q = {}) => pezzo(forma(mosaico(pezzi, q), 0), [1, 1, 1, 0], c, q),
+      /* Butta via le forme fatte apposta (mosaico, filo, tubo) quando non servono più */
+      libera: n => n.tutti(x => { const i = forme.indexOf(x.f); if (i < 3 || x.f.tieni) return; forme.splice(i, 1); gl.deleteVertexArray(x.f.vao); for (const b of ['ib', 'vb', 'eb']) gl.deleteBuffer(x.f[b]); }),
       rivolgi: (prof, c, q = {}) => pezzo(forma(rivolto(prof), 0), [1, 1, 1, 0], c, q),
       scolpisci: (d, c, q = {}) => pezzo(q.nome && gia[q.nome] || (gia[q.nome || Symbol()] = forma(scolpito(d, q.centro || [0, 0, 0], q.rmax || 2, q.n || 40), 0)), [1, 1, 1, 0], c, q),
       copia: n => { const k = new Nodo(n); k.p = n.p.slice(); k.r = n.r.slice(); k.figli = n.figli.map(o.copia); if (n.t) k.t = n.t.slice(); if (n.c) k.c = n.c.slice(); return k; },
       /* Riquadro disegnato (testi, icone, schermi): torna le coordinate da dare a uno «schermo» */
-      disegno: (w, h, f) => { if (ax + w > 2044) { ax = 4; ay += ah + 6; ah = 0; } const X = ax, Y = ay; x2.save(); x2.translate(X, Y); x2.beginPath(); x2.rect(0, 0, w, h); x2.clip(); x2.textBaseline = 'middle'; f(x2, w, h); x2.restore(); ax += w + 6; ah = Math.max(ah, h); return [X / 2048, Y / 2048, (X + w) / 2048, (Y + h) / 2048]; },
+      disegno: (w, h, f) => { if (ax + w > AT - 4) { ax = 4; ay += ah + 6; ah = 0; } const X = ax, Y = ay; x2.save(); x2.translate(X, Y); x2.beginPath(); x2.rect(0, 0, w, h); x2.clip(); x2.textBaseline = 'middle'; f(x2, w, h); x2.restore(); ax += w + 6; ah = Math.max(ah, h); return [X / AT, Y / AT, (X + w) / AT, (Y + h) / AT]; },
       lastra: (w, h, d, raggio, c, q = {}) => pezzo(FS3, [w / 2, h / 2, d / 2, Math.min(raggio, w / 2, h / 2)], c, q),
       schermo: (w, h, d, raggio, c, t, q = {}) => o.lastra(w, h, d, raggio, c, { e: .55, r: .3, ...q, tipo: 2, t }),
       /* Scritta sospesa, senza fondo */
@@ -189,7 +212,7 @@
     const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atl); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     { const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); } atl.width = atl.height = 1;
     /* Un riquadro già disegnato si può rifare mentre la scena gira (la piantina e il segnale di pagine/wifi.js) */
-    o.ridisegna = (t, f) => { const [X, Y, X1, Y1] = t.map(v => Math.round(v * 2048)), c = document.createElement('canvas'), w = c.width = X1 - X, h = c.height = Y1 - Y, x = c.getContext('2d'); x.textBaseline = 'middle'; f(x, w, h); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texSubImage2D(gl.TEXTURE_2D, 0, X, Y, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0); };
+    o.ridisegna = (t, f) => { const [X, Y, X1, Y1] = t.map(v => Math.round(v * AT)), c = document.createElement('canvas'), w = c.width = X1 - X, h = c.height = Y1 - Y, x = c.getContext('2d'); x.textBaseline = 'middle'; f(x, w, h); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texSubImage2D(gl.TEXTURE_2D, 0, X, Y, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0); };
     const SM = 1024, buia = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, buia); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, buia, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -217,7 +240,7 @@
       n.w = w; if (n.f) (n.op < 1 ? n.f.vetri : n.f.pieni).push(n); for (const x of n.figli) visita(x, w, t);
     };
     const carica = () => { for (const f of forme) { const L = [...f.pieni, ...f.vetri]; if (!L.length) continue; if (f.dati.length < L.length * 28) f.dati = new Float32Array(L.length * 56); let i = 0; const d = f.dati; for (const n of L) { d.set(n.w, i); d.set(n.mis, i + 12); d.set(n.c, i + 16); d[i + 19] = n.e; d[i + 20] = n.ru; d[i + 21] = n.me; d[i + 22] = n.tipo; d[i + 23] = n.op; d.set(n.t, i + 24); i += 28; } gl.bindBuffer(gl.ARRAY_BUFFER, f.ib); gl.bufferData(gl.ARRAY_BUFFER, d.subarray(0, i), gl.DYNAMIC_DRAW); } };
-    const passa = (prog, valori, vetri) => { prog.usa(valori); for (const f of forme) { const n = vetri ? f.vetri.length : f.pieni.length; if (!n || prog === scuro && f.pieni[0].senzaOmbra) continue; gl.bindVertexArray(f.vao); if (vetri) { gl.bindBuffer(gl.ARRAY_BUFFER, f.ib); for (let i = 0; i < 7; i++) gl.vertexAttribPointer(3 + i, 4, gl.FLOAT, false, 112, i * 16 + f.pieni.length * 112); } prog.usa({ forma: f.tipo }); gl.drawElementsInstanced(gl.TRIANGLES, f.n, gl.UNSIGNED_INT, 0, n); if (vetri) for (let i = 0; i < 7; i++) gl.vertexAttribPointer(3 + i, 4, gl.FLOAT, false, 112, i * 16); } };
+    const passa = (prog, valori, vetri) => { prog.usa(valori); for (const f of forme) { const n = vetri ? f.vetri.length : f.pieni.length; if (!n || prog === scuro && f.pieni[0].senzaOmbra || valori.specchio && f.pieni[0].senzaSpecchio) continue; gl.bindVertexArray(f.vao); if (vetri) { gl.bindBuffer(gl.ARRAY_BUFFER, f.ib); for (let i = 0; i < 7; i++) gl.vertexAttribPointer(3 + i, 4, gl.FLOAT, false, 112, i * 16 + f.pieni.length * 112); } prog.usa({ forma: f.tipo }); gl.drawElementsInstanced(gl.TRIANGLES, f.n, gl.UNSIGNED_INT, 0, n); if (vetri) for (let i = 0; i < 7; i++) gl.vertexAttribPointer(3 + i, 4, gl.FLOAT, false, 112, i * 16); } };
 
     /* Da dove si vedono le ombre: segue il punto inquadrato, a scatti di un puntino per non farle tremare */
     const giroS = V.norm([-.507, .676, .535]), S0 = O.ombraR, luceDa = c => { const z = giroS, x = V.norm(V.cross([0, 1, 0], z)), y = V.cross(z, x), D = 9, q = 2 * S0 / SM, m = new Float32Array(16); [x, y].forEach((a, i) => { for (let k = 0; k < 3; k++) m[k * 4 + i] = a[k] / S0; m[12 + i] = -Math.round(V.dot(a, c) / q) * q / S0; }); for (let k = 0; k < 3; k++) m[k * 4 + 2] = -z[k] / D; m[14] = V.dot(z, c) / D; m[15] = 1; return m; }; let vL = luceDa(O.mira);

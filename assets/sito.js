@@ -5,10 +5,15 @@
 const tendine=[...document.querySelectorAll('.has-drop')].map(li=>{
   const b=li.querySelector('button'); return {li,b,m:document.getElementById(b.getAttribute('aria-controls'))};
 });
-function tendina(v,apri){ v.m.hidden=!apri; v.b.setAttribute('aria-expanded',apri); }
+function tendina(v,apri){
+  v.m.hidden=!apri; v.b.setAttribute('aria-expanded',apri);
+  // su uno schermo basso (o con la barra di un avviso) la tendina non esce dal fondo: si accorcia e scorre
+  if(apri){ const m=v.m.style; m.maxHeight=m.overflowY=''; const posto=innerHeight-v.m.getBoundingClientRect().top-12; if(v.m.offsetHeight>posto){ m.maxHeight=posto-28+'px'; m.overflowY='auto'; } } // 28 = bordo interno della tendina, sopra e sotto
+}
 tendine.forEach(v=>{
   v.b.addEventListener('click',()=>{ const apri=v.m.hidden; tendine.forEach(w=>tendina(w,false)); tendina(v,apri); });
-  v.li.addEventListener('mouseleave',()=>tendina(v,false));
+  // uscendo col mouse si chiude dopo un quarto di secondo, e solo se il mouse è davvero fuori: chi sborda per sbaglio non la perde
+  v.li.addEventListener('mouseleave',()=>{ clearTimeout(v.esce); v.esce=setTimeout(()=>{ if(!v.li.matches(':hover')) tendina(v,false); },250); });
   // scelta una voce il menù si chiude: serve quando porta a un punto della pagina già aperta (es. La nostra mission)
   v.m.addEventListener('click',e=>{ if(e.target.closest('a')) tendina(v,false); });
 });
@@ -338,6 +343,20 @@ if(misuraAttiva){
       if(v.attivazione){ const s=document.createElement('small'); s.className='prezzo-att'; s.textContent='attivazione '+v.attivazione; e.append(s); }
     });
     document.querySelectorAll('[data-prezzi-detto]').forEach(e=>{ if(Object.keys(p).some(k=>k.startsWith(e.dataset.prezziDetto+'-'))) e.textContent='prezzi al mese + IVA'; });
+  }).catch(()=>{});
+
+  /* Guasti e manutenzioni: si accendono dal pannello (avviso.php). Se non risponde, o non c'è niente da dire, le pagine restano come sono. avvisi.js si carica solo se serve. */
+  const stato=document.querySelector('[data-stato]');
+  if(web) fetch(CASA+'avviso.php').then(r=>r.ok?r.json():{}).then(d=>{
+    const l=d.avvisi; if(!l||!l.length&&!stato) return;
+    const s=document.createElement('script'); s.src=document.querySelector('script[src*="assets/sito.js"]').src.replace('sito.js','avvisi.js');
+    s.onload=()=>{
+      if(l.length) document.querySelector('.topbar')?.before(AVVISI.barra(l,d.ora,stato?'#stato':CASA+'assistenza/#stato'));
+      if(!stato) return;
+      stato.querySelector('[data-stato-qui]').replaceChildren(...(l.length?l.map(a=>AVVISI.scheda(a,d.ora)):[AVVISI.niente()])); stato.hidden=false;
+      if(location.hash==='#stato') stato.scrollIntoView();
+    };
+    document.head.append(s);
   }).catch(()=>{});
 
   /* Visite: le contiamo noi, senza cookie e senza seguire nessuno (conta.php salva solo i totali del giorno; è spiegato nella pagina Privacy).

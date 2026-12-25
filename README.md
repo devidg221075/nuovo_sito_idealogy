@@ -16,6 +16,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |
 | `aziende/`, `studi-professionali/`, `negozi-retail/`, `privati-condomini/` | Pagine «Soluzioni» (per chi lavoriamo): esigenze, soluzioni con link ai servizi, come si parte. Si generano tutte e quattro con `strumenti/genera-soluzioni.py` (testi e illustrazioni sono lì dentro), poi si lancia `aggiorna-menu.py` |
 | `chi-siamo/index.html` | Chi siamo: chi è Idealogy, la nostra mission, i nostri valori, cosa facciamo e il nostro ruolo (testi dal sito attuale, sistemati) |
+| `arezzo/index.html` | Arezzo e provincia: le cinque vallate in 3D con i loro comuni, i servizi, la sede, domande frequenti. Comuni e disegno li scrive `strumenti/aggiorna-arezzo.py` |
 | `diventa-partner/index.html` | Diventa partner: per chi è, cosa offriamo, come funziona, modulo di candidatura (link nel piede) |
 | `non-trovata/index.html` | Pagina «non trovata» (404): `prepara-ftp.py` la trasforma in `404.html` e il `.htaccess` la mostra per ogni indirizzo inesistente |
 | `privacy/index.html`, `cookie/index.html` | Informativa privacy e cookie policy (link nel piede e nei moduli) |
@@ -34,14 +35,16 @@ Sito pubblico di Idealogy (idealogy.it).
 | `lib/` | Parti usate da `invia.php`: `email-moduli.php` (grafica delle email), `persona.php` (controllo «sono una persona»), `posta.esempio.php` (modello per la password della posta), PHPMailer |
 | `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icona del sito (scheda del browser, schermata Home del telefono) |
 | `invia.php` | Invio dei moduli per e-mail |
+| `avviso.php`, `assets/avvisi.js` | Gli avvisi di guasti e manutenzioni accesi nel pannello: la barra in cima alle pagine e «Stato dei servizi» in Assistenza |
 | `strumenti/aggiorna-menu.py` | Copia menù e piede della home in tutte le altre pagine |
 | `strumenti/aggiorna-google.py` | Scrive in ogni pagina indirizzo ufficiale, anteprime per le condivisioni e percorso per Google, partendo da titolo e descrizione |
 | `strumenti/prepara-ftp.py` | Prepara i file da caricare via FTP (`pacchetto/` e `pacchetto.zip`, esclusi da git) |
-| `strumenti/mappa-comuni.py` | Ridisegna la mappa dei comuni di «Verifica copertura» dai confini Istat (serve se cambiano i comuni o si aggiunge una provincia) |
+| `strumenti/mappa-italia.py` | Ridisegna la mappa d'Italia di «Verifica copertura» (110 province e tutti i comuni, in `verifica-copertura/province/`) dai confini Istat. Una volta l'anno, quando l'Istat li aggiorna; poi `aggiorna-mappa.py` e `aggiorna-arezzo.py` |
+| `strumenti/aggiorna-arezzo.py` | Scrive nella pagina «Arezzo e provincia» le vallate, i comuni e il disegno, dai dati della mappa |
 | `DESIGN.md` | Stile del sito: colori, caratteri, forme, ombre, movimento, componenti e differenze note (non va online) |
 | `design/tavola-grafica.html`, `.png` | Tavola grafica: tutto lo stile a colpo d'occhio, con il CSS vero del sito (non va online) |
 
-Ogni pagina ha nel proprio `<style>` solo le sue parti. Il menù è scritto in ogni pagina e va tenuto **uguale ovunque**: si modifica solo nella home (`index.html`) e poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le 43 pagine interne (anche quelle dentro le sezioni, come `suite-voce/analisi/`) con i percorsi giusti e la voce attiva evidenziata. Il pulsante «Scrivi» apre la finestra nelle pagine che la contengono (home, Suite Voce, Suite AI); nelle altre porta a Contatti.
+Ogni pagina ha nel proprio `<style>` solo le sue parti. Il menù è scritto in ogni pagina e va tenuto **uguale ovunque**: si modifica solo nella home (`index.html`) e poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le pagine interne (anche quelle dentro le sezioni, come `suite-voce/analisi/`) con i percorsi giusti e la voce attiva evidenziata. Il pulsante «Scrivi» apre la finestra nelle pagine che la contengono (home, Suite Voce, Suite AI); nelle altre porta a Contatti.
 
 Una pagina nuova è una cartella con un `index.html` (si parte da una copia di `contatti/index.html`) con la sua scena in `assets/hero3d/pagine/`; dopo averla creata e aggiunta al menù della home, si lancia lo strumento.
 

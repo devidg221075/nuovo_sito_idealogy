@@ -208,7 +208,7 @@ Pochi colori, sempre gli stessi. Ogni colore ha un nome (variabile CSS in `asset
 
 ### Stati
 - **Verde ok** (`--ok` `#22A559`), **testo verde** (`--ok-ink` `#165A2E`), **fondo verde** (`--ok-soft` `#DDF3E4`): «attivo», «online», conferme.
-- **Rosso obbligatorio** (`--req` `#B42318`): asterisco dei campi obbligatori ed errori.
+- **Rosso obbligatorio** (`--req` `#B42318`): asterisco dei campi obbligatori, errori e barra dei guasti in corso.
 
 **Regola dei due colori.** In ogni schermata il blu notte e il giallo sono i protagonisti; il blu vivo resta un dettaglio.
 **Regola del giallo che chiama.** Il giallo pieno serve solo per l'azione principale (Chiama, Scrivi, Verifica) e per le fasce di invito: mai per grandi blocchi di testo.
@@ -300,16 +300,21 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Logo a festa:** `neve.js` e `logo-festa.js` appoggiano un disegno sopra il logo senza toccarlo. Pezzi piccoli, sulle punte delle lettere, mai sopra «Communications and Cloud Computing».
 - **Movimento ridotto:** la scena resta ferma sul fotogramma finale. Senza scheda grafica restano i disegni SVG.
 
-### Mappa dei comuni (Verifica copertura e home)
+### Mappa d'Italia (Verifica copertura e home)
 - **Dove:** `verifica-copertura/`; la stessa mappa sta nella home, nella fascia «Tre passi per essere connessi», senza pannello e con i bordi sfumati. Pannello blu notte con angoli da 28px (22px sul telefono): testi e campo a sinistra, mappa a destra; sotto 1060px la mappa sta tra il campo e il risultato.
-- **Colori:** comuni in blu di toni diversi, blu più chiaro sotto il mouse, giallo solo per il comune scelto, per Arezzo (la sede) e per il filo di luce che li unisce.
-- **Testi:** la mappa non promette la copertura. Porta sempre al modulo con il comune già scritto. In basso resta la fonte dei confini (Istat, CC BY 3.0).
+- **Come va:** si vede tutta l'Italia con le 110 province, che si alza a onda partendo da Arezzo. Si tocca la provincia (o si scrive il comune): la luce parte da Arezzo, la provincia si allarga e salgono i suoi comuni. «Tutta l'Italia» torna indietro.
+- **Colori:** sette blu, mai uguali tra due vicini, con un solco sottile in mezzo; blu più chiaro sotto il mouse; giallo solo per quello che hai scelto, per Arezzo (la sede) e per i fili di luce. Segnaposto bianco. L'altezza dei blocchi segue le montagne vere.
+- **Testi:** la mappa non promette la copertura. Porta sempre al modulo con il comune già scritto. In basso restano le fonti: confini Istat, posizione dei paesi GeoNames (CC BY 4.0).
+- **La provincia di Arezzo** (`arezzo/`): stessa grafica, una provincia sola. Ogni vallata ha il suo blu e a turno, ogni 3,4 secondi, si accende d'oro con i suoi comuni; i monumenti (Pieve, castello di Poppi) sono forme semplici, bianche e oro. Nel disegno senza 3D gli stessi colori.
 
 ### Datacenter da esplorare (Datacenter e cloud)
 - **Dove:** `datacenter-cloud/`. Elenco delle otto parti a sinistra, sala 3D a destra; sul telefono la sala sta sopra e sotto c'è la scheda della parte scelta con le frecce.
 - **Come si usa:** si gira trascinando (sul telefono in orizzontale, in verticale scorre la pagina), si sceglie toccando i punti gialli o l'elenco. La parte scelta viene avanti, quelle che la coprono si abbassano, «Torna a tutta la sala» riporta all'inizio.
 - **Colori:** armadi blu, giallo per i punti da toccare e per la fibra, rosso solo per il guasto simulato, verde per quello che è ripartito.
 - **Testi:** in basso resta scritto «Ricostruzione illustrativa».
+
+### Cambio di operatore (Wiki)
+- **Scena:** due telefoni su due pedane, grigio il vecchio e bianco con il bordo giallo il nuovo. Sulla fattura si accende il codice, poi le quattro cifre dello 0575 saltano una alla volta sul telefono nuovo, che squilla. Giro di 11 secondi.
 
 ### Il viaggio di una chiamata (Centralino in cloud)
 - **Dove:** `centralino-cloud/`, sezione «Il viaggio di una chiamata.». La scena resta ferma sullo schermo e lo scorrimento fa avanzare la telefonata: cliente, risponditore, coda, collega, report. Tornando indietro torna indietro anche la chiamata.
@@ -353,6 +358,12 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Grafici:** barre di un colore solo, ridisegnate alla larghezza vera. Il numero del giorno compare con mouse, dito o frecce della tastiera.
 - **Ingresso:** scena 3D dello scudo a sinistra, modulo a destra. Dentro il pannello niente 3D: si deve aprire subito.
 - **Barra in «Wi-Fi aziendale»:** pillola blu notte in basso con il nome del cliente e «Salva nel pannello». La vede solo chi arriva dal pannello.
+
+### Avvisi di guasti e manutenzioni
+- **Dove:** una barra sopra quella gialla dei contatti, in tutte le pagine, e le schede «Stato dei servizi» in `assistenza/#stato`. Stili `.avviso` e `.stato-…` in `assets/sito.css`, testi e disegni in `assets/avvisi.js`, usato anche per l'anteprima nel pannello.
+- **Colori:** rosso `--req` guasto in corso, blu `--link` manutenzione, blu notte `--navy-2` comunicazione, verde `--ok-ink` risolto. Testo sempre bianco. Il colore non basta mai da solo: c'è sempre il disegno e la parola («Guasto in corso»).
+- **Una barra sola:** mostra l'avviso più importante; se ce ne sono altri il rimando dice quanti sono. Non lampeggia e non si muove.
+- **Testi:** cosa succede, da quando e, se si sa, entro quando si risolve. Niente scuse lunghe e niente orari inventati.
 
 ### Menù e piede
 - Barra gialla dei contatti in alto, poi menù blu notte con logo, voci a pillola e pulsante giallo «Scrivici».

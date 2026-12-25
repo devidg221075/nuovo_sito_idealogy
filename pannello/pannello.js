@@ -80,7 +80,7 @@
   };
 
   /* ---------- Dentro ---------- */
-  const VOCI = [['richieste', 'posta', 'Richieste'], ['statistiche', 'grafico', 'Statistiche'], ['prezzi', 'euro', 'Prezzi'], ['impianti', 'wifi', 'Impianti Wi-Fi', 'Wi-Fi'], ['pronte', 'pronte', 'Risposte pronte', 'Pronte'], ['impostazioni', 'ingranaggio', 'Impostazioni', 'Opzioni']];
+  const VOCI = [['richieste', 'posta', 'Richieste'], ['statistiche', 'grafico', 'Statistiche', 'Numeri'], ['prezzi', 'euro', 'Prezzi'], ['impianti', 'wifi', 'Impianti Wi-Fi', 'Wi-Fi'], ['pronte', 'pronte', 'Risposte pronte', 'Pronte'], ['avvisi', 'megafono', 'Avvisi sul sito', 'Avvisi'], ['impostazioni', 'ingranaggio', 'Impostazioni', 'Opzioni']];
   PN.conta = c => { if (!badge) return; const t = c.attesa + c.scadute; badge.textContent = t || ''; badge.hidden = !t; badge.className = c.scadute ? 'rosso' : ''; badge.title = c.scadute ? `${t} da fare, ${c.scadute} oltre i 5 giorni` : `${t} da fare`; PN.dafare = t; titolo(); };
   let nomePagina = ''; const titolo = () => { document.title = `${PN.dafare ? `(${PN.dafare}) ` : ''}${nomePagina} – Pannello Idealogy`; };
   PN.rinfresca = async () => { try { const d = await PN.chiama('richieste', { vista: 'fare' }); PN.conta(d.card); return d; } catch { } };

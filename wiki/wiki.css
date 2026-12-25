@@ -119,3 +119,4 @@
  .guide-bars i:nth-child(3n) { animation-delay: .9s; }
 }
 @keyframes guide-bar { from { transform: scaleY(.1); } to { transform: scaleY(1); } }
+.wiki-fonte { margin-top: 28px; font-size: 14px; color: var(--ink-2); }

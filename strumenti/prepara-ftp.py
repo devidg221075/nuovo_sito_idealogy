@@ -106,6 +106,10 @@ VECCHI = [
     ('cosa-e-il-voip', 'telefonia-voip/'),
     ('tecnologia-voice-over-ip-voip', 'telefonia-voip/'),
     ('linea-(?:adsl|ftth|fttc-o-vdsl|hdsl-e-shdl|in-fibra-ottica-dedicata|dati-[a-z-]+)', 'connettivita-fibra/'),
+    ('(?:adsl|vdsl|hdsl)-[a-z0-9-]+', 'connettivita-fibra/'),
+    ('centralino-virtuale-cloud', 'centralino-cloud/'),
+    ('fax-facile-virtuale', 'telefonia-voip/'),
+    ('google[0-9]', ''),
     ('centralino-cloud-idealogy-pbx/advanced-call-routing', 'suite-voce/instradamento/'),
     ('centralino-cloud-idealogy-pbx/idealogy-fax-server', 'telefonia-voip/'),
     ('centralino-cloud-idealogy-pbx(?:/.*)?', 'centralino-cloud/'),
@@ -118,6 +122,9 @@ VECCHI = [
     ('POSTER\\ A3_1\\.pdf', 'assets/poster-ar4business.pdf'),
     ('(?:sitemap_index|wp-sitemap|(?:post|page|category|post_tag|author)-sitemap)\\.xml', 'sitemap.xml'),
 ]
+# Il .htaccess sul server non si tocca da uno zip (può avere righe dell'hosting): i vecchi indirizzi scoperti dopo la messa online
+# diventano anche una paginetta che rimanda subito, e Google la considera un trasloco definitivo
+PAGINETTE = {'vdsl-100mb': 'connettivita-fibra/', 'centralino-virtuale-cloud': 'centralino-cloud/', 'fax-facile-virtuale': 'telefonia-voip/', 'google3': ''}
 # pagine di esempio del vecchio tema grafico: tolte per sempre, Google le cancella dai risultati
 TOLTE = '(?:message-module|google-map|social-networks)-shortcode|sample-page(?:-2)?'
 
@@ -167,12 +174,12 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'condivisione-wifi.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
+    for nome in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'avvisi.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'condivisione-wifi.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
     shutil.copytree(RADICE / 'assets' / 'hero3d', USCITA / 'assets' / 'hero3d')
-    for nome in ('invia.php', 'conta.php', 'prezzi.php'):
+    for nome in ('invia.php', 'conta.php', 'prezzi.php', 'avviso.php'):
         shutil.copy(RADICE / nome, USCITA / nome)
     shutil.copytree(RADICE / 'lib', USCITA / 'lib', ignore=shutil.ignore_patterns('segreto.php', 'posta.php', 'dati.php', 'logos-chiave.php', 'logos-spesa.json'))
     # Chiave per il controllo «sei una persona» dei moduli: nuova a ogni pacchetto, mai su GitHub
@@ -180,7 +187,7 @@ def main():
     shutil.copytree(RADICE / 'assets' / 'email', USCITA / 'assets' / 'email')
     sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto', 'verifica-copertura', 'centralino-cloud', 'datacenter-cloud', 'intelligenza-artificiale', 'costruisci-in-3d', 'wifi-aziendale', 'pannello')
     for sezione in sezioni:
-        for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js', '.webp')):
+        for stile in sorted(f for f in (RADICE / sezione).rglob('*') if f.suffix in ('.css', '.js', '.webp', '.json')):
             dest = USCITA / stile.relative_to(RADICE)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(stile, dest)
@@ -189,8 +196,8 @@ def main():
         shutil.copy(RADICE / 'pannello' / nome, USCITA / 'pannello' / nome)
 
     v_css = versione(USCITA / 'assets' / 'sito.css')
-    # sito.js carica calendario.js, neve.js e logo-festa.js con lo stesso numero: se ne cambia uno, cambia il numero
-    v_js = hashlib.sha256(b''.join((USCITA / 'assets' / n).read_bytes() for n in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js'))).hexdigest()[:8]
+    # sito.js carica calendario.js, neve.js, logo-festa.js e avvisi.js con lo stesso numero: se ne cambia uno, cambia il numero
+    v_js = hashlib.sha256(b''.join((USCITA / 'assets' / n).read_bytes() for n in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'avvisi.js'))).hexdigest()[:8]
     # Testata 3D: un numero solo per motore e scene, che regia.js riusa per caricare gli altri file
     v_3d = hashlib.sha256(b''.join(f.read_bytes() for f in sorted((USCITA / 'assets' / 'hero3d').rglob('*.js')))).hexdigest()[:8]
     pagine = [RADICE / 'index.html'] + sorted(p for p in RADICE.glob('*/index.html') if USCITA not in p.parents)
@@ -226,6 +233,12 @@ def main():
     html = html.replace('href="#contenuto"', 'href="404.html#contenuto"')
     (USCITA / '404.html').write_text(html, encoding='utf-8')
     shutil.rmtree(USCITA / 'non-trovata')
+
+    if BASE == '/' and not PROVA:
+        for vecchio, nuovo in PAGINETTE.items():
+            (USCITA / vecchio).mkdir()
+            (USCITA / vecchio / 'index.html').write_text(f'<!DOCTYPE html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n<title>Idealogy</title>\n<meta http-equiv="refresh" content="0; url=/{nuovo}">\n'
+                f'<link rel="canonical" href="{DOMINIO}/{nuovo}">\n</head>\n<body><p>La pagina ha un nuovo indirizzo: <a href="/{nuovo}">vai alla pagina nuova</a>.</p></body>\n</html>\n', encoding='utf-8')
 
     # Mappa del sito per i motori di ricerca (non ci sono la pagina «non trovata» e quelle da non indicizzare)
     oggi = datetime.date.today().isoformat()

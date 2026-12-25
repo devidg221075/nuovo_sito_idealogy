@@ -46,3 +46,17 @@
   .mappa-piana{padding:16px}
   .mappa-fonte{padding:0 20px 16px}
 }
+/* I comuni trovati mentre scrivi, e il ritorno a tutta l'Italia */
+.mappa-campo{position:relative}
+.mappa-testi{z-index:3}
+.mappa-lista{position:absolute;z-index:4;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 40px rgba(4,8,30,.45)}
+.mappa-lista[hidden],.mappa-indietro[hidden]{display:none}
+.mappa-lista li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:6px 12px;box-sizing:border-box;border-radius:9px;font-size:16px;line-height:1.25;font-weight:600;cursor:pointer}
+.mappa-lista li span{flex:none;max-width:45%;font-size:14px;font-weight:500;color:var(--ink-2)}
+.mappa-lista li:hover,.mappa-lista li[aria-selected=true]{background:var(--sun)}
+.mappa-lista li:hover span,.mappa-lista li[aria-selected=true] span{color:var(--ink)}
+.mappa-indietro{position:absolute;z-index:2;top:20px;right:20px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:1.5px solid var(--navy-edge);border-radius:999px;background:var(--navy-2);color:#fff;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer}
+.mappa-indietro:hover{border-color:var(--sun);color:var(--sun)}
+.mappa-indietro svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mappa-piana.dentro [data-italia]{display:none}
+@media (max-width:600px){.mappa-indietro{top:12px;right:12px}}

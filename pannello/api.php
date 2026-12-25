@@ -5,7 +5,7 @@
  */
 require dirname(__DIR__) . '/lib/persona.php';
 require dirname(__DIR__) . '/lib/foto-3d.php';
-foreach (['base', 'accessi', 'email', 'richieste', 'conteggi', 'prezzi', 'impianti', 'google'] as $f) {
+foreach (['base', 'accessi', 'email', 'richieste', 'conteggi', 'prezzi', 'impianti', 'avvisi', 'google'] as $f) {
     require dirname(__DIR__) . "/lib/pannello/$f.php";
 }
 
@@ -126,7 +126,7 @@ $LEGGI = [
             'moduli' => MODULI_PANNELLO, 'allegati' => ['peso' => min(PESO_RISPOSTA, megabyte((string) ini_get('upload_max_filesize')), megabyte((string) ini_get('post_max_size')) - 100000), 'tipi' => array_keys(TIPI_ALLEGATO)], 'oggi' => date('Y-m-d'), 'giorni' => GIORNI_PROMESSI, 'copia' => (bool) impostazione('copia', true)];
     },
     'richieste' => function (array $d) {
-        return ['card' => card_richieste()] + elenco_richieste($d);
+        return ['card' => card_richieste(), 'avvisi' => avvisi_nel_pannello()] + elenco_richieste($d);
     },
     'richiesta' => function (array $d) {
         return dettaglio_richiesta((int) ($d['id'] ?? 0)) + ['pronte' => chiedi('SELECT id, titolo, modulo, testo FROM {pronte} ORDER BY usata DESC, titolo')->fetchAll()];
@@ -145,6 +145,9 @@ $LEGGI = [
     },
     'impianti' => function () {
         return ['righe' => elenco_impianti()];
+    },
+    'avvisi' => function () {
+        return ['ora' => ora_avviso(), 'servizi' => SERVIZI_AVVISO, 'righe' => avvisi_nel_pannello(true)];
     },
     'impostazioni' => function (array $d, array $io) {
         $mie = chiedi("SELECT chiave, tipo, visto, agente FROM {accessi} WHERE utente = ? AND tipo IN ('sessione', 'fidato') AND scade > ? ORDER BY visto DESC", [$io['id'], adesso()])->fetchAll();
@@ -228,6 +231,11 @@ $CAMBIA = [
             salva_impianto($d);
         }
         return ['righe' => elenco_impianti()];
+    },
+    // Gli avvisi li può accendere chiunque lavori nel pannello: un guasto non aspetta l'amministratore
+    'avviso' => function (array $d, array $io) {
+        salva_avviso($d, $io['nome']);
+        return ['ok' => true];
     },
     'profilo' => function (array $d, array $io) {
         if (isset($d['nome'])) {
