@@ -61,6 +61,7 @@ const URGENZE = ['Non funziona niente', 'Funziona male', 'È una domanda'];
 // Campi in più del modulo Verifica copertura.
 const POSTAZIONI = ['Fino a 5', 'Da 6 a 15', 'Da 16 a 30', 'Più di 30', 'Non so'];
 const LINEE = ['Nessuna linea', 'ADSL', 'FTTC (misto fibra-rame)', 'Fibra FTTH', 'Radio o FWA', 'Non so'];
+const PREFERENZE = ['FTTH (fibra fino alla sede)', 'FTTC (misto fibra-rame)', 'Consigliatemi voi'];
 // Campi in più del modulo Diventa partner.
 const TIPI_PARTNER = ['Impiantista o elettricista', 'Sistemista o assistenza informatica', 'Negozio di informatica o telefonia', 'Software house o agenzia web', 'Studio tecnico, consulente o amministratore', 'Agente o segnalatore', 'Altro mestiere'];
 // Costruiscilo in 3D: tipo => nome, come si chiama nella conferma, cosa si collega (uno, più di uno), interesse dell'elenco qui sopra.
@@ -350,6 +351,7 @@ $comune = riga('comune', 80);
 $provincia = mb_strtoupper(riga('provincia', 2));
 $postazioni = riga('postazioni', 30);
 $linea = riga('linea', 30);
+$preferenza = riga('preferenza', 40);
 $operatore = riga('operatore', 60);
 // Servizi di interesse (più scelte): si tengono solo quelli dell'elenco.
 $interessi = is_array($_POST['servizi'] ?? null)
@@ -416,6 +418,7 @@ if (!in_array($argomento, ARGOMENTI, true)) {
 $servizio = in_array($servizio, SERVIZI, true) ? $servizio : '';
 $postazioni = in_array($postazioni, POSTAZIONI, true) ? $postazioni : '';
 $linea = in_array($linea, LINEE, true) ? $linea : '';
+$preferenza = in_array($preferenza, PREFERENZE, true) ? $preferenza : '';
 $provincia = preg_match('/^[A-Z]{2}$/', $provincia) ? $provincia : '';
 $tipoPartner = in_array($tipoPartner, TIPI_PARTNER, true) ? $tipoPartner : '';
 $urgenza = in_array($urgenza, URGENZE, true) ? $urgenza : '';
@@ -516,6 +519,7 @@ $dati = [];
 if ($verifica) {
     $dati['Sede'] = ["$indirizzo\n$luogo", 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode("$indirizzo, $luogo"), 'Apri la mappa'];
     $dati['Interessa'] = implode("\n", $interessi);
+    $dati['Tra FTTH e FTTC'] = $preferenza === PREFERENZE[2] ? 'Vuole un consiglio da noi' : ($preferenza !== '' ? "Preferisce la $preferenza" : '');
     $dati['Linea attuale'] = $linea . ($operatore !== '' ? ($linea !== '' ? ' con ' : '') . $operatore : '');
     $dati['Persone in rete'] = $postazioni;
 } elseif ($partner) {

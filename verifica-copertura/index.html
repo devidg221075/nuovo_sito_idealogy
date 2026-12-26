@@ -71,7 +71,7 @@
    "name": "Se da me arriva la FTTH, posso scegliere?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sì: se la tua sede è coperta da FTTH scegli tu tra FTTH e FTTC (misto fibra-rame). Se la FTTH non arriva, la linea è la FTTC. FTTO e GBE sono su progetto."
+    "text": "Sì: se la tua sede è coperta da FTTH scegli tu tra FTTH e FTTC (misto fibra-rame), e puoi dircelo già nel modulo. Se la FTTH non arriva, la linea è la FTTC. FTTO e GBE sono su progetto."
    }
   },
   {
@@ -611,12 +611,20 @@
         <fieldset class="chips-box">
           <legend>Cosa ti interessa?</legend>
           <div class="chips">
-            <label><input type="checkbox" name="servizi[]" value="Connettività in fibra" checked>Fibra</label>
+            <label><input id="v-fibra" type="checkbox" name="servizi[]" value="Connettività in fibra" checked>Fibra</label>
             <label><input type="checkbox" name="servizi[]" value="Telefonia VoIP">Telefonia VoIP</label>
             <label><input type="checkbox" name="servizi[]" value="Centralino in cloud">Centralino in cloud</label>
             <label><input type="checkbox" name="servizi[]" value="Intelligenza artificiale">Intelligenza artificiale</label>
             <label><input type="checkbox" name="servizi[]" value="Web, domini ed email">Web, domini ed email</label>
             <label><input type="checkbox" name="servizi[]" value="Datacenter e cloud">Datacenter e cloud</label>
+          </div>
+        </fieldset>
+        <fieldset class="chips-box" data-solo-con="v-fibra">
+          <legend>FTTH o FTTC: se arrivano tutte e due, quale preferisci?</legend>
+          <div class="chips">
+            <label><input type="radio" name="preferenza" value="FTTH (fibra fino alla sede)">FTTH (fibra fino alla sede)</label>
+            <label><input type="radio" name="preferenza" value="FTTC (misto fibra-rame)">FTTC (misto fibra-rame)</label>
+            <label><input type="radio" name="preferenza" value="Consigliatemi voi">Consigliatemi voi</label>
           </div>
         </fieldset>
         <div class="field"><label for="v-msg">Note</label><textarea id="v-msg" name="messaggio" rows="4" placeholder="Es. orari in cui richiamarti, più sedi da collegare"></textarea></div>
@@ -681,7 +689,7 @@
     </details>
     <details class="acc">
       <summary>Se da me arriva la FTTH, posso scegliere?</summary>
-      <p>Sì: se la tua sede è coperta da FTTH scegli tu tra FTTH e FTTC (misto fibra-rame). Se la FTTH non arriva, la linea è la FTTC. FTTO e GBE sono su progetto.</p>
+      <p>Sì: se la tua sede è coperta da FTTH scegli tu tra FTTH e FTTC (misto fibra-rame), e puoi dircelo già nel modulo. Se la FTTH non arriva, la linea è la FTTC. FTTO e GBE sono su progetto.</p>
     </details>
     <details class="acc">
       <summary>Perché non mi proponete sempre la velocità più alta?</summary>
