@@ -70,6 +70,7 @@
 
 - I pulsanti dicono da dove si arriva, così l'email che riceve Idealogy lo riporta nell'oggetto («Preventivo – Negozi e retail – Nome»): `contatti/?preventivo=cartella#modulo` per «Chiedi un preventivo», `contatti/?info=cartella#modulo` per «Scrivici» e «Chiedi informazioni». Il «Scrivi» del menù resta senza.
 - I nomi stanno in due elenchi che devono restare **uguali**: `data-da` in `contatti/index.html` e `INTERESSI` in `invia.php`. Una pagina nuova si aggiunge in tutti e due.
+- Lo stesso vale per la domanda «FTTH o FTTC: se arrivano tutte e due, quale preferisci?» di Verifica copertura: le tre risposte in `verifica-copertura/index.html` e `PREFERENZE` in `invia.php`. È facoltativa e si vede solo se è scelta «Fibra» (`data-solo-con`). Il modulo chiede solo la preferenza: non dice mai se la fibra c'è.
 
 ## Privacy e cookie, a ogni aggiunta
 

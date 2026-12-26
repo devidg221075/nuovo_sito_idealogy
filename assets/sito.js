@@ -214,6 +214,12 @@ document.querySelectorAll('form[data-precompila]').forEach(f=>{
   new URLSearchParams(location.search).forEach((v,k)=>{ const c=f.elements[k]; if(c&&c.type!=='hidden'&&c.type!=='checkbox') c.value=v.slice(0,200); });
 });
 
+/* Domande che servono solo se è accesa un'altra scelta: data-solo-con="id della casella". Spente non si mandano */
+document.querySelectorAll('[data-solo-con]').forEach(x=>{
+  const c=document.getElementById(x.dataset.soloCon), vedi=()=>{ x.hidden=x.disabled=!c.checked; };
+  c.addEventListener('change',vedi); c.form.addEventListener('reset',()=>setTimeout(vedi)); vedi();
+});
+
 /* Esc chiude il modulo «Scrivi», poi i menù aperti */
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
