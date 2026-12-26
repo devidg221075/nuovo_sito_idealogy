@@ -527,6 +527,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 [data-festa="ognissanti"]{--festa:#4A3F6B}
 [data-festa="immacolata"]{--festa:#2A55AC}
 [data-festa="compleanno"]{--festa:#8A1F7A}
+[data-festa="capodanno"]{--festa:#7A5200}
 
 /* Testata 3D: la tela sta dietro ai testi. La classe .tre-d arriva da assets/hero3d/regia.js solo se il 3D funziona */
 .palco{display:none}

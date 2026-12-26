@@ -13,10 +13,12 @@ window.CALENDARIO = (() => {
   const fisso = (m, g, prima = 0) => a => [piu(giorno(a, m, g), -prima), giorno(a, m, g)];
 
   /* nome, parole nel cielo (due righe), quando (primo e ultimo giorno), etichetta se diversa da «AUGURI DA IDEALOGY». Se due feste durano uguale e cadono lo stesso giorno vince quella scritta prima:
-     il compleanno sta sopra a Pasquetta perché nel 2030 cadono insieme. */
+     il compleanno sta sopra a Pasquetta perché nel 2030 cadono insieme.
+     Fine anno: Natale fino al 29 dicembre (dal 27 «Buone Feste»), Capodanno il 30, il 31 e il 1° gennaio, di nuovo Natale dal 2 al 5, Befana il 6. */
   const FESTE = [
     ['befana', ['Buona', 'Befana'], fisso(1, 6)],
-    ['anno', a => ['Buon', String(a)], a => [giorno(a, 1, 1), giorno(a, 1, 5)]],
+    ['capodanno', a => ['Buon', String(a)], fisso(1, 1)],
+    ['feste', ['Buone', 'Feste'], a => [giorno(a, 1, 2), giorno(a, 1, 5)]],
     ['carnevale', ['Buon', 'Carnevale'], a => [piu(pasqua(a), -52), piu(pasqua(a), -47)]],
     ['sanvalentino', ['Buon', 'San Valentino'], fisso(2, 14, 1)],
     ['conforto', ['Madonna', 'del Conforto'], fisso(2, 15), 'MADONNA DEL CONFORTO'],
@@ -35,23 +37,24 @@ window.CALENDARIO = (() => {
     ['ognissanti', ['Buon', 'Ognissanti'], fisso(11, 1)],
     ['immacolata', ['Buona', 'Immacolata'], fisso(12, 8)],
     ['natale', ['Buon', 'Natale'], a => [giorno(a, 12, 1), giorno(a, 12, 26)]],
-    ['anno', a => ['Buon', String(a + 1)], a => [giorno(a, 12, 27), giorno(a, 12, 31)]]
+    ['feste', ['Buone', 'Feste'], a => [giorno(a, 12, 27), giorno(a, 12, 29)]],
+    ['capodanno', a => ['Buon', String(a + 1)], fisso(12, 31, 1), 'BUONA FINE E BUON INIZIO']
   ];
 
   const q = new URLSearchParams(location.search), finto = q.get('giorno'), oggi = /^\d{4}-\d\d-\d\d$/.test(finto || '') ? finto : new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
   const del = d => { const a = +d.slice(0, 4), durata = ([da, al]) => (Date.parse(al) - Date.parse(da)) / 864e5; return FESTE.map(f => [f, f[2](a)]).filter(([, [da, al]]) => d >= da && d <= al).sort((x, y) => durata(x[1]) - durata(y[1]))[0]?.[0]; };
-  const nome = n => FESTE.find(f => f[0] === n), g = oggi.slice(5), STAGIONI = ['primavera', 'estate', 'autunno', 'inverno'], stagione = q.get('stagione'), natale = q.get('natale');
+  const nome = n => FESTE.find(f => f[0] === n), g = oggi.slice(5), STAGIONI = ['primavera', 'estate', 'autunno', 'inverno'], NATALE = ['natale', 'feste', 'befana'], stagione = q.get('stagione'), natale = q.get('natale');
 
   let f = del(oggi), quale = g < '03-21' || g >= '12-21' ? 'inverno' : g < '06-21' ? 'primavera' : g < '09-23' ? 'estate' : 'autunno';
-  if (natale !== null) f = natale === 'no' ? (f && ['natale', 'anno', 'befana'].includes(f[0]) ? undefined : f) : nome(natale === 'befana' || natale === 'anno' ? natale : 'natale');
+  if (natale !== null) f = natale === 'no' ? (f && NATALE.includes(f[0]) ? undefined : f) : nome(natale === 'anno' ? 'capodanno' : NATALE.includes(natale) ? natale : 'natale');
   if (q.has('festa')) f = nome(q.get('festa'));
   if (stagione !== null) { f = undefined; quale = STAGIONI.includes(stagione) ? stagione : stagione === 'no' ? '' : quale; }
 
   /* Le parole possono dipendere dall'anno: gli auguri di fine anno portano il numero dell'anno che arriva, il compleanno (Idealogy è nata il 22 aprile 2011) quanti anni compie */
-  if (f && f[0] === 'anno') f = FESTE.filter(x => x[0] === 'anno')[g > '06-30' ? 1 : 0];
+  if (f && f[0] === 'capodanno') f = FESTE.filter(x => x[0] === 'capodanno')[g > '06-30' ? 1 : 0];
   const di = x => typeof x === 'function' ? x(+oggi.slice(0, 4)) : x, righe = f && di(f[1]), auguri = righe && righe.join(' ');
   return {
     FESTE, del, pasqua, ennesimo, oggi, stagione: quale,
-    festa: f ? { nome: f[0], righe, auguri, etichetta: di(f[3]) || auguri.toUpperCase() + ' DA IDEALOGY', natale: ['natale', 'anno', 'befana'].includes(f[0]), neve: f[0] === 'immacolata' } : null
+    festa: f ? { nome: f[0], righe, auguri, etichetta: di(f[3]) || auguri.toUpperCase() + ' DA IDEALOGY', natale: NATALE.includes(f[0]), neve: ['immacolata', 'capodanno'].includes(f[0]) } : null
   };
 })();

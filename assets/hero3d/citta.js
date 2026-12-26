@@ -60,7 +60,7 @@ HERO.scene.citta = gl => {
   };
   const merli = (x, z, w, top, ang) => { const n = 4; for (let i = 0; i < n; i++) for (const [a, b] of [[(i / (n - 1) - .5) * w, w / 2], [(i / (n - 1) - .5) * w, -w / 2], [w / 2, (i / (n - 1) - .5) * w], [-w / 2, (i / (n - 1) - .5) * w]]) casa(x + a * Math.cos(ang) - b * Math.sin(ang), z + a * Math.sin(ang) + b * Math.cos(ang), .3, .3, .42, ang, { tipo: 6, tetto: 0, y0: top, fondo: 0, arr: arrivo(x, z), seme: .5 }); };
 
-  /* Nelle feste: le aggiunte stanno in natale.js (Natale, Capodanno, Befana) e in festa.js + feste/ (tutte le altre), la città resta la stessa. */
+  /* Nelle feste: le aggiunte stanno in natale.js (Natale, Befana) e in festa.js + feste/ (tutte le altre), la città resta la stessa. */
   const lati = []; for (let q = 8; q < lung - 6; q += 3.1) for (const l of [-1, 1]) { const a = punto(q), b = punto(q + .5), dx = b[0] - a[0], dz = b[2] - a[2], n = Math.hypot(dx, dz), x = a[0] - dz / n * l * 1.25, z = a[2] + dx / n * l * 1.25; if (q < porta) lati.push([x, alt(x, z), z, -90 + q * 1.2]); }
   const festa = HERO.auguri ? HERO.natale(gl, HERO.auguri, { alt, faccia, strada: lati }) : HERO.vestita ? HERO.festa(gl, HERO.vestita.nome, HERO.vestita.righe, { alt, strada: lati, punto, daStrada, porta, lung }) : null;
 

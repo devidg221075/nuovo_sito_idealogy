@@ -1,4 +1,4 @@
-/* Il logo vestito a festa. Il logo vero non si tocca: è uno strato a parte, appoggiato sopra, con le stesse misure (come neve.js, che resta per Natale e Befana).
+/* Il logo vestito a festa. Il logo vero non si tocca: è uno strato a parte, appoggiato sopra, con le stesse misure (come neve.js, che resta dal 1° dicembre al 6 gennaio).
    Quale festa è lo dice assets/calendario.js; questo file lo carica sito.js solo in quei giorni.
    Per una festa nuova: una riga in VESTITI. Misure del logo: 486.5 x 94; le punte sono il puntino della i (90, 2.7), l'asta della d (153, 2.6), l'asta della l (293, 2.4); le lettere basse cominciano a 19.
    Con «riduci movimento» il vestito c'è ma sta fermo. */
@@ -55,6 +55,8 @@
     halloween: () => g(90.1, 14.4, zucca, '', '', .98) + g(226, 9, pipistrello, 'svolazza') + g(372, 8, pipistrello, 'svolazza', 'animation-delay:-2.4s', .84) + g(332, 20.4, p('M-7 0V-9C-7-14-4-17 0-17C4-17 7-14 7-9V0L4.6-2.4L2.4 0L0-2.4L-2.4 0L-4.6-2.4Z', '#fff') + o(-2.6, -10, 1.4, '#17131F') + o(2.6, -10, 1.4, '#17131F') + `<ellipse cx="0" cy="-6" rx="1.5" ry="2" fill="#17131F"/>`, 'saltella'),
     ognissanti: () => FIAMME + g(190, 14, margherita(7, '#FFE9A8', '#E8B53A')) + g(200, 16, margherita(5.4, '#fff', '#E8B53A')) + g(392, 14, margherita(7, '#fff', '#E8B53A')) + g(402, 16, margherita(5.4, '#FFE9A8', '#E8B53A')),
     immacolata: () => giri(12, i => { const u = i / 11, x = 166 + u * 114, y = 15 - Math.sin(u * Math.PI) * 11; return g(x, y, stella(5.2, '#FFD95A'), 'brilla', `animation-delay:${t1(-i * .37)}s`); }),
+    /* Capodanno: la neve resta (neve.js), qui ci sono i fuochi sopra le lettere e i coriandoli d'oro */
+    capodanno: () => [[126, 4, '#FFC928', 11, 0, 1], [192, 2, '#6FC3FF', 9, 1.1, .86], [258, 5, '#FF6A8A', 10, 2.0, .9], [330, 3, '#FFC928', 11, .6, .95], [392, 4, '#8FE388', 9, 1.6, .86], [456, 7, '#fff', 9, 2.5, .8]].map(([x, y, c, n, r, k]) => g(x, y, scoppio(c, n), 'scoppia', `animation-delay:${-r}s`, k)).join('') + vola(16, i => `<rect x="-2.2" y="-1.4" width="4.4" height="2.8" rx=".6" fill="${['#FFC928', '#FFE9A8', '#fff'][i % 3]}"/>`, false, 6, 478, 7),
     compleanno: () => g(90.1, 6, cappello('#FF3B8D', '#FFC928'), 'dondola') + g(170, 6, palloncino('#FF3B4E'), 'dondola largo', '', .9) + g(186, 9, palloncino('#FFC928'), 'dondola largo', 'animation-delay:-1s', .9) + g(306, 5, palloncino('#2FB6FF'), 'dondola largo', 'animation-delay:-2s', .9) + g(322, 8, palloncino('#21C064'), 'dondola largo', 'animation-delay:-.4s', .9) + coriandoli(20)
   };
   function coriandoliTre() { return vola(14, i => `<rect x="-2.4" y="-1.5" width="4.8" height="3" rx=".6" fill="${['#0B9A48', '#fff', '#E0232E'][i % 3]}"/>`, false, 6, 478, 7); }

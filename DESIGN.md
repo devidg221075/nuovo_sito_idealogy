@@ -40,7 +40,7 @@ colors:
   ok-ink: "#165A2E"
   ok-soft: "#DDF3E4"
   req: "#B42318"
-  natale: "#B3121D"   # solo versione di Natale della home, dal 1° dicembre al 5 gennaio
+  natale: "#B3121D"   # solo versione di Natale della home, dal 1° dicembre al 5 gennaio, tranne il 30, il 31 e il 1° (Capodanno)
   befana: "#6A2BB0"   # solo il 6 gennaio, al posto del rosso
 typography:
   fontFamily: "Poppins, system-ui, sans-serif"
@@ -295,6 +295,7 @@ I pezzi veri stanno in `assets/sito.css` (vedi `source` in testa). Qui c'è solo
 - **Colori:** solo blu notte, blu vivo, blu chiaro, giallo e bianco, con bagliore sulle parti luminose. I valori sono scritti nelle scene in formato WebGL e corrispondono alle variabili di `assets/sito.css`.
 - **Natale:** il rosso `--natale` `#B3121D` esiste solo per questa versione (etichetta della prima slide, slitta, luci), sempre insieme all'oro. Fuori dalle date di Natale (`assets/calendario.js`) non si usa.
 - **Befana (solo il 6 gennaio):** al posto del rosso il viola `--befana` `#6A2BB0`, con oro e arancio: etichetta, fazzoletto, lucine, palline dell'albero e scia sono tutti coordinati. Il rosso di Natale quel giorno non c'è.
+- **Capodanno (30 e 31 dicembre, 1° gennaio):** oro e blu notte, niente rosso di Natale. Etichetta bronzo `#7A5200`, orologio sul campanile, palco con l'anno a tubi luminosi su fondo scuro, brindisi, razzo e fuochi. La neve resta su tetti e logo.
 - **Stagioni:** negli altri giorni la città cambia con il calendario (`stagioni.js`). Ogni stagione ha un suo cielo e pochi elementi riconoscibili: primavera viola-rosa con alberi in fiore, papaveri e rondini; estate arancio con girasoli, lucciole e mongolfiere con il simbolo Idealogy; autunno ramato con foglie, stormo e luna grande; inverno blu con neve, luna piena, camini e pupazzo di neve. Finestre gialle, fibra e archi di luce restano **sempre uguali**: sono il marchio. Questi colori valgono solo dentro la scena, mai per testi, pulsanti o schede.
 - **Altre feste:** una scena per festa in `assets/hero3d/feste/`. La città, le finestre gialle, la fibra e gli archi di luce restano gli stessi; cambiano il cielo, le lucine, chi vola a scrivere gli auguri e i personaggi davanti alla porta. L'etichetta della prima slide prende il colore `--festa` della festa (testo bianco, bordo giallo, contrasto sempre sopra 6:1).
 - **Logo a festa:** `neve.js` e `logo-festa.js` appoggiano un disegno sopra il logo senza toccarlo. Pezzi piccoli, sulle punte delle lettere, mai sopra «Communications and Cloud Computing».
