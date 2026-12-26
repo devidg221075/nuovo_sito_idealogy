@@ -1,4 +1,4 @@
-/* Il motore delle feste comandate: lo usano tutte le scene in assets/hero3d/feste/ (Natale, Capodanno e Befana hanno il loro: natale.js).
+/* Il motore delle feste comandate: lo usano tutte le scene in assets/hero3d/feste/ (Natale e Befana hanno il loro: natale.js).
    La città resta la stessa: qui ci sono gli attrezzi per vestirla (lucine alle gronde, lanterne, bandierine, forme modellate, coriandoli, fuochi) e
    il volo che scrive gli auguri nel cielo. Ogni festa dice solo che cosa mettere: vedi il commento in fondo e un file qualsiasi in feste/.
    Il giorno e le parole li decide assets/calendario.js. Per vederne una in ogni momento: ?festa=nome */
@@ -201,7 +201,7 @@ HERO.festa = (gl, nome, parole, { alt, strada, punto, daStrada, porta, lung }) =
     /* Chi vola e quello che sta davanti alla porta sono solidi: si disegnano insieme alla città. */
     solidi(t, cam, pos, onda, Q, u) {
       const v = { vp: cam.m, M: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], occhio: pos, ora: t, passo: 0, luce: lim((onda + 1) * .1) };
-      pPezzi.usa(v); if (mC) mC.disegna(gl.TRIANGLES); if (F.solidi) F.solidi({ ...u, ...v, Q, cam });
+      pPezzi.usa(v); if (mC) mC.disegna(gl.TRIANGLES); if (F.solidi) F.solidi({ ...u, ...v, Q, cam, pezzo: (O, M4, passo = 0) => { O.maglia ||= M(O.d, SOLIDO); pPezzi.usa({ M: M4, passo }); O.maglia.disegna(gl.TRIANGLES); } });
       if (!Q.vola) return; pPezzi.usa({ ...v, luce: 1 }); const p = Q.rotto(t), A = V.norm(V.sub(Q.rotto(t + .06), Q.rotto(t - .06))), piatto = F.dritto ? V.norm([A[0], A[1] * (1 - F.dritto), A[2]]) : A, x = piatto, zz = V.norm(V.cross(x, [0, 1, 0])), y = V.cross(zz, x), k = Q.sc;
       for (const [a, b, c, s, f] of copie) { const o = [a * k, (b - aggancio) * k, c * k], q = k * s, z = [0, 1, 2].map(i => p[i] + x[i] * o[0] + y[i] * o[1] + zz[i] * o[2]); pPezzi.usa({ M: [x[0] * q, x[1] * q, x[2] * q, 0, y[0] * q, y[1] * q, y[2] * q, 0, zz[0] * q, zz[1] * q, zz[2] * q, 0, ...z, 1], passo: f }); mV.disegna(gl.TRIANGLES); }
     },
@@ -232,4 +232,5 @@ HERO.festa.attesa = () => Promise.race([document.fonts.load('600 100px Poppins',
    cortile       un'officina: quello che sta fermo davanti alla porta (AX, AZ, ay) e in città
    volo          un'officina: chi scrive gli auguri, rivolto verso destra (x), con lunga (quanto è lungo), aggancio (l'altezza del punto che scrive), copie (uno stormo) e scia
    sorge         senza volo: le luci salgono dalla città e compongono la scritta · lettere: i due colori della scritta
-   aria          quello che cade o sale: tipo di sagoma, quanti, colori, vento, grana */
+   aria          quello che cade o sale: tipo di sagoma, quanti, colori, vento, grana
+   solidi        per i pezzi che si muovono a modo loro (lancette, numeri che girano): pezzo(officina, matrice) li disegna; luciVive: punti di luce decisi a ogni fotogramma */
