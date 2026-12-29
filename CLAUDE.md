@@ -126,6 +126,16 @@ Serve solo a chi lavora in Idealogy: richieste ricevute e risposte, statistiche,
 - Le feste religiose restano sobrie: niente personaggi buffi né colori accesi.
 - Attrezzi comuni in `festa.js` da riusare, non da riscrivere: `persona`, `bandiera`, `festone`, `colomba`, `chioma`, `zucca`, `cuore`, `sagoma`. In estate le mongolfiere coprono la scritta: nelle feste si tolgono con `senzaPalloni`.
 
+## Accessibilità (richiesta dell'utente: va tenuta curata a ogni modifica)
+
+- L'icona con la persona apre il pannello: `assets/accesso.js`, stili in fondo a `assets/sito.css`, pagina `accessibilita/`. Senza JavaScript l'icona porta alla pagina.
+- **Dopo ogni modifica alle pagine** si lancia `python3 strumenti/controlla-accessibilita.py`: deve dire «0 da sistemare». Poi si prova la pagina nuova con la sola tastiera e con tutte le scelte accese (testo al 160%, a 320 pixel): niente fuori dallo schermo, niente tagliato.
+- Ogni immagine ha il suo `alt`, ogni campo la sua etichetta, ogni pulsante un nome che contiene la scritta che si vede. Quello che scorre di lato si raggiunge con la tastiera (`tabindex="0" role="region"` e un nome).
+- Le animazioni nuove rispettano `prefers-reduced-motion`: è così che funziona anche «Ferma le animazioni».
+- Le scelte restano nel browser (`idealogy-accesso`): non si mandano e non si contano. La voce è quella del dispositivo, mai un servizio esterno.
+- Se arriva un video o un audio servono i sottotitoli o il testo scritto, e si aggiorna `accessibilita/`.
+- Mai scrivere «certificato», «conforme» o «accessibile al 100%»: si dice qual è il riferimento (WCAG 2.2, livello AA) e a che punto siamo. I bollini AGCOM tengono i loro colori.
+
 ## Colori del sito
 - Colori sempre con le variabili di `assets/sito.css` (`var(--sun)`), mai con il codice. Se cambi un colore, un raggio o un componente, aggiorna anche `DESIGN.md` e rigenera lo screenshot della tavola.
 
