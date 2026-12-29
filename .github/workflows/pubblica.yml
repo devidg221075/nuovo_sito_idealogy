@@ -1,0 +1,65 @@
+# Pubblica il sito sul server. Istruzioni: README.md, «Pubblicare da GitHub».
+# È SPENTA finché mancano gli accessi (ambiente «sito-vero») e la variabile PUBBLICAZIONE non vale «accesa».
+# A mano si lancia da Actions: di partenza è una prova che non scrive niente.
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      azione:
+        description: Che cosa fare
+        type: choice
+        default: prova
+        options: [prova, pubblica, pubblica tutto]
+
+permissions:
+  contents: read
+
+# Una pubblicazione alla volta, e mai interrotta a metà
+concurrency:
+  group: pubblica-sito
+  cancel-in-progress: false
+
+jobs:
+  controlli:
+    name: Controlli
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.PUBBLICAZIONE == 'accesa')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Collegamenti
+        run: python3 strumenti/controlla-collegamenti.py | tee /dev/stderr | grep -q ", 0 da sistemare"
+      - name: Accessibilità
+        run: python3 strumenti/controlla-accessibilita.py
+      - name: PHP senza errori
+        run: find . -name '*.php' -not -path './design/*' -print0 | xargs -0 -n1 php -l > /dev/null
+
+  sito:
+    name: Sito
+    needs: controlli
+    environment: sito-vero   # qui stanno gli accessi, e qui GitHub aspetta l'approvazione
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 strumenti/prepara-ftp.py
+      - name: Server
+        env:
+          SITO_SERVER: ${{ secrets.SITO_SERVER }}
+          SITO_UTENTE: ${{ secrets.SITO_UTENTE }}
+          SITO_PASSWORD: ${{ secrets.SITO_PASSWORD }}
+          SITO_CARTELLA: ${{ secrets.SITO_CARTELLA }}
+          AZIONE: ${{ github.event_name == 'push' && 'pubblica' || inputs.azione }}
+        run: |
+          case "$AZIONE" in
+            pubblica) python3 strumenti/pubblica.py --pubblica ;;
+            "pubblica tutto") python3 strumenti/pubblica.py --pubblica --tutto ;;
+            *) python3 strumenti/pubblica.py ;;
+          esac

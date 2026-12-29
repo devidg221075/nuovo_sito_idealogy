@@ -72,6 +72,23 @@ Il `.htaccess` del sito vero fa anche questo: porta le pagine del vecchio sito a
 
 Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sito non scarica niente da altri server: font e icone sono nel pacchetto.
 
+## Pubblicare da GitHub
+
+`.github/workflows/pubblica.yml` prepara il sito, lo controlla e lo carica sul server con `strumenti/pubblica.py`. **È spenta** finché non si fanno i passi qui sotto. Lo zip a mano resta sempre possibile.
+
+Per accenderla:
+
+1. **Hosting**: crea un accesso FTP nuovo, solo per questo, che veda soltanto la cartella del sito. Serve il collegamento cifrato (FTPS).
+2. **GitHub → Settings → Environments → New environment**: nome `sito-vero`. Spunta «Required reviewers» e scegli chi approva; in «Deployment branches and tags» lascia solo `main`.
+3. Nella stessa pagina, **Environment secrets**: `SITO_SERVER` (nome del server, con `:porta` se non è la 21), `SITO_UTENTE`, `SITO_PASSWORD`, `SITO_CARTELLA` (la cartella del sito vista da quell'accesso, spesso `/`).
+4. **Actions → Pubblica il sito → Run workflow → prova**: dice quanti file cambierebbero e non scrive niente.
+5. Se la prova è giusta, rilancia con **pubblica** e guarda il sito.
+6. Per farla partire a ogni aggiornamento di `main`: **Settings → Secrets and variables → Actions → Variables**, `PUBBLICAZIONE` = `accesa`. Prima di caricare aspetta comunque l'approvazione. Per spegnerla, cancella la variabile.
+
+Che cosa garantisce: carica solo i file cambiati, non cancella niente, non tocca le chiavi (`lib/segreto.php`, `lib/posta.php`, `lib/dati.php`) né il `.htaccess` principale (se le regole cambiano, avvisa), si ferma se la cartella non è quella del sito. Per tornare indietro si annulla la modifica su `main` e si pubblica di nuovo.
+
+Il registro su GitHub è **pubblico**: non deve mai contenere il nome del server, la cartella o le sue risposte.
+
 ## Invio dei moduli (`invia.php`)
 
 - I moduli inviano una notifica interna e, se è presente un indirizzo email valido, una conferma al cliente («ti ricontattiamo entro 5 giorni lavorativi»). I modelli Idealogy contengono una versione HTML e una versione testuale e un'immagine diversa per ogni modulo (in `assets/email/`, si rifanno da `design/email/`). L’invio interno precede la conferma al cliente.
