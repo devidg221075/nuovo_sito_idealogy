@@ -362,7 +362,8 @@ function lavori_del_giorno(): void
         if (lavorativo(date('Y-m-d')) && (int) date('G') >= 8 && tocca_a_me('promemoria') && !promemoria()) {
             salva_impostazione('promemoria', date('Y-m-d') . ' r' . date('H'));   // non è partito: si riprova tra un'ora
         }
-        if (lavorativo(date('Y-m-d')) && (int) date('G') >= 8 && tocca_a_me('scadenze') && !avvisa_scadenze()) {
+        // Con un incidente aperto l'avviso parte anche di sabato e di domenica
+        if ((int) date('G') >= 8 && (lavorativo(date('Y-m-d')) || incidenti(true)) && tocca_a_me('scadenze') && !avvisa_scadenze()) {
             salva_impostazione('scadenze', date('Y-m-d') . ' r' . date('H'));
         }
     } catch (Throwable $e) {

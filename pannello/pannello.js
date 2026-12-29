@@ -3,7 +3,7 @@
 'use strict';
 (() => {
   const { h, ico } = PN, app = document.getElementById('app'), voce = document.getElementById('detto'), radice = document.documentElement;
-  let gettone = '', pagina = null, badge = null, giro = 0, qui = '', dentro = false, usato = Date.now(), timer = 0;
+  let gettone = '', pagina = null, badge = null, badgeP = null, giro = 0, qui = '', dentro = false, usato = Date.now(), timer = 0;
 
   /* ---------- Sportello ---------- */
   const chiedi = async (f, param = {}, corpo) => {
@@ -80,16 +80,17 @@
   };
 
   /* ---------- Dentro ---------- */
-  const VOCI = [['richieste', 'posta', 'Richieste'], ['statistiche', 'grafico', 'Statistiche', 'Numeri'], ['prezzi', 'euro', 'Prezzi'], ['impianti', 'wifi', 'Impianti Wi-Fi', 'Wi-Fi'], ['pronte', 'pronte', 'Risposte pronte', 'Pronte'], ['avvisi', 'megafono', 'Avvisi sul sito', 'Avvisi'], ['impostazioni', 'ingranaggio', 'Impostazioni', 'Opzioni']];
+  const VOCI = [['richieste', 'posta', 'Richieste'], ['statistiche', 'grafico', 'Statistiche', 'Numeri'], ['prezzi', 'euro', 'Prezzi'], ['impianti', 'wifi', 'Impianti Wi-Fi', 'Wi-Fi'], ['pronte', 'pronte', 'Risposte pronte', 'Pronte'], ['avvisi', 'megafono', 'Avvisi sul sito', 'Avvisi'], ['privacy', 'scudo', 'Privacy e dati', 'Privacy'], ['impostazioni', 'ingranaggio', 'Impostazioni', 'Opzioni']];
   PN.conta = c => { if (!badge) return; const t = c.attesa + c.scadute; badge.textContent = t || ''; badge.hidden = !t; badge.className = c.scadute ? 'rosso' : ''; badge.title = c.scadute ? `${t} da fare, ${c.scadute} oltre i 5 giorni` : `${t} da fare`; PN.dafare = t; titolo(); };
+  PN.contaPrivacy = x => { if (!badgeP || !x) return; badgeP.textContent = x.n || ''; badgeP.hidden = !x.n; badgeP.className = x.urgente ? 'rosso' : ''; badgeP.title = `${x.n} da fare`; };
   let nomePagina = ''; const titolo = () => { document.title = `${PN.dafare ? `(${PN.dafare}) ` : ''}${nomePagina} – Pannello Idealogy`; };
-  PN.rinfresca = async () => { try { const d = await PN.chiama('richieste', { vista: 'fare' }); PN.conta(d.card); return d; } catch { } };
+  PN.rinfresca = async () => { try { const d = await PN.chiama('richieste', { vista: 'fare' }); PN.conta(d.card); PN.contaPrivacy(d.privacy); return d; } catch { } };
   PN.ricarica = async () => { const x = await PN.chiama('io'); prendi(x); disegna(); await instrada(true); };
   const prendi = x => { gettone = x.gettone; Object.assign(PN, { io: x.io, persone: x.persone, moduli: x.moduli, allegati: x.allegati, oggi: x.oggi, copia: x.copia }); };
   const disegna = () => {
-    badge = h('b', { hidden: true }); pagina = h('main.pn-pag', { tabindex: -1 });
+    badge = h('b', { hidden: true }); badgeP = h('b', { hidden: true }); pagina = h('main.pn-pag', { tabindex: -1 });
     const esce = h('button', { type: 'button', 'aria-label': 'Esci dal pannello', title: 'Esci', onclick: async () => { try { await chiedi('esci', {}, {}); } catch { } history.replaceState(null, '', '#/richieste'); porta(entra, 'Sei uscito dal pannello.'); } }, ico('esci'));
-    app.replaceChildren(h('div.pn-carica', { 'aria-hidden': 'true' }), h('div.pn-tutto', h('header.pn-lato', h('a.pn-logo', { href: '#/richieste' }, h('img', { src: '../assets/logo-idealogy-breve.svg', alt: 'Idealogy, pannello', width: 186, height: 36 })), h('nav', { 'aria-label': 'Pannello' }, h('ul.pn-voci', VOCI.map(([k, i, t, corto]) => h('li', h('a', { href: '#/' + k, 'data-voce': k }, ico(i, 21), corto ? [h('span.solo-pc', t), h('span.solo-tel', corto)] : h('span', t), k === 'richieste' ? badge : ''))))), h('div.pn-io', h('a', { href: '#/impostazioni' }, PN.io.nome), esce)), pagina));
+    app.replaceChildren(h('div.pn-carica', { 'aria-hidden': 'true' }), h('div.pn-tutto', h('header.pn-lato', h('a.pn-logo', { href: '#/richieste' }, h('img', { src: '../assets/logo-idealogy-breve.svg', alt: 'Idealogy, pannello', width: 186, height: 36 })), h('nav', { 'aria-label': 'Pannello' }, h('ul.pn-voci', VOCI.map(([k, i, t, corto]) => h('li', h('a', { href: '#/' + k, 'data-voce': k }, ico(i, 21), corto ? [h('span.solo-pc', t), h('span.solo-tel', corto)] : h('span', t), k === 'richieste' ? badge : k === 'privacy' ? badgeP : ''))))), h('div.pn-io', h('a', { href: '#/impostazioni' }, PN.io.nome), esce)), pagina));
   };
   const avvia = async r => {
     gettone = r.gettone; try { const x = await chiedi('io'); prendi(x); } catch (e) { porta(entra, e.message); return; }
@@ -105,7 +106,7 @@
     if (nome === 'password' && /^[0-9a-f]{64}$/.test(chiave || '')) { porta(scegli, id, chiave); return; }
     if (!dentro) return; const ora = location.hash || '#/richieste'; if (!forza && ora === qui) return;
     if (PN.sporco && ora !== qui && !confirm('Hai prezzi non salvati. Esci lo stesso?')) { history.replaceState(null, '', qui); return; }
-    const vista = nome === 'richieste' && id ? 'richiesta' : nome === 'privacy' || VOCI.some(v => v[0] === nome) ? nome : 'richieste', voceOra = { richiesta: 'richieste', privacy: 'impostazioni' }[vista] || vista, stessa = qui.split('?')[0] === ora.split('?')[0], io = ++giro; qui = ora; PN.sporco = false;
+    const vista = nome === 'richieste' && id ? 'richiesta' : VOCI.some(v => v[0] === nome) ? nome : 'richieste', voceOra = { richiesta: 'richieste' }[vista] || vista, stessa = qui.split('?')[0] === ora.split('?')[0], io = ++giro; qui = ora; PN.sporco = false;
     document.querySelectorAll('[data-voce]').forEach(a => a.dataset.voce === voceOra ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     radice.classList.add('attende'); let nodo;
     try { nodo = await PN.viste[vista](new URLSearchParams(q), id); } catch (e) { if (e.gestito) return; nodo = h('div', h('div.lista', h('p.vuoto-qui', h('strong', e.stato === 404 ? 'Non c\'è più' : 'Non si apre'), e.message, h('br'), h('br'), e.stato === 404 ? h('a.b.vuoto', { href: '#/richieste' }, 'Torna alle richieste') : h('button.b.vuoto', { type: 'button', onclick: () => instrada(true) }, 'Riprova')))); }

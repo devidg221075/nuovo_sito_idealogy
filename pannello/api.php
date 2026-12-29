@@ -126,8 +126,10 @@ $LEGGI = [
         return ['io' => chi_sono($io), 'gettone' => $io['gettone'], 'persone' => array_map(function ($p) { return ['id' => (int) $p['id'], 'nome' => $p['nome'], 'attivo' => (bool) $p['attivo']]; }, chiedi('SELECT id, nome, attivo FROM {utenti} ORDER BY nome')->fetchAll()),
             'moduli' => MODULI_PANNELLO, 'allegati' => ['peso' => min(PESO_RISPOSTA, megabyte((string) ini_get('upload_max_filesize')), megabyte((string) ini_get('post_max_size')) - 100000), 'tipi' => array_keys(TIPI_ALLEGATO)], 'oggi' => date('Y-m-d'), 'giorni' => GIORNI_PROMESSI, 'copia' => (bool) impostazione('copia', true)];
     },
-    'richieste' => function (array $d) {
-        return ['card' => card_richieste(), 'avvisi' => avvisi_nel_pannello()] + elenco_richieste($d);
+    'richieste' => function (array $d, array $io) {
+        // Lo guarda chi amministra: quante cose aspettano in «Privacy e dati», e se c'è un incidente aperto
+        $capo = $io['ruolo'] === 'amministratore' ? ['privacy' => da_fare_privacy(), 'incidenti' => array_map(function ($i) { return ['accorti' => $i['dati']['accorti'], 'passo' => $i['prossimo']['nome'] ?? '', 'entro' => $i['prossimo']['entro'] ?? '']; }, incidenti(true))] : [];
+        return ['card' => card_richieste(), 'avvisi' => avvisi_nel_pannello()] + $capo + elenco_richieste($d);
     },
     'richiesta' => function (array $d) {
         return dettaglio_richiesta((int) ($d['id'] ?? 0)) + ['pronte' => chiedi('SELECT id, titolo, modulo, testo FROM {pronte} ORDER BY usata DESC, titolo')->fetchAll()];
@@ -150,9 +152,9 @@ $LEGGI = [
     'avvisi' => function () {
         return ['ora' => ora_avviso(), 'servizi' => SERVIZI_AVVISO, 'righe' => avvisi_nel_pannello(true)];
     },
+    // Chi collabora può solo segnare un incidente: il resto è di chi amministra
     'privacy' => function (array $d, array $io) {
-        amministratore($io);
-        return stato_privacy();
+        return $io['ruolo'] === 'amministratore' ? stato_privacy() : ['campi' => ['incidente' => CAMPI['incidente']], 'scelte' => SCELTE, 'ora' => adesso()];
     },
     'impostazioni' => function (array $d, array $io) {
         $mie = chiedi("SELECT chiave, tipo, visto, agente FROM {accessi} WHERE utente = ? AND tipo IN ('sessione', 'fidato') AND scade > ? ORDER BY visto DESC", [$io['id'], adesso()])->fetchAll();
@@ -163,7 +165,7 @@ $LEGGI = [
             $o += ['persone' => array_map(function ($p) {
                 return ['id' => (int) $p['id'], 'nome' => $p['nome'], 'email' => $p['email'], 'ruolo' => $p['ruolo'], 'promemoria' => (bool) $p['promemoria'], 'entrato' => $p['entrato'], 'invitato' => $p['password'] === '', 'telefono' => $p['otp'] !== ''];
             }, chiedi('SELECT * FROM {utenti} WHERE attivo = 1 ORDER BY nome')->fetchAll()),
-                'privacy' => ['mesi' => tempo('richieste'), 'fare' => count(array_filter(array_merge(diritti_aperti(), manutenzioni()), function ($x) { return $x['giorni'] <= GIORNI_AVVISO; }))],
+                'privacy' => ['mesi' => tempo('richieste'), 'fare' => da_fare_privacy()['n']],
                 'chiusure' => chiusure(), 'copia' => (bool) impostazione('copia', true), 'google' => $chiave ? ['sito' => impostazione('google_sito'), 'conto' => $chiave['client_email']] : null];
         }
         return $o;
@@ -379,6 +381,19 @@ $CAMBIA = [
         } else {
             throw new Avviso('Azione non riconosciuta.', 400);
         }
+        return ['ok' => true];
+    },
+    'scheda' => function (array $d, array $io) {
+        amministratore($io);
+        cambia_scheda($d, (int) $io['id']);
+        return ['ok' => true];
+    },
+    'incidente' => function (array $d, array $io) {
+        return ['ok' => true] + cambia_incidente($d, $io);
+    },
+    'nis2' => function (array $d, array $io) {
+        amministratore($io);
+        cambia_nis2($d, (int) $io['id']);
         return ['ok' => true];
     },
     // Con POST anche per cercare: l'email di una persona non deve finire nei registri del server

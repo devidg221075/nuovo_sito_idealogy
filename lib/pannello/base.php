@@ -8,7 +8,7 @@
  * Funziona con PHP 7.4 e 8.x, MySQL 5.6+ e MariaDB 10+.
  */
 
-const VERSIONE_TABELLE = 20261229; // la data dell'ultimo cambio alle tabelle (prima era 1): 27 dicembre 2026, registro; 29 dicembre, file tolti dal sito
+const VERSIONE_TABELLE = 20261230; // l'ultimo cambio alle tabelle (prima era 1): 20261227 registro, 20261229 file tolti dal sito, 20261230 schede
 // Lo zip aggiunge e sostituisce, ma non toglie: i file di pagine che non ci sono più li cancella il primo aggiornamento. Solo questi, uno per uno
 const FILE_TOLTI = ['costruisci-in-3d/condominio.webp', 'wifi-aziendale/condominio.webp', 'assets/hero3d/pagine/condominio.js', 'assets/hero3d/pagine/palazzo.js'];
 const GIORNI_PROMESSI = 5;        // «entro 5 giorni lavorativi», come promette il sito
@@ -156,6 +156,8 @@ function crea_tabelle(): void
         'oggi' => 'chi CHAR(32) NOT NULL PRIMARY KEY, giorno DATE NOT NULL, visto DATETIME NOT NULL, da VARCHAR(80) NOT NULL DEFAULT \'\', KEY giorno (giorno), KEY visto (visto)',
         // Cosa è stato fatto sui dati, e le richieste sui diritti con la loro scadenza. Mai nomi o recapiti dei clienti
         'registro' => 'id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, quando DATETIME NOT NULL, utente INT UNSIGNED NULL, tipo VARCHAR(10) NOT NULL, cosa VARCHAR(20) NOT NULL DEFAULT \'\', testo VARCHAR(400) NOT NULL, scade DATE NULL, fatto DATETIME NULL, KEY quando (quando), KEY tipo (tipo, fatto)',
+        // Trattamenti, fornitori, incidenti, intelligenza artificiale, formazione: i campi sono in schede.php. Mai nomi o recapiti dei clienti
+        'schede' => 'id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, tipo VARCHAR(12) NOT NULL, dati MEDIUMTEXT NOT NULL, aperta TINYINT NOT NULL DEFAULT 0, creata DATETIME NOT NULL, vista DATETIME NULL, utente INT UNSIGNED NULL, KEY tipo (tipo, aperta)',
         'prezzi' => 'codice VARCHAR(40) NOT NULL PRIMARY KEY, mese DECIMAL(9,2) NULL, attivazione DECIMAL(9,2) NULL, nota VARCHAR(250) NOT NULL DEFAULT \'\', visibile TINYINT NOT NULL DEFAULT 0, cambiato DATETIME NOT NULL, utente INT UNSIGNED NULL',
         'impianti' => 'id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, richiesta INT UNSIGNED NULL, quando DATE NOT NULL, attivita VARCHAR(20) NOT NULL, mq INT UNSIGNED NOT NULL, piani TINYINT UNSIGNED NOT NULL DEFAULT 1, stanze SMALLINT UNSIGNED NOT NULL DEFAULT 1,'
             . ' muri VARCHAR(12) NOT NULL, soffitti VARCHAR(12) NOT NULL DEFAULT \'normale\', stima_da SMALLINT UNSIGNED NOT NULL DEFAULT 0, stima_a SMALLINT UNSIGNED NOT NULL DEFAULT 0, stima_fuori SMALLINT UNSIGNED NOT NULL DEFAULT 0,'

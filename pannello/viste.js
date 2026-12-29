@@ -14,6 +14,8 @@
     d.append(h('div.fin', h('div.fin-t', h('h2', titolo), x), corpo)); d.addEventListener('close', () => { d.remove(); chiusa?.(); }); d.addEventListener('pointerdown', e => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); return d;
   };
   const sicuro = (titolo, testo, si, f) => { const e = h('p.err', { hidden: true }), b = h('button.b.rosso', { type: 'button' }, si), d = finestra(titolo, [h('p', testo), e, h('div.fin-giu', h('button.b.vuoto', { type: 'button', onclick: () => d.close() }, 'Annulla'), b)]); b.addEventListener('click', fai(b, async () => { await f(); d.close(); }, e)); };
+  const lunga = s => data(s, { day: 'numeric', month: 'long', year: 'numeric' }), quante = (n, una, tante) => n === 1 ? una : `${n} ${tante}`;
+  PN.pezzi = { chiama, manda, detto, capo, testa, campo, fai, finestra, sicuro, lunga, quante };
 
   /* ---------- Richieste ---------- */
   const VISTE = [['fare', 'Da fare'], ['risposte', 'Risposte'], ['chiuse', 'Chiuse'], ['tutte', 'Tutte'], ['spam', 'Spam']];
@@ -30,7 +32,7 @@
         : h('div.notte', h('span', 'Tempo rimasto'), h('div', h('strong', c.scadute ? 'Finito' : 'Tutto fatto'), h('small', c.scadute ? 'Restano solo richieste già scadute' : 'Nessuna richiesta aspetta una risposta'))));
   };
   V.richieste = async q => {
-    const vista = q.get('vista') || 'fare', filtri = { vista, cerca: q.get('cerca') || '', modulo: q.get('modulo') || '' }, d = await chiama('richieste', filtri); PN.conta(d.card);
+    const vista = q.get('vista') || 'fare', filtri = { vista, cerca: q.get('cerca') || '', modulo: q.get('modulo') || '' }, d = await chiama('richieste', filtri); PN.conta(d.card); PN.contaPrivacy(d.privacy);
     const vai = x => { const p = new URLSearchParams({ ...filtri, ...x }); [...p].forEach(([k, v]) => { if (!v || k === 'vista' && v === 'fare') p.delete(k); }); PN.vai('#/richieste' + (p.size ? '?' + p : '')); };
     const cerca = h('input', { type: 'search', placeholder: 'Cerca nome, azienda, testo', 'aria-label': 'Cerca tra le richieste', value: filtri.cerca }); let t = 0; cerca.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { PN.fuoco = 'cerca'; vai({ cerca: cerca.value.trim() }); }, 350); }); cerca.dataset.fuoco = 'cerca';
     const moduli = h('select', { 'aria-label': 'Da quale modulo', style: 'width:auto;border-radius:999px', onchange: e => vai({ modulo: e.target.value }) }, h('option', { value: '' }, 'Tutti i moduli'), Object.entries(PN.moduli).map(([k, v]) => h('option', { value: k, selected: k === filtri.modulo }, v)));
@@ -39,6 +41,7 @@
     if (altre) altre.addEventListener('click', fai(altre, async () => { const x = await chiama('richieste', { ...filtri, da }); da += 50; lista.append(...x.righe.map(rigaRichiesta)); if (!x.altre) altre.remove(); }));
     const niente = filtri.cerca || filtri.modulo ? ['Nessuna richiesta trovata', 'Prova con un\'altra parola o togli i filtri.'] : vista === 'fare' || vista === 'attesa' ? ['Tutto fatto', 'Quando arriva una richiesta dal sito la trovi qui.'] : vista === 'scadute' ? ['Nessuna scaduta', 'State rispondendo entro i 5 giorni promessi.'] : ['Ancora niente qui', ''];
     return h('div', testa('Richieste', d.card.media !== null ? `In media rispondete in ${n1(d.card.media)} ${d.card.media === 1 ? 'giorno lavorativo' : 'giorni lavorativi'}.` : 'Sul sito promettiamo una risposta entro 5 giorni lavorativi.', h('button.b.sole', { type: 'button', onclick: aggiungi }, ico('piu', 18), 'Aggiungi a mano')),
+      (d.incidenti || []).map(i => h('p.acceso', ico('scudo', 20), h('span', h('strong', 'Incidente aperto: '), i.passo ? `${i.passo}, entro ${PN.entroQuando(i.entro)}` : 'i passi sono fatti, resta da chiuderlo'), h('a.b.p', { href: '#/privacy?a=incidenti' }, 'Apri'))),
       accesoSulSito(d.avvisi || []), card(d.card),
       h('div.filtri', h('div.scelte', { role: 'group', 'aria-label': 'Quali richieste' }, VISTE.map(([k, v]) => h('button', { type: 'button', 'aria-pressed': String(sel === k), onclick: () => vai({ vista: k }) }, k === 'fare' && vista !== 'fare' && sel === 'fare' ? (vista === 'attesa' ? 'In attesa' : 'Non evase') : v, sel === k ? h('i', n(d.quante)) : ''))), h('div.pn-az', h('div.cerca', ico('cerca', 18), cerca), moduli)),
       d.righe.length ? lista : h('div.lista', h('p.vuoto-qui', h('strong', niente[0]), niente[1])), altre);
@@ -218,62 +221,6 @@
   };
   /* Nella pagina delle richieste, che si apre per prima: se sul sito c'è un avviso acceso si vede, così nessuno lo dimentica */
   const accesoSulSito = l => l.filter(a => a.stato !== 'risolto').map(a => h('p.acceso', { class: a.tipo === 'guasto' ? '' : 'calmo' }, ico('megafono', 20), h('span', h('strong', `${A.nome(a)} sul sito: `), a.titolo, a.vecchio ? '. Nessuno lo aggiorna da un po\': è ancora così?' : ''), h('a.b.p', { href: '#/avvisi' }, a.vecchio ? 'Aggiornalo' : 'Vedi')));
-
-  /* ---------- Privacy e dati (si apre da Impostazioni) ---------- */
-  const lunga = s => data(s, { day: 'numeric', month: 'long', year: 'numeric' }), quante = (n, una, tante) => n === 1 ? una : `${n} ${tante}`;
-  const scarica = (nome, testo) => { const a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + testo.replace(/\r?\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' })), download: nome }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4e3); };
-  const OGNI = { 1: 'Ogni mese', 3: 'Ogni 3 mesi', 6: 'Ogni 6 mesi', 12: 'Ogni anno' };
-  const TEMPO = { richieste: ['Richieste finite', 'Con allegati, risposte e appunti. Il tempo parte dalla risposta.'], spam: ['Messaggi di spam', 'Quelli che segni con «Spam» nella richiesta.'], totali: ['Totali delle visite', 'Anonimi: 25 mesi bastano per il confronto con l\'anno prima.'], registro: ['Registro delle modifiche', 'Quello in fondo a questa pagina.'] };
-  const FERMI = [['Percorsi delle visite', 'Chi ha visto cosa, e in che ordine, non viene registrato.', 'Non si salvano'], ['Codici contro robot e doppi conteggi', 'Non dicono chi è la persona.', '1 giorno'], ['Misure dei Wi-Fi installati', 'Senza nomi né indirizzi.', 'Restano']];
-  const dirittoNuovo = tipi => {
-    const cosa = h('select', Object.entries(tipi).map(([k, v]) => h('option', { value: k }, 'La persona ' + v))), di = h('input', { type: 'date', value: PN.oggi, max: PN.oggi, required: true }), e = h('p.err', { hidden: true }), b = h('button.b.sole', { type: 'submit' }, 'Segna la scadenza');
-    const f = h('form.griglia', h('p', { style: 'margin:0' }, 'Hai un mese di tempo per rispondere. Qui non servono nomi: basta sapere cosa chiede e quando è arrivata.'), campo('Che cosa chiede', cosa), campo('Quando è arrivata', di), e, h('div.fin-giu', b)), d = finestra('Richiesta sui dati', f);
-    f.addEventListener('submit', fai(b, async () => { await manda('privacy', { azione: 'diritto', cosa: cosa.value, arrivata: di.value }); d.close(); detto('Scadenza segnata'); PN.rifai(); }, e));
-  };
-  V.privacy = async () => {
-    const d = await chiama('privacy'), rq = (id, t, s, ...c) => h('section.rq', { id }, h('h2', t), h('p', s), c), azione = (corpo, msg) => async () => { await manda('privacy', corpo); detto(msg); PN.rifai(); };
-    const bot = (t, cl, f) => { const b = h('button.b.p', { type: 'button', class: cl }, t); b.addEventListener('click', fai(b, f)); return b; };
-    const entro = x => h('span.tag', { class: x.giorni < 0 ? 'rosso' : x.giorni <= 10 ? 'sole' : '' }, x.giorni < 0 ? `Scaduta il ${lunga(x.scade)}` : x.giorni === 0 ? 'Entro oggi' : `Entro il ${lunga(x.scade)}`);
-    const cosa = m => h('li', h('div', h('strong', m.nome), h('small', m.come, m.link ? [' ', h('a', { href: m.link, target: m.link.startsWith('#') ? null : '_blank' }, 'Apri')] : ''), m.fatto ? h('small', `Ultima volta: ${lunga(m.fatto)}`) : ''), h('div.scad', entro(m), h('div.pn-az',
-      m.fisso ? '' : h('select', { 'aria-label': `Ogni quanto: ${m.nome}`, onchange: async e => { try { await azione({ azione: 'ogni', id: m.id, mesi: +e.target.value }, 'Salvato')(); } catch (x) { detto(x.message, true); } } }, Object.entries(OGNI).map(([k, v]) => h('option', { value: k, selected: +k === m.mesi }, v))),
-      m.fisso && m.giorni > 60 ? h('small', 'Si apre il 1° gennaio') : bot('Fatto', 'vuoto', azione({ azione: 'fatto', id: m.id }, 'Segnato nel registro')))));
-    const diritto = x => h('li', h('div', h('strong', x.nome), h('small', `Arrivata il ${lunga(x.arrivata)}. La legge dà un mese per rispondere.`)), h('div.scad', entro(x), h('div.pn-az', bot('Abbiamo risposto', '', azione({ azione: 'diritto-fatto', id: x.id }, 'Segnato nel registro')))));
-
-    /* Un tempo più corto cancella subito quello che è già vecchio: prima si dice quanto */
-    const VIA = { richieste: ['una richiesta finita', 'richieste finite'], spam: ['un messaggio di spam', 'messaggi di spam'], totali: ['un giorno di statistiche', 'giorni di statistiche'], registro: ['una riga del registro', 'righe del registro'] };
-    const scegliTempo = (k, nome) => {
-      const t = d.tempi[k], detto1 = x => `${x} ${t.unita}`, s = h('select', { 'aria-label': `${nome}: per quanto tempo` }, t.scelte.map(([x]) => h('option', { value: x, selected: x === t.ora }, detto1(x))));
-      s.addEventListener('change', async () => {
-        const x = +s.value, via = t.scelte.find(y => y[0] === x)[1], va = azione({ azione: 'tempo', id: k, quanto: x }, `${nome}: ${detto1(x)}`);
-        if (via && x < t.ora) { s.value = t.ora; sicuro(`${nome}: tenere solo ${detto1(x)}?`, `Adesso ${via === 1 ? 'si cancella' : 'si cancellano'} ${quante(via, VIA[k][0], VIA[k][1])}. Non si può tornare indietro.`, 'Cancella e salva', va); return; }
-        try { await va(); } catch (e) { s.value = t.ora; detto(e.message, true); }
-      });
-      return h('div.scad', s);
-    };
-
-    /* Una persona: copia e cancellazione */
-    const chi = h('input', { type: 'text', required: true, maxlength: 254, autocomplete: 'off', spellcheck: 'false', placeholder: 'Email o telefono' }), eC = h('p.err', { hidden: true }), bC = h('button.b.p', { type: 'submit' }, 'Cerca'), esito = h('div', { 'aria-live': 'polite' });
-    const trovata = (righe, cerca) => {
-      if (!righe.length) return h('p.nota-dati', 'Nel pannello non c\'è niente con questo recapito. Cercalo anche nella casella info@idealogy.it.');
-      const e = h('p.err', { hidden: true }), caselle = righe.map(r => h('input', { type: 'checkbox', value: r.id, checked: r.sua })), scelte = () => caselle.filter(c => c.checked).map(c => +c.value);
-      const una = f => async () => { e.hidden = true; if (!scelte().length) { e.textContent = 'Scegli almeno una richiesta.'; e.hidden = false; return; } await f(scelte()); };
-      return h('div', h('ul.pers', righe.map((r, i) => h('li', h('label.spunta', { style: 'flex:1 1 240px' }, caselle[i], h('span', h('strong', r.nome), h('small', `${PN.moduli[r.modulo] || r.modulo}, ${lunga(r.arrivata)}`), r.sua ? '' : h('small', 'Il recapito compare solo nel testo: aprila e controlla prima di sceglierla.'))), h('a.b.p.vuoto', { href: '#/richieste/' + r.id }, 'Apri')))), e,
-        h('div.pn-az', { style: 'margin:16px 0 0' }, bot('Scarica una copia', '', una(async ids => { const r = await manda('persona-dati', { azione: 'copia', cerca, scelte: ids }); scarica(`dati-personali-${PN.oggi}.txt`, r.testo); detto('Copia scaricata'); })),
-          bot('Cancella', 'rosso', una(async ids => sicuro('Cancellare questi dati?', `Si ${ids.length === 1 ? 'cancella una richiesta' : `cancellano ${ids.length} richieste`} con allegati, risposte e appunti. Non si può tornare indietro.`, 'Cancella', async () => { await manda('persona-dati', { azione: 'cancella', cerca, scelte: ids }); detto('Dati cancellati dal pannello'); PN.rifai(); })))),
-        h('p.nota-dati', 'Rileggi la copia prima di mandarla: dentro ci sono anche i vostri appunti. I file allegati si scaricano dalla richiesta. La casella info@idealogy.it va controllata a parte.'));
-    };
-    const fC = h('form.pn-az', { style: 'align-items:end' }, h('div', { style: 'flex:1 1 260px' }, campo('L\'email o il telefono che ha lasciato', chi)), bC); fC.addEventListener('submit', fai(bC, async () => { const c = chi.value.trim(); esito.replaceChildren(); esito.replaceChildren(trovata((await manda('persona-dati', { azione: 'cerca', cerca: c })).righe, c)); }, eC));
-
-    const p = d.pulita, riga = r => `${data(r.quando, { day: '2-digit', month: '2-digit', year: 'numeric' })} ${r.quando.slice(11, 16)}`;
-    return h('div', h('a.torna', { href: '#/impostazioni' }, ico('indietro', 18), 'Impostazioni'), testa('Privacy e dati', 'Per quanto tempo teniamo i dati, cosa si cancella da solo e cosa dovete fare voi.'), h('div.pannelli',
-      rq('fare', 'Da fare', 'Quando mancano 10 giorni arriva un\'email agli amministratori. Quello che segni come fatto resta nel registro.', h('ul.pers', d.diritti.map(diritto), d.manutenzioni.sort((a, b) => a.scade < b.scade ? -1 : 1).map(cosa)), h('div.pn-az', { style: 'margin:16px 0 0' }, h('button.b.p.sole', { type: 'button', onclick: () => dirittoNuovo(d.tipi) }, ico('piu', 16), 'Una persona chiede dei suoi dati'))),
-      rq('tempi', 'Per quanto tempo', 'Passato il tempo, i dati si cancellano da soli ogni giorno. Il tempo più lungo che puoi scegliere è quello promesso nella pagina Privacy.',
-        h('ul.pers', Object.entries(TEMPO).map(([k, [nome, nota]]) => h('li', h('div', h('strong', nome), h('small', nota)), scegliTempo(k, nome))), FERMI.map(([nome, nota, t]) => h('li', h('div', h('strong', nome), h('small', nota)), h('span.tag', t)))),
-        d.aperte ? h('p.acceso', { style: 'margin:16px 0 0' }, h('span', `${quante(d.aperte, 'Una richiesta ancora aperta è più vecchia', 'richieste ancora aperte sono più vecchie')} di ${d.tempi.richieste.ora} mesi. Finché non la chiudi non si cancella.`), h('a.b.p', { href: '#/richieste?vista=scadute' }, 'Vedi')) : '',
-        h('div.pn-az', { style: 'margin:18px 0 0;justify-content:space-between' }, h('span', p ? `Ultima pulizia: ${quando(p.quando)}. ${p.tolte ? `${quante(p.tolte, 'Una richiesta cancellata', 'richieste cancellate')}.` : 'Non c\'erano richieste da cancellare.'} Nei prossimi 30 giorni ${d.prossime ? `se ne ${d.prossime === 1 ? 'cancella una' : `cancellano ${n(d.prossime)}`}` : 'non se ne cancella nessuna'}.` : 'La pulizia parte da sola ogni giorno, con la prima visita.'), bot('Pulisci adesso', 'vuoto', azione({ azione: 'pulisci' }, 'Pulizia fatta')))),
-      rq('persona', 'I dati di una persona', 'Se qualcuno chiede una copia dei suoi dati o la cancellazione, parti da qui. Prima controlla che sia davvero lei: scrivile all\'indirizzo che aveva lasciato.', fC, eC, esito),
-      rq('registro', 'Registro', 'Che cosa è stato fatto sui dati, quando e da chi. Serve a dimostrarlo se qualcuno lo chiede. Non contiene nomi di clienti.', d.registro.length ? [h('ul.pers', d.registro.slice(0, 12).map(r => h('li', h('div', r.testo, h('small', `${quando(r.quando)}, ${r.chi || 'in automatico'}`))))), h('div.pn-az', { style: 'margin:16px 0 0' }, h('button.b.p.vuoto', { type: 'button', onclick: () => scarica(`registro-dati-${PN.oggi}.txt`, 'REGISTRO DELLE OPERAZIONI SUI DATI – Idealogy S.r.l.\n\n' + d.registro.map(r => `${riga(r)}  ${r.testo} (${r.chi || 'automatico'})`).join('\n') + '\n') }, ico('scarica', 16), 'Scarica il registro'))] : h('p', { style: 'margin:0;color:var(--ink-2)' }, 'Ancora vuoto. La prima riga compare quando segni una cosa come fatta.'))));
-  };
 
   /* ---------- Impostazioni ---------- */
   V.impostazioni = async q => {

@@ -1,10 +1,13 @@
 <?php
 /*
  * Pannello Idealogy: privacy e dati. Per quanto si tengono le richieste, i dati di una persona (copia e cancellazione),
- * le cose da fare con la loro data e il registro di quello che è stato fatto.
+ * le cose da fare con la loro data e il registro di quello che è stato fatto. Le schede (trattamenti, fornitori, incidenti,
+ * NIS2, intelligenza artificiale, formazione) stanno in schede.php.
  *
  * Il registro serve a dimostrare cosa si fa: non contiene mai nomi, email o telefoni dei clienti.
  */
+
+require_once __DIR__ . '/schede.php';
 
 // Per quanto si tengono i dati: di serie i tempi decisi da Idealogy il 27 dicembre 2026. Si cambiano dal pannello, solo tra queste scelte.
 // Richieste, spam e totali hanno un massimo scritto nell'informativa privacy: per superarlo va cambiata prima quella pagina.
@@ -17,14 +20,19 @@ const TEMPI = [
 const GIORNI_AVVISO = 10;               // un'email quando mancano 10 giorni, poi una a settimana finché non è fatta
 const DIRITTI = ['accesso' => 'vuole una copia dei suoi dati', 'cancellazione' => 'vuole la cancellazione', 'correzione' => 'vuole correggere i suoi dati', 'opposizione' => 'si oppone all\'uso dei suoi dati', 'altro' => 'chiede altro sui suoi dati'];
 
-// Le cose che il pannello non può fare da solo. mesi: ogni quanto; prima: la prima volta; fisso: sempre lo stesso giorno dell'anno
+// Le cose che il pannello non può fare da solo. mesi: ogni quanto; prima: la prima volta; apre: si fa ogni anno, da quel giorno alla scadenza;
+// nis2: compare solo in quelle situazioni
 const MANUTENZIONI = [
     'posta' => ['nome' => 'Casella info@idealogy.it', 'come' => 'Cancella le email dei clienti più vecchie di {mesi} mesi, tranne quelle legate a un contratto. Il pannello si pulisce da solo, la casella no.', 'mesi' => 6, 'prima' => '2027-01-31'],
-    'registri' => ['nome' => 'Registri del server e copie di sicurezza', 'come' => 'Chiedi a chi segue il server per quanti giorni li tiene, e fattelo scrivere.', 'mesi' => 12, 'prima' => '2027-01-31'],
-    'fornitori' => ['nome' => 'Accordi con chi tratta dati per voi', 'come' => 'Posta, server, protezione dagli attacchi: con ognuno serve un accordo scritto (articolo 28 del GDPR).', 'mesi' => 12, 'prima' => '2027-01-31'],
-    'trattamenti' => ['nome' => 'Registro dei trattamenti', 'come' => 'È l\'elenco dei dati che usate, perché e per quanto tempo (articolo 30 del GDPR). Controlla che ci sia e che sia aggiornato.', 'mesi' => 12, 'prima' => '2027-01-31'],
+    'registri' => ['nome' => 'Registri del server e copie di sicurezza', 'come' => 'Chiedi a chi segue il server per quanti giorni li tiene, e fattelo scrivere. E provate a recuperare una copia: una copia mai provata non vale.', 'mesi' => 12, 'prima' => '2027-01-31'],
+    'fornitori' => ['nome' => 'Accordi con chi tratta dati per voi', 'come' => 'Con ognuno serve un accordo scritto (articolo 28 del GDPR). L\'elenco è in «Fornitori».', 'mesi' => 12, 'prima' => '2027-01-31', 'link' => '#/privacy?a=fornitori'],
+    'trattamenti' => ['nome' => 'Registro dei trattamenti', 'come' => 'L\'elenco dei dati che usate, perché e per quanto tempo (articolo 30 del GDPR). Le bozze sono già in «Trattamenti»: controllale.', 'mesi' => 12, 'prima' => '2027-01-31', 'link' => '#/privacy?a=trattamenti'],
+    'traffico' => ['nome' => 'Dati di traffico di telefono e Internet', 'come' => 'La legge dice per quanto si tengono (articolo 132 del Codice privacy). Chiedi ai fornitori chi li conserva: voi o loro?', 'mesi' => 12, 'prima' => '2027-01-31'],
     'dpo' => ['nome' => 'Responsabile della protezione dei dati (DPO)', 'come' => 'Il Garante mette le telecomunicazioni tra i settori dove di solito serve. Chiedi al consulente se vale anche per voi.', 'mesi' => 12, 'prima' => '2027-01-31'],
-    'nis2' => ['nome' => 'NIS2, registrazione ad ACN', 'come' => 'Si fa o si aggiorna dal 1° gennaio al 28 febbraio di ogni anno. Chiedi al consulente se riguarda anche voi.', 'mesi' => 12, 'prima' => '2027-02-28', 'fisso' => '02-28'],
+    'nis2' => ['nome' => 'NIS2, registrazione ad ACN', 'come' => 'Per chi fornisce telefono e Internet o registra domini la legge vale anche se l\'azienda è piccola. Ci si registra, o si aggiorna, dal 1° gennaio al 28 febbraio.', 'mesi' => 12, 'prima' => '2027-02-28', 'apre' => '01-01', 'nis2' => ['boh', 'attesa', 'si'], 'link' => '#/privacy?a=nis2'],
+    'nis2dati' => ['nome' => 'NIS2, aggiornamento dei dati su ACN', 'come' => 'Indirizzi IP, domini, amministratori, punto di contatto e sostituto. Si fa dal 15 aprile al 31 maggio.', 'mesi' => 12, 'prima' => '2027-05-31', 'apre' => '04-15', 'nis2' => ['si'], 'link' => '#/privacy?a=nis2'],
+    'ia' => ['nome' => 'Strumenti di intelligenza artificiale', 'come' => 'L\'elenco è ancora quello giusto? Chi ci parla viene avvisato?', 'mesi' => 6, 'prima' => '2027-01-31', 'link' => '#/privacy?a=ia'],
+    'formazione' => ['nome' => 'Formazione di chi lavora con voi', 'come' => 'Privacy, sicurezza e intelligenza artificiale. Segna chi l\'ha fatta e quando.', 'mesi' => 12, 'prima' => '2027-03-31', 'link' => '#/privacy?a=registro'],
     'accessi' => ['nome' => 'Chi può entrare nel pannello', 'come' => 'Togli l\'accesso a chi non lavora più con voi.', 'mesi' => 6, 'prima' => '2027-06-30', 'link' => '#/impostazioni?a=persone'],
     'pagine' => ['nome' => 'Pagine Privacy e Cookie', 'come' => 'Rileggile: dicono ancora quello che fate? E le regole sono cambiate?', 'mesi' => 6, 'prima' => '2027-06-30', 'link' => '../privacy/'],
 ];
@@ -129,11 +137,15 @@ function pulizia(int $utente = 0): int
 function manutenzioni(): array
 {
     $stato = impostazione('manutenzioni', []);
+    $nis2 = situazione_nis2();
     $o = [];
     foreach (MANUTENZIONI as $k => $m) {
         $s = is_array($stato[$k] ?? null) ? $stato[$k] : [];
         $scade = $s['scade'] ?? $m['prima'];
-        $o[] = ['id' => $k, 'nome' => $m['nome'], 'come' => str_replace('{mesi}', (string) tempo('richieste'), $m['come']), 'link' => $m['link'] ?? '', 'fisso' => isset($m['fisso']),
+        if (isset($m['nis2']) && !in_array($nis2['stato'], $m['nis2'], true)) {
+            continue;
+        }
+        $o[] = ['id' => $k, 'nome' => $m['nome'], 'come' => str_replace('{mesi}', (string) tempo('richieste'), $m['come']), 'link' => $m['link'] ?? '', 'fisso' => isset($m['apre']), 'apre' => isset($m['apre']) ? substr($scade, 0, 5) . $m['apre'] : '',
             'mesi' => (int) ($s['mesi'] ?? $m['mesi']), 'scade' => $scade, 'giorni' => giorni_fino($scade), 'fatto' => $s['fatto'] ?? null];
     }
     return $o;
@@ -165,8 +177,8 @@ function manutenzione_fatta(string $id, int $utente): void
         throw new Avviso('Questa voce non c\'è più.', 404);
     }
     $oggi = date('Y-m-d');
-    if ($m['fisso'] && $m['giorni'] > 60) {
-        throw new Avviso('È presto: si fa dal 1° gennaio.');
+    if ($m['fisso'] && $m['apre'] > date('Y-m-d')) {
+        throw new Avviso('È presto: si fa dal ' . data_italiana($m['apre']) . '.');
     }
     // Giorno fisso: vale per la scadenza in corso, la prossima è un anno dopo
     $scade = $m['fisso'] ? piu_mesi($m['scade'], 12) : piu_mesi($oggi, $m['mesi']);
@@ -179,7 +191,7 @@ function manutenzione_fatta(string $id, int $utente): void
 
 function manutenzione_ogni(string $id, int $mesi): void
 {
-    if (!in_array($mesi, [1, 3, 6, 12], true) || isset(MANUTENZIONI[$id]['fisso'])) {
+    if (!in_array($mesi, [1, 3, 6, 12], true) || isset(MANUTENZIONI[$id]['apre'])) {
         throw new Avviso('Scegli ogni quanto dall\'elenco.');
     }
     $fatto = impostazione('manutenzioni', [])[$id]['fatto'] ?? null;
@@ -209,17 +221,42 @@ function diritto_fatto(int $id, int $utente): void
     segna_registro('Risposto alla richiesta arrivata il ' . date('d/m/Y', strtotime($r['quando'])) . ': una persona ' . (DIRITTI[$r['cosa']] ?? DIRITTI['altro']) . '.', $utente);
 }
 
+// Le misure di sicurezza NIS2 hanno la data che scrive ACN: conta solo se non sono tutte fatte
+function scadenze_nis2(): array
+{
+    $s = situazione_nis2();
+    $fatte = count(array_filter($s['misure'], function ($m) { return $m['punto'] === 'si'; }));
+    if ($s['stato'] !== 'si' || $s['entro'] === '' || $fatte === count(MISURE_NIS2)) {
+        return [];
+    }
+    return [['nome' => 'NIS2, misure di sicurezza (' . $fatte . ' su ' . count(MISURE_NIS2) . ')', 'scade' => $s['entro'], 'giorni' => giorni_fino($s['entro'])]];
+}
+
+// Il numero accanto a «Privacy e dati» nel menù: scadenze vicine e incidenti aperti
+function da_fare_privacy(): array
+{
+    tabelle_pronte();
+    $aperti = count(incidenti(true));
+    $vicine = array_filter(array_merge(diritti_aperti(), manutenzioni(), scadenze_nis2()), function ($x) { return $x['giorni'] <= GIORNI_AVVISO; });
+    return ['n' => $aperti + count($vicine), 'urgente' => $aperti > 0 || count(array_filter($vicine, function ($x) { return $x['giorni'] < 0; })) > 0];
+}
+
 // Vero se non c'è niente da mandare o se è partita
 function avvisa_scadenze(): bool
 {
     require_once __DIR__ . '/email.php';
     tabelle_pronte();
     $detta = (string) impostazione('scadenze_email', '');
-    if ($detta !== '' && giorni_fino($detta) > -7) {
-        return true;
+    $aperti = incidenti(true);
+    if ($detta !== '' && giorni_fino($detta) > ($aperti ? -1 : -7)) {
+        return true;   // una a settimana; con un incidente aperto ogni giorno
     }
     $righe = [];
-    foreach (array_merge(diritti_aperti(), manutenzioni()) as $x) {
+    foreach ($aperti as $x) {
+        $p = $x['prossimo'];
+        $righe[] = [-1000, [indirizzo_sito() . 'pannello/#/privacy?a=incidenti', 'Incidente aperto' . ($p ? ': ' . $p['nome'] : ''), $p ? 'Entro il ' . quando_italiano($p['entro']) : 'I passi sono fatti: chiudilo', true]];
+    }
+    foreach (array_merge(diritti_aperti(), manutenzioni(), scadenze_nis2()) as $x) {
         if ($x['giorni'] <= GIORNI_AVVISO) {
             $n = $x['giorni'];
             $quando = $n < 0 ? 'Andava fatto entro il ' . date('d/m/Y', strtotime($x['scade'])) : ($n === 0 ? 'Entro oggi' : 'Entro il ' . date('d/m/Y', strtotime($x['scade'])));
@@ -239,7 +276,7 @@ function avvisa_scadenze(): bool
             'testo' => 'Quando l\'hai fatta, segnala nel pannello: resta scritta nel registro con la data.',
             'righe' => array_column($righe, 1),
             'pulsante' => [indirizzo_sito() . 'pannello/#/privacy', 'Apri Privacy e dati'],
-            'nota' => 'Questa email arriva quando mancano ' . GIORNI_AVVISO . ' giorni e poi una volta a settimana, finché non segni «Fatto».',
+            'nota' => $aperti ? 'Finché c\'è un incidente aperto questa email arriva ogni giorno.' : 'Questa email arriva quando mancano ' . GIORNI_AVVISO . ' giorni e poi una volta a settimana, finché non segni «Fatto».',
         ]) || $ok;
     }
     if ($ok) {
@@ -266,6 +303,7 @@ function cambia_tempo(string $cosa, int $quanto, int $utente): void
 
 function stato_privacy(): array
 {
+    prepara_schede();
     $tempi = [];
     foreach (TEMPI as $k => $t) {
         $via = [];
@@ -278,6 +316,8 @@ function stato_privacy(): array
         'tempi' => $tempi, 'prossime' => quanti_scaduti('richieste', tempo('richieste'), date('Y-m-d H:i:s', strtotime('+30 days'))) + quanti_scaduti('spam', tempo('spam'), date('Y-m-d H:i:s', strtotime('+30 days'))),
         'aperte' => numero_db("SELECT COUNT(*) FROM {richieste} WHERE stato = 'aperta' AND arrivata < ?", [limite('richieste', tempo('richieste'))]), 'richieste' => numero_db('SELECT COUNT(*) FROM {richieste}'),
         'pulita' => impostazione('pulita'), 'diritti' => diritti_aperti(), 'manutenzioni' => manutenzioni(), 'tipi' => DIRITTI,
+        'campi' => CAMPI, 'scelte' => SCELTE, 'schede' => array_combine(array_keys(NOMI_SCHEDE), array_map('schede', array_keys(NOMI_SCHEDE))), 'incidenti' => incidenti(), 'ora' => adesso(),
+        'nis2' => situazione_nis2() + ['stati' => STATI_NIS2, 'elenco' => MISURE_NIS2, 'scadenze' => scadenze_nis2()], 'badge' => da_fare_privacy(),
         'registro' => chiedi("SELECT r.quando, r.testo, u.nome AS chi FROM {registro} r LEFT JOIN {utenti} u ON u.id = r.utente ORDER BY r.quando DESC, r.id DESC LIMIT 1000")->fetchAll(),
     ];
 }
