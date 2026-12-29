@@ -410,7 +410,7 @@ if (($verifica || $wifi) && $cap !== '' && !preg_match('/^[0-9]{5}$/', $cap)) {
     rispondi(422, 'Controlla il CAP: sono 5 cifre.');
 }
 if (empty($_POST['privacy'])) {
-    rispondi(422, "Per inviare il messaggio serve il consenso all'informativa privacy.");
+    rispondi(422, "Per inviare il messaggio conferma di aver letto l'informativa privacy.");
 }
 if (!in_array($argomento, ARGOMENTI, true)) {
     $argomento = 'Altro';
@@ -591,7 +591,7 @@ list($html, $testo) = email_interna([
     'messaggio' => $messaggio,
     'pannello' => $numero ? indirizzo_sito() . 'pannello/#/richieste/' . $numero : '',
     'dati' => array_filter($dati, function ($d) { return $d !== ''; }),
-    'coda' => "Arrivata dal modulo $modulo di idealogy.it$percorso. Informativa privacy accettata il $giorno " . date('Y') . ' alle ' . date('H:i') . '.'
+    'coda' => "Arrivata dal modulo $modulo di idealogy.it$percorso. Informativa privacy letta il $giorno " . date('Y') . ' alle ' . date('H:i') . '.'
         . ($email !== '' ? ' Se rispondi a questa email, la risposta va direttamente a ' . ($prima !== '' ? $prima : 'chi ha scritto') . '.' : ' Non ha lasciato un indirizzo email: va richiamato per telefono.'),
 ]);
 if (!invia_email_modulo(DESTINATARIO, $oggetto, $html, $testo, $email, $nome, 'Sito Idealogy', ['logo' => 'logo-email.png'] + ($foto !== '' ? ['foto' => ['in-3d.jpg', $foto]] : []), false, $piantine ?? [])) {

@@ -8,9 +8,9 @@
  * Funziona con PHP 7.4 e 8.x, MySQL 5.6+ e MariaDB 10+.
  */
 
-const VERSIONE_TABELLE = 1;
+const VERSIONE_TABELLE = 20261227; // la data dell'ultimo cambio alle tabelle (prima era 1): 27 dicembre 2026, registro
 const GIORNI_PROMESSI = 5;        // «entro 5 giorni lavorativi», come promette il sito
-const MESI_CONSERVAZIONE = 24;    // come scritto nell'informativa privacy
+const MESI_CONSERVAZIONE = 24;    // il massimo scritto nell'informativa privacy: dal pannello si può solo accorciare
 
 defined('DESTINATARIO') || define('DESTINATARIO', 'info@idealogy.it');
 defined('MITTENTE') || define('MITTENTE', 'info@idealogy.it');
@@ -152,6 +152,8 @@ function crea_tabelle(): void
         'conteggi' => 'giorno DATE NOT NULL, cosa VARCHAR(12) NOT NULL, valore VARCHAR(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL, visite INT UNSIGNED NOT NULL DEFAULT 0, pagine INT UNSIGNED NOT NULL DEFAULT 0, PRIMARY KEY (giorno, cosa, valore)',
         // Serve a non contare due volte la stessa visita: un codice che non si può leggere, cancellato ogni notte
         'oggi' => 'chi CHAR(32) NOT NULL PRIMARY KEY, giorno DATE NOT NULL, visto DATETIME NOT NULL, da VARCHAR(80) NOT NULL DEFAULT \'\', KEY giorno (giorno), KEY visto (visto)',
+        // Cosa è stato fatto sui dati, e le richieste sui diritti con la loro scadenza. Mai nomi o recapiti dei clienti
+        'registro' => 'id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, quando DATETIME NOT NULL, utente INT UNSIGNED NULL, tipo VARCHAR(10) NOT NULL, cosa VARCHAR(20) NOT NULL DEFAULT \'\', testo VARCHAR(400) NOT NULL, scade DATE NULL, fatto DATETIME NULL, KEY quando (quando), KEY tipo (tipo, fatto)',
         'prezzi' => 'codice VARCHAR(40) NOT NULL PRIMARY KEY, mese DECIMAL(9,2) NULL, attivazione DECIMAL(9,2) NULL, nota VARCHAR(250) NOT NULL DEFAULT \'\', visibile TINYINT NOT NULL DEFAULT 0, cambiato DATETIME NOT NULL, utente INT UNSIGNED NULL',
         'impianti' => 'id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, richiesta INT UNSIGNED NULL, quando DATE NOT NULL, attivita VARCHAR(20) NOT NULL, mq INT UNSIGNED NOT NULL, piani TINYINT UNSIGNED NOT NULL DEFAULT 1, stanze SMALLINT UNSIGNED NOT NULL DEFAULT 1,'
             . ' muri VARCHAR(12) NOT NULL, soffitti VARCHAR(12) NOT NULL DEFAULT \'normale\', stima_da SMALLINT UNSIGNED NOT NULL DEFAULT 0, stima_a SMALLINT UNSIGNED NOT NULL DEFAULT 0, stima_fuori SMALLINT UNSIGNED NOT NULL DEFAULT 0,'

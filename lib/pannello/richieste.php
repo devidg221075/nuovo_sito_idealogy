@@ -1,8 +1,10 @@
 <?php
 /*
  * Pannello Idealogy: le richieste arrivate dai moduli, le risposte, i promemoria.
- * Stati: «aperta» (aspetta una risposta), «risposta» (risposto per e-mail o per telefono), «chiusa» (non serve rispondere).
+ * Stati: «aperta» (aspetta una risposta), «risposta» (risposto per e-mail o per telefono), «chiusa» (non serve rispondere),
+ * «spam» (non è una richiesta: non si conta e si cancella dopo pochi giorni).
  */
+require_once __DIR__ . '/privacy.php';
 
 const MODULI_PANNELLO = ['home' => 'Scrivici', 'contatti' => 'Contatti', 'assistenza' => 'Assistenza', 'verifica' => 'Verifica copertura', 'partner' => 'Diventa partner', 'ufficio' => 'Costruiscilo in 3D', 'wifi' => 'Wi-Fi aziendale', 'mano' => 'Inserita a mano'];
 const PEZZO = 400000;
@@ -109,7 +111,7 @@ function card_richieste(): array
     $tempi = chiedi("SELECT arrivata, risolta FROM {richieste} WHERE stato = 'risposta' AND risolta > ? AND inserita IS NULL ORDER BY risolta DESC LIMIT 200", [date('Y-m-d H:i:s', strtotime('-90 days'))])->fetchAll();
     $giorni = array_map(function ($t) { return max(0, restano(substr($t['risolta'], 0, 10), substr($t['arrivata'], 0, 10))); }, $tempi);
     return [
-        'ricevute' => numero_db('SELECT COUNT(*) FROM {richieste} WHERE arrivata > ?', [$mese]),
+        'ricevute' => numero_db("SELECT COUNT(*) FROM {richieste} WHERE arrivata > ? AND stato <> 'spam'", [$mese]),
         'attesa' => numero_db("SELECT COUNT(*) FROM {richieste} WHERE stato = 'aperta' AND scade >= ?", [$oggi]),
         'inviate' => numero_db("SELECT COUNT(*) FROM {richieste} WHERE stato = 'risposta' AND risolta > ?", [$mese]),
         'scadute' => numero_db("SELECT COUNT(*) FROM {richieste} WHERE stato = 'aperta' AND scade < ?", [$oggi]),
@@ -133,6 +135,8 @@ function elenco_richieste(array $f): array
         $dove[] = "stato = 'risposta'";
     } elseif ($vista === 'chiuse') {
         $dove[] = "stato = 'chiusa'";
+    } else {
+        $dove[] = 'stato ' . ($vista === 'spam' ? '=' : '<>') . " 'spam'";
     }
     if (isset(MODULI_PANNELLO[$f['modulo'] ?? ''])) {
         $dove[] = 'modulo = ?';
@@ -177,7 +181,7 @@ function dettaglio_richiesta(int $id): array
     $impianto = $r['modulo'] === 'wifi' || $r['progetto'] !== '' && $r['progetto'] !== null ? riga_db('SELECT id FROM {impianti} WHERE richiesta = ? LIMIT 1', [$id]) : null;
     return riga_elenco($r) + ['email' => $r['email'], 'telefono' => $r['telefono'], 'attivita' => $r['attivita'], 'luogo' => $r['luogo'], 'oggetto' => $r['oggetto'], 'rispondi' => $r['rispondi'], 'messaggio' => (string) $r['messaggio'],
         'dati' => json_decode((string) $r['dati'], true) ?: [], 'progetto' => (string) $r['progetto'], 'stima' => $r['stima'], 'diario' => $diario, 'allegati' => $allegati, 'simili' => $simili, 'stesse' => $stesse,
-        'impianto' => $impianto ? (int) $impianto['id'] : null, 'cancellazione' => date('Y-m-d', strtotime(($r['risolta'] ?? $r['arrivata']) . ' +' . MESI_CONSERVAZIONE . ' months'))];
+        'impianto' => $impianto ? (int) $impianto['id'] : null, 'mesi' => tempo('richieste'), 'cancellazione' => cancellazione($r)];
 }
 
 function scrivi_diario(int $id, int $utente, string $tipo, string $testo = '', string $oggetto = ''): int
@@ -197,6 +201,8 @@ function cambia_stato(int $id, int $utente, string $azione, string $testo): void
         chiedi("UPDATE {richieste} SET stato = 'risposta', risolta = COALESCE(risolta, ?), segue = COALESCE(segue, ?) WHERE id = ?", [adesso(), $utente, $id]);
     } elseif ($azione === 'chiudi') {
         chiedi("UPDATE {richieste} SET stato = 'chiusa', risolta = COALESCE(risolta, ?) WHERE id = ?", [adesso(), $id]);
+    } elseif ($azione === 'spam') {
+        chiedi("UPDATE {richieste} SET stato = 'spam', risolta = ? WHERE id = ?", [adesso(), $id]);
     } elseif ($azione === 'riapri') {
         // Riaperta: i cinque giorni ripartono da oggi
         chiedi("UPDATE {richieste} SET stato = 'aperta', risolta = NULL, scade = ? WHERE id = ?", [scadenza(adesso()), $id]);
@@ -325,7 +331,7 @@ function salva_progetto(int $id, int $utente, string $codice, string $stima, str
     scrivi_diario($id, $utente, 'progetto', $riassunto);
 }
 
-/* ---------- Lavori del giorno: promemoria e pulizia ----------
+/* ---------- Lavori del giorno: promemoria, scadenze e pulizia (queste due in privacy.php) ----------
    Non serve programmare niente sul server: li fa partire la prima visita al sito (o al pannello) della giornata. */
 
 function tocca_a_me(string $lavoro, bool $riprova = false): bool
@@ -355,6 +361,9 @@ function lavori_del_giorno(): void
         }
         if (lavorativo(date('Y-m-d')) && (int) date('G') >= 8 && tocca_a_me('promemoria') && !promemoria()) {
             salva_impostazione('promemoria', date('Y-m-d') . ' r' . date('H'));   // non è partito: si riprova tra un'ora
+        }
+        if (lavorativo(date('Y-m-d')) && (int) date('G') >= 8 && tocca_a_me('scadenze') && !avvisa_scadenze()) {
+            salva_impostazione('scadenze', date('Y-m-d') . ' r' . date('H'));
         }
     } catch (Throwable $e) {
         error_log('Idealogy: lavori del giorno del pannello non riusciti.');
@@ -397,17 +406,6 @@ function promemoria(): bool
         ]) || $ok;
     }
     return $ok || !$chi;
-}
-
-function pulizia(): void
-{
-    $limite = date('Y-m-d H:i:s', strtotime('-' . MESI_CONSERVAZIONE . ' months'));
-    foreach (chiedi('SELECT id FROM {richieste} WHERE COALESCE(risolta, arrivata) < ? LIMIT 100', [$limite])->fetchAll() as $r) {
-        elimina_richiesta((int) $r['id']);
-    }
-    chiedi('DELETE FROM {oggi} WHERE giorno < ?', [date('Y-m-d')]);
-    chiedi('DELETE FROM {accessi} WHERE scade < ?', [adesso()]);
-    chiedi('DELETE FROM {tentativi} WHERE quando < ?', [date('Y-m-d H:i:s', time() - 86400)]);
 }
 
 // Cambiano le chiusure dell'azienda: si rifanno i conti delle richieste aperte

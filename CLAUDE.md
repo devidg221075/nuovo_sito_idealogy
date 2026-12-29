@@ -74,7 +74,7 @@
 
 ## Privacy e cookie, a ogni aggiunta
 
-Richiesta di Idealogy: **ogni volta che si aggiunge qualcosa** si controlla che banner (`bannerConsenso` in `assets/sito.js`), `privacy/` e `cookie/` lo dicano, nello stesso commit. Le domande da farsi:
+Richiesta di Idealogy: **ogni volta che si aggiunge qualcosa** si controlla che banner (`bannerConsenso` in `assets/sito.js`), `privacy/` e `cookie/` lo dicano, nello stesso commit. Nei moduli la casella dice «Ho letto l'informativa privacy e chiedo di essere ricontattato»: non è un consenso, perché rispondere a chi scrive non lo richiede (art. 6.1.b GDPR). Le domande da farsi:
 - raccoglie un dato nuovo, o lo manda in un'email o a qualcuno di nuovo?
 - salva qualcosa nel browser o sul server, e per quanto?
 - carica qualcosa da fuori? Se sì, solo dopo il consenso, e va nominato nel banner.
@@ -94,6 +94,7 @@ Serve solo a chi lavora in Idealogy: richieste ricevute e risposte, statistiche,
 - **Tempi**: cinque giorni lavorativi, senza festivi e senza le chiusure scritte in Impostazioni. Il promemoria parte quando mancano 2 giorni, l'ultimo giorno e ogni giorno lavorativo se è scaduta.
 - **Statistiche**: senza cookie, solo totali del giorno (`lib/pannello/conteggi.php`). Non si aggiunge niente che permetta di riconoscere una persona. Se si conta una cosa nuova, prima si aggiorna `privacy/`.
 - **Prezzi**: si scrivono solo nel pannello e il sito li legge da `prezzi.php`. Nelle pagine il posto è segnato con `data-prezzo`, il testo di partenza resta «su richiesta».
+- **Privacy e dati** (`#/privacy`, da Impostazioni, solo amministratori; `lib/pannello/privacy.php`): per quanto si tengono richieste finite, spam, totali delle visite e registro (`TEMPI`: 24 mesi, 30 giorni, 25 mesi, 24 mesi, decisi da Idealogy; il massimo dei primi tre è scritto in `privacy/` e deve restare uguale), copia e cancellazione dei dati di una persona, cose da fare con la data (`MANUTENZIONI`, con un'email di promemoria) e registro. Nel registro **mai nomi o recapiti di clienti**. Le richieste ancora aperte non si cancellano da sole.
 - **Avvisi sul sito** (guasti, manutenzioni, comunicazioni): si accendono solo dal pannello, voce «Avvisi», e li può accendere anche un collaboratore. Regole e orari in `lib/pannello/avvisi.php`; il sito li legge da `avviso.php` e li mostra con `assets/avvisi.js`: barra in cima a ogni pagina e «Stato dei servizi» in `assistenza/#stato`. Se il pannello non risponde non compare niente, **nemmeno «nessun guasto»**: non si dice una cosa che non si sa. I testi si scrivono sempre come testo, mai come HTML, e il nome di chi scrive non esce dal pannello.
 - **Tabelle nuove o cambiate**: si alza `VERSIONE_TABELLE` in `lib/pannello/base.php` e si scrive il passaggio dalla versione vecchia. Mai cancellare colonne con dati dentro.
 - Il codice PHP resta compatibile con **PHP 7.4**.

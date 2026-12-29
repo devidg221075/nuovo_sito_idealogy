@@ -106,7 +106,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**.
 - Posta: tutte le email partono da `info@idealogy.it` (`MITTENTE` in `invia.php`), nessuna casella nuova da creare. Se finiscono nello spam, compilare `lib/posta.php` sul server con la password della casella. Dopo la pubblicazione mandare **un messaggio di prova da ogni modulo**.
 - Pagine Soluzioni: testi da controllare; Wi-Fi per i clienti, videosorveglianza, citofonia, Wi-Fi nelle parti comuni e linea di backup non hanno ancora una pagina propria (i link portano a Contatti o alla fibra).
-- Privacy e Cookie: complete, ma **da far controllare** al consulente privacy (DPO non nominato, messaggi tenuti 24 mesi, registri 30 giorni). Se si aggiungono mappe o video di altri siti vanno aggiornate.
+- Privacy e Cookie: complete e ricontrollate il 27 dicembre 2026, ma **da far controllare** al consulente privacy (serve un DPO? messaggi tenuti al massimo 24 mesi, registri del server 30 giorni da confermare con chi lo segue). Le cose da fare con la loro data sono nel pannello, «Impostazioni», «Privacy e dati». Se si aggiungono mappe o video di altri siti vanno aggiornate.
 - Pagina Verifica copertura: le domande frequenti sono una **bozza da controllare**.
 - Pagina Datacenter e cloud: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
 - Pagina Web, domini ed email: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).

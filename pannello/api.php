@@ -150,6 +150,10 @@ $LEGGI = [
     'avvisi' => function () {
         return ['ora' => ora_avviso(), 'servizi' => SERVIZI_AVVISO, 'righe' => avvisi_nel_pannello(true)];
     },
+    'privacy' => function (array $d, array $io) {
+        amministratore($io);
+        return stato_privacy();
+    },
     'impostazioni' => function (array $d, array $io) {
         $mie = chiedi("SELECT chiave, tipo, visto, agente FROM {accessi} WHERE utente = ? AND tipo IN ('sessione', 'fidato') AND scade > ? ORDER BY visto DESC", [$io['id'], adesso()])->fetchAll();
         $o = ['dispositivi' => array_map(function ($s) use ($io) { return ['id' => substr($s['chiave'], 0, 16), 'tipo' => $s['tipo'], 'visto' => $s['visto'], 'agente' => $s['agente'], 'questo' => $s['chiave'] === $io['sessione']]; }, $mie),
@@ -159,6 +163,7 @@ $LEGGI = [
             $o += ['persone' => array_map(function ($p) {
                 return ['id' => (int) $p['id'], 'nome' => $p['nome'], 'email' => $p['email'], 'ruolo' => $p['ruolo'], 'promemoria' => (bool) $p['promemoria'], 'entrato' => $p['entrato'], 'invitato' => $p['password'] === '', 'telefono' => $p['otp'] !== ''];
             }, chiedi('SELECT * FROM {utenti} WHERE attivo = 1 ORDER BY nome')->fetchAll()),
+                'privacy' => ['mesi' => tempo('richieste'), 'fare' => count(array_filter(array_merge(diritti_aperti(), manutenzioni()), function ($x) { return $x['giorni'] <= GIORNI_AVVISO; }))],
                 'chiusure' => chiusure(), 'copia' => (bool) impostazione('copia', true), 'google' => $chiave ? ['sito' => impostazione('google_sito'), 'conto' => $chiave['client_email']] : null];
         }
         return $o;
@@ -194,6 +199,7 @@ $CAMBIA = [
     'elimina' => function (array $d, array $io) {
         amministratore($io);
         elimina_richiesta((int) ($d['id'] ?? 0));
+        segna_registro('Cancellata una richiesta.', (int) $io['id']);
         return ['ok' => true];
     },
     'progetto' => function (array $d, array $io) {
@@ -353,6 +359,40 @@ $CAMBIA = [
             ricalcola_scadenze();
         }
         return ['ok' => true, 'chiusure' => chiusure(true)];
+    },
+    'privacy' => function (array $d, array $io) {
+        amministratore($io);
+        $azione = (string) ($d['azione'] ?? '');
+        $id = is_string($d['id'] ?? null) ? $d['id'] : '';
+        if ($azione === 'tempo') {
+            cambia_tempo($id, (int) ($d['quanto'] ?? 0), (int) $io['id']);
+        } elseif ($azione === 'pulisci') {
+            pulizia((int) $io['id']);
+        } elseif ($azione === 'fatto') {
+            manutenzione_fatta($id, (int) $io['id']);
+        } elseif ($azione === 'ogni') {
+            manutenzione_ogni($id, (int) ($d['mesi'] ?? 0));
+        } elseif ($azione === 'diritto') {
+            segna_diritto((string) ($d['cosa'] ?? ''), (string) ($d['arrivata'] ?? ''), (int) $io['id']);
+        } elseif ($azione === 'diritto-fatto') {
+            diritto_fatto((int) ($d['id'] ?? 0), (int) $io['id']);
+        } else {
+            throw new Avviso('Azione non riconosciuta.', 400);
+        }
+        return ['ok' => true];
+    },
+    // Con POST anche per cercare: l'email di una persona non deve finire nei registri del server
+    'persona-dati' => function (array $d, array $io) {
+        amministratore($io);
+        $cerca = pulisci_riga($d['cerca'] ?? '', 254);
+        $azione = (string) ($d['azione'] ?? '');
+        if ($azione === 'copia') {
+            return ['testo' => copia_persona($cerca, $d['scelte'] ?? [], (int) $io['id'])];
+        }
+        if ($azione === 'cancella') {
+            return ['tolte' => cancella_persona($cerca, $d['scelte'] ?? [], (int) $io['id'])];
+        }
+        return ['righe' => persona_trovata($cerca)];
     },
     'google' => function (array $d, array $io) {
         amministratore($io);

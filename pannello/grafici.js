@@ -29,7 +29,7 @@ window.PN = window.PN || {};
   const quando = s => { const d = Math.round((giorno(PN.oggi || iso(new Date())) - giorno(s)) / 864e5); return d === 0 ? 'oggi, ' + ora(s) : d === 1 ? 'ieri, ' + ora(s) : data(s, giorno(s).getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }); };
 
   /* I cinque puntini: quanti giorni lavorativi restano */
-  const restano = r => r.stato === 'chiusa' ? 'chiusa' : r.stato === 'risposta' ? 'risposta' : r.restano < 0 ? `scaduta da ${-r.restano} ${r.restano === -1 ? 'giorno' : 'giorni'}` : r.restano === 0 ? 'scade oggi' : `${r.restano} ${r.restano === 1 ? 'giorno' : 'giorni'}`;
+  const restano = r => r.stato === 'chiusa' || r.stato === 'spam' ? r.stato : r.stato === 'risposta' ? 'risposta' : r.restano < 0 ? `scaduta da ${-r.restano} ${r.restano === -1 ? 'giorno' : 'giorni'}` : r.restano === 0 ? 'scade oggi' : `${r.restano} ${r.restano === 1 ? 'giorno' : 'giorni'}`;
   const puntini = r => h('span.gg', { class: r.stato !== 'aperta' ? 'ok' : r.restano < 0 ? 'no' : '', 'aria-hidden': 'true' }, Array.from({ length: 5 }, (_, i) => h('i', { class: r.stato === 'aperta' && i < r.restano ? 'si' : '' })));
 
   /* Una barra per giorno (o settimana, o mese). Una sola tinta: è una sola cosa. Col mouse, col dito o con la tastiera si leggono i numeri */

@@ -105,7 +105,7 @@
     if (nome === 'password' && /^[0-9a-f]{64}$/.test(chiave || '')) { porta(scegli, id, chiave); return; }
     if (!dentro) return; const ora = location.hash || '#/richieste'; if (!forza && ora === qui) return;
     if (PN.sporco && ora !== qui && !confirm('Hai prezzi non salvati. Esci lo stesso?')) { history.replaceState(null, '', qui); return; }
-    const vista = nome === 'richieste' && id ? 'richiesta' : VOCI.some(v => v[0] === nome) ? nome : 'richieste', voceOra = vista === 'richiesta' ? 'richieste' : vista, stessa = qui.split('?')[0] === ora.split('?')[0], io = ++giro; qui = ora; PN.sporco = false;
+    const vista = nome === 'richieste' && id ? 'richiesta' : nome === 'privacy' || VOCI.some(v => v[0] === nome) ? nome : 'richieste', voceOra = { richiesta: 'richieste', privacy: 'impostazioni' }[vista] || vista, stessa = qui.split('?')[0] === ora.split('?')[0], io = ++giro; qui = ora; PN.sporco = false;
     document.querySelectorAll('[data-voce]').forEach(a => a.dataset.voce === voceOra ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     radice.classList.add('attende'); let nodo;
     try { nodo = await PN.viste[vista](new URLSearchParams(q), id); } catch (e) { if (e.gestito) return; nodo = h('div', h('div.lista', h('p.vuoto-qui', h('strong', e.stato === 404 ? 'Non c\'è più' : 'Non si apre'), e.message, h('br'), h('br'), e.stato === 404 ? h('a.b.vuoto', { href: '#/richieste' }, 'Torna alle richieste') : h('button.b.vuoto', { type: 'button', onclick: () => instrada(true) }, 'Riprova')))); }
