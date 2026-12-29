@@ -229,7 +229,7 @@ function passi_incidente(array $d): array
     $acn = 'https://www.acn.gov.it/portale/nis';
     $p = [['subito', 'Fermare il problema e salvare le prove', 'Cambia le password e stacca quello che serve, ma non cancellare niente. Chiama il fornitore coinvolto e il consulente.', $dopo(4), '']];
     if ($d['persone'] !== 'no') {
-        $p[] = ['garante24', 'Garante: prima segnalazione', 'Per chi fornisce telefono e Internet le regole europee chiedono 24 ore, anche se non si sa ancora tutto.', $dopo(24), $garante];
+        $p[] = ['garante24', 'Garante: prima segnalazione', '24 ore valgono per chi fornisce telefono e Internet: chiedi al consulente se vale anche per voi. Nel dubbio meglio prima, anche se non si sa ancora tutto.', $dopo(24), $garante];
         $p[] = ['garante72', 'Garante: segnalazione completa', 'Che cosa è successo, quante persone, che rischio, che cosa avete fatto. È il termine del GDPR per tutti.', $dopo(72), $garante];
         if ($d['rischio'] !== 'basso') {
             $p[] = ['persone', 'Avvisare le persone coinvolte', 'Serve se per loro il rischio è alto: che cosa è successo e che cosa possono fare, in parole semplici.', $dopo(72), ''];
@@ -413,7 +413,6 @@ function schede_iniziali(): array
         ['trattamento', ['nome' => 'Seguire clienti e contratti', 'chi' => 'Clienti e loro referenti', 'quali' => 'Dati dell\'azienda, recapiti, linee, numeri di telefono, fatture.', 'perche' => 'Contratto (articolo 6.1.b) e obblighi fiscali (articolo 6.1.c).', 'fornitori' => 'Fornitori di rete e voce, commercialista.', 'dove' => 'boh', 'tempo' => 'Per la durata del contratto. Fatture e scritture contabili 10 anni (articolo 2220 del codice civile).', 'sicurezza' => '']],
         ['trattamento', ['nome' => 'Dare assistenza', 'chi' => 'Clienti', 'quali' => 'Recapiti, linea o servizio, descrizione del guasto.', 'perche' => 'Contratto (articolo 6.1.b).', 'fornitori' => 'Fornitori di rete e tecnici che intervengono.', 'dove' => 'boh', 'tempo' => '', 'sicurezza' => '']],
         ['trattamento', ['nome' => 'Dati di traffico di telefono e Internet', 'chi' => 'Clienti e chi usa le loro linee', 'quali' => 'Chi chiama chi, quando e per quanto; collegamenti a Internet. Mai il contenuto.', 'perche' => 'Fatturare e rispettare la legge (articoli 123 e 132 del Codice privacy).', 'fornitori' => 'Da chiarire con i fornitori: chi di voi li conserva?', 'dove' => 'boh', 'tempo' => 'Per legge: telefono 24 mesi, Internet 12 mesi, chiamate senza risposta 30 giorni; 72 mesi per i reati più gravi (legge 167/2017).', 'sicurezza' => '']],
-        ['trattamento', ['nome' => 'Assistente con intelligenza artificiale per i clienti', 'chi' => 'Chi telefona o scrive ai vostri clienti', 'quali' => 'Voce o messaggi, numero, quello che la persona racconta.', 'perche' => 'Qui il titolare è il cliente: voi lavorate per lui, con un accordo scritto (articolo 28).', 'fornitori' => 'Chi fornisce la tecnologia.', 'dove' => 'boh', 'tempo' => '', 'sicurezza' => '']],
         ['trattamento', ['nome' => 'Contare le visite al sito', 'chi' => 'Chi visita il sito', 'quali' => 'Solo totali del giorno. Il codice per non contare due volte dura un giorno.', 'perche' => 'Capire quali pagine servono: interesse legittimo (articolo 6.1.f).', 'fornitori' => 'Chi ospita il sito.', 'dove' => 'boh', 'tempo' => 'Totali anonimi al massimo 25 mesi.', 'sicurezza' => 'Nessun cookie. L\'indirizzo IP non finisce nelle statistiche.']],
         ['trattamento', ['nome' => 'Google Analytics, solo con il consenso', 'chi' => 'Chi accetta i cookie statistici', 'quali' => 'Pagine viste, dispositivo, zona approssimativa.', 'perche' => 'Consenso (articolo 6.1.a), che si può togliere quando si vuole.', 'fornitori' => 'Google Ireland Limited.', 'dove' => 'fuori', 'tempo' => 'Quello scelto nelle impostazioni di Google Analytics.', 'sicurezza' => 'Parte solo dopo il sì. Google LLC aderisce all\'EU-U.S. Data Privacy Framework.']],
         ['trattamento', ['nome' => 'Partner e fornitori', 'chi' => 'Chi si candida come partner, referenti dei fornitori', 'quali' => 'Nome, recapiti, azienda, partita IVA, zona.', 'perche' => 'Valutare la proposta e gestire il rapporto (articolo 6.1.b).', 'fornitori' => '', 'dove' => 'boh', 'tempo' => 'Candidature al massimo ' . MESI_CONSERVAZIONE . ' mesi. Contratti per la loro durata, poi 10 anni.', 'sicurezza' => $noi]],
@@ -424,10 +423,8 @@ function schede_iniziali(): array
         ['fornitore', ['nome' => 'Rete: fibra e linee dati', 'quali' => 'Sede e recapito del cliente, dati della linea.']],
         ['fornitore', ['nome' => 'Voce: telefonia e centralino', 'quali' => 'Numeri, chiamate, sede e recapito del cliente.']],
         ['fornitore', ['nome' => 'Datacenter: server virtuali e backup', 'quali' => 'Quello che i clienti tengono sui loro server.']],
-        ['fornitore', ['nome' => 'Tecnologia dell\'assistente con intelligenza artificiale', 'quali' => 'Voce e messaggi di chi parla con l\'assistente.']],
         ['fornitore', ['nome' => 'Statistiche del sito', 'ditta' => 'Google Ireland Limited (Google Analytics)', 'quali' => 'Visite di chi accetta i cookie statistici.', 'dove' => 'fuori']],
         ['ia', ['nome' => 'Preparare testi e grafica del sito', 'dati' => 'no', 'accordo' => 'serve', 'parla' => 'no', 'lavoro' => 'no', 'controllo' => 'Idealogy rilegge tutto prima di pubblicare']],
-        ['ia', ['nome' => 'Idealogylogòs per i clienti', 'dati' => 'si', 'parla' => 'si', 'lavoro' => 'no']],
     ];
 }
 
