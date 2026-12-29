@@ -12,7 +12,7 @@ const VERSIONE_TABELLE = 20261230; // l'ultimo cambio alle tabelle (prima era 1)
 // Lo zip aggiunge e sostituisce, ma non toglie: i file di pagine che non ci sono più li cancella il primo aggiornamento. Solo questi, uno per uno
 const FILE_TOLTI = ['costruisci-in-3d/condominio.webp', 'wifi-aziendale/condominio.webp', 'assets/hero3d/pagine/condominio.js', 'assets/hero3d/pagine/palazzo.js'];
 const GIORNI_PROMESSI = 5;        // «entro 5 giorni lavorativi», come promette il sito
-const MESI_CONSERVAZIONE = 24;    // il massimo scritto nell'informativa privacy: dal pannello si può solo accorciare
+const GIORNI_CONSERVAZIONE = 30;  // richieste finite: si cancellano da sole 30 giorni dopo l'ultima volta che ci si è lavorato (Idealogy, 29 dicembre 2026)
 
 defined('DESTINATARIO') || define('DESTINATARIO', 'info@idealogy.it');
 defined('MITTENTE') || define('MITTENTE', 'info@idealogy.it');

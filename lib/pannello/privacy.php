@@ -9,11 +9,12 @@
 
 require_once __DIR__ . '/schede.php';
 
-// Per quanto si tengono i dati: di serie i tempi decisi da Idealogy il 27 dicembre 2026. Si cambiano dal pannello, solo tra queste scelte.
-// Richieste, spam e totali hanno un massimo scritto nell'informativa privacy: per superarlo va cambiata prima quella pagina.
+// Per quanto si tengono i dati: il minimo che serve, deciso da Idealogy il 29 dicembre 2026. Si cambia dal pannello, solo tra queste scelte.
+// L'informativa privacy promette al massimo 90 giorni per le richieste, 30 per lo spam e 25 mesi per i totali: per superarli va cambiata prima quella pagina.
 const TEMPI = [
-    'richieste' => ['di_serie' => MESI_CONSERVAZIONE, 'unita' => 'mesi', 'scelte' => [6, 12, 18, MESI_CONSERVAZIONE]],
-    'spam' => ['di_serie' => 30, 'unita' => 'giorni', 'scelte' => [7, 15, 30]],
+    'richieste' => ['di_serie' => GIORNI_CONSERVAZIONE, 'unita' => 'giorni', 'scelte' => [7, 15, GIORNI_CONSERVAZIONE]],
+    'aperte' => ['di_serie' => 60, 'unita' => 'giorni', 'scelte' => [30, 60]],
+    'spam' => ['di_serie' => 7, 'unita' => 'giorni', 'scelte' => [7, 15, 30]],
     'totali' => ['di_serie' => 25, 'unita' => 'mesi', 'scelte' => [13, 25]],
     'registro' => ['di_serie' => 24, 'unita' => 'mesi', 'scelte' => [24, 36, 60]],
 ];
@@ -23,8 +24,8 @@ const DIRITTI = ['accesso' => 'vuole una copia dei suoi dati', 'cancellazione' =
 // Le cose che il pannello non può fare da solo. mesi: ogni quanto; prima: la prima volta; apre: si fa ogni anno, da quel giorno alla scadenza;
 // nis2: compare solo in quelle situazioni
 const MANUTENZIONI = [
-    'posta' => ['nome' => 'Casella info@idealogy.it', 'come' => 'Cancella le email dei clienti più vecchie di {mesi} mesi, tranne quelle legate a un contratto. Il pannello si pulisce da solo, la casella no.', 'mesi' => 6, 'prima' => '2027-01-31'],
-    'registri' => ['nome' => 'Registri del server e copie di sicurezza', 'come' => 'Chiedi a chi segue il server per quanti giorni li tiene, e fattelo scrivere. E provate a recuperare una copia: una copia mai provata non vale.', 'mesi' => 12, 'prima' => '2027-01-31'],
+    'casella' => ['nome' => 'Casella info@idealogy.it', 'come' => 'Cancella le email arrivate dal sito più vecchie di {giorni} giorni, anche dal cestino, tranne quelle legate a un contratto o a una trattativa aperta. Il pannello si pulisce da solo, la casella no.', 'mesi' => 1, 'prima' => '2027-01-31'],
+    'registri' => ['nome' => 'Registri del server e copie di sicurezza', 'come' => 'Chiedi a chi segue il server di non tenerli oltre 30 giorni, e fattelo scrivere. E provate a recuperare una copia: una copia mai provata non vale.', 'mesi' => 12, 'prima' => '2027-01-31'],
     'fornitori' => ['nome' => 'Accordi con chi tratta dati per voi', 'come' => 'Con ognuno serve un accordo scritto (articolo 28 del GDPR). L\'elenco è in «Fornitori».', 'mesi' => 12, 'prima' => '2027-01-31', 'link' => '#/privacy?a=fornitori'],
     'trattamenti' => ['nome' => 'Registro dei trattamenti', 'come' => 'L\'elenco dei dati che usate, perché e per quanto tempo (articolo 30 del GDPR). Le bozze sono già in «Trattamenti»: controllale.', 'mesi' => 12, 'prima' => '2027-01-31', 'link' => '#/privacy?a=trattamenti'],
     'traffico' => ['nome' => 'Dati di traffico di telefono e Internet', 'come' => 'La legge dice per quanto si tengono (articolo 132 del Codice privacy). Chiedi ai fornitori chi li conserva: voi o loro?', 'mesi' => 12, 'prima' => '2027-01-31'],
@@ -44,13 +45,11 @@ function tempo(string $cosa): int
     return in_array($n, TEMPI[$cosa]['scelte'], true) ? $n : TEMPI[$cosa]['di_serie'];
 }
 
-// Quando si cancella una richiesta finita (o segnata come spam): niente data finché è aperta
-function cancellazione(array $r): ?string
+// Il giorno in cui una richiesta si cancella da sola. Il conto riparte ogni volta che ci si lavora: una risposta, una nota, una riapertura.
+function cancellazione(array $r): string
 {
-    if ($r['stato'] === 'aperta') {
-        return null;
-    }
-    return date('Y-m-d', strtotime(($r['risolta'] ?? $r['arrivata']) . ($r['stato'] === 'spam' ? ' +' . tempo('spam') . ' days' : ' +' . tempo('richieste') . ' months')));
+    $cosa = ['aperta' => 'aperte', 'spam' => 'spam'][$r['stato']] ?? 'richieste';
+    return date('Y-m-d', strtotime(chiedi('SELECT ' . ULTIMA . ' FROM {richieste} r WHERE r.id = ?', [(int) $r['id']])->fetchColumn() . ' +' . tempo($cosa) . ' days'));
 }
 
 // Un mese dopo il 31 gennaio è il 28 febbraio, non il 3 marzo
@@ -82,10 +81,13 @@ function limite(string $cosa, int $quanto, string $da = ''): string
     return date('Y-m-d H:i:s', strtotime(($da !== '' ? $da : adesso()) . " -$quanto " . (TEMPI[$cosa]['unita'] === 'giorni' ? 'days' : 'months')));
 }
 
-// Che cosa è scaduto. Le richieste ancora aperte restano: prima vanno chiuse. Lo stesso per chi aspetta una risposta sui suoi dati.
+// L'ultima volta che qualcuno ha lavorato a una richiesta
+const ULTIMA = 'GREATEST(r.arrivata, COALESCE(r.risolta, r.arrivata), COALESCE((SELECT MAX(d.quando) FROM {diario} d WHERE d.richiesta = r.id), r.arrivata))';
+// Che cosa è scaduto. Anche una richiesta mai chiusa, dopo il suo tempo, si cancella: prima lo dicono i promemoria. Chi aspetta una risposta sui suoi dati resta.
 const SCADUTI = [
-    'richieste' => "{richieste} WHERE stato IN ('risposta', 'chiusa') AND COALESCE(risolta, arrivata) < ?",
-    'spam' => "{richieste} WHERE stato = 'spam' AND COALESCE(risolta, arrivata) < ?",
+    'richieste' => "{richieste} r WHERE r.stato IN ('risposta', 'chiusa') AND " . ULTIMA . ' < ?',
+    'aperte' => "{richieste} r WHERE r.stato = 'aperta' AND " . ULTIMA . ' < ?',
+    'spam' => "{richieste} r WHERE r.stato = 'spam' AND " . ULTIMA . ' < ?',
     'totali' => '{conteggi} WHERE giorno < ?',
     'registro' => "{registro} WHERE quando < ? AND (tipo <> 'diritto' OR fatto IS NOT NULL)",
 ];
@@ -112,6 +114,7 @@ function pulizia(int $utente = 0): int
 {
     tabelle_pronte();
     $tolte = togli_richieste_scadute('richieste');
+    $ferme = togli_richieste_scadute('aperte');
     $spam = togli_richieste_scadute('spam');
     foreach (['totali', 'registro'] as $cosa) {
         chiedi('DELETE FROM ' . SCADUTI[$cosa], [limite($cosa, tempo($cosa))]);
@@ -123,13 +126,16 @@ function pulizia(int $utente = 0): int
         cartella_codici();   // toglie i codici dei moduli più vecchi di un giorno, anche se nessuno scrive
     }
     if ($tolte) {
-        segna_registro(($tolte === 1 ? 'Cancellata una richiesta finita' : "Cancellate $tolte richieste finite") . ' da più di ' . tempo('richieste') . ' mesi.', $utente);
+        segna_registro(($tolte === 1 ? 'Cancellata una richiesta finita' : "Cancellate $tolte richieste finite") . ' da più di ' . tempo('richieste') . ' giorni.', $utente);
+    }
+    if ($ferme) {
+        segna_registro(($ferme === 1 ? 'Cancellata una richiesta mai chiusa, ferma' : "Cancellate $ferme richieste mai chiuse, ferme") . ' da più di ' . tempo('aperte') . ' giorni.', $utente);
     }
     if ($spam) {
         segna_registro(($spam === 1 ? 'Cancellato un messaggio di spam' : "Cancellati $spam messaggi di spam") . ' da più di ' . tempo('spam') . ' giorni.', $utente);
     }
-    salva_impostazione('pulita', ['quando' => adesso(), 'tolte' => $tolte + $spam]);
-    return $tolte + $spam;
+    salva_impostazione('pulita', ['quando' => adesso(), 'tolte' => $tolte + $ferme + $spam]);
+    return $tolte + $ferme + $spam;
 }
 
 /* ---------- Da fare, con la data ---------- */
@@ -145,7 +151,7 @@ function manutenzioni(): array
         if (isset($m['nis2']) && !in_array($nis2['stato'], $m['nis2'], true)) {
             continue;
         }
-        $o[] = ['id' => $k, 'nome' => $m['nome'], 'come' => str_replace('{mesi}', (string) tempo('richieste'), $m['come']), 'link' => $m['link'] ?? '', 'fisso' => isset($m['apre']), 'apre' => isset($m['apre']) ? substr($scade, 0, 5) . $m['apre'] : '',
+        $o[] = ['id' => $k, 'nome' => $m['nome'], 'come' => str_replace('{giorni}', (string) tempo('richieste'), $m['come']), 'link' => $m['link'] ?? '', 'fisso' => isset($m['apre']), 'apre' => isset($m['apre']) ? substr($scade, 0, 5) . $m['apre'] : '',
             'mesi' => (int) ($s['mesi'] ?? $m['mesi']), 'scade' => $scade, 'giorni' => giorni_fino($scade), 'fatto' => $s['fatto'] ?? null];
     }
     return $o;
@@ -295,7 +301,7 @@ function cambia_tempo(string $cosa, int $quanto, int $utente): void
     if ($quanto !== tempo($cosa)) {
         $t = impostazione('tempi', []);
         salva_impostazione('tempi', [$cosa => $quanto] + (is_array($t) ? $t : []));
-        $nomi = ['richieste' => 'Richieste finite', 'spam' => 'Messaggi di spam', 'totali' => 'Totali delle visite', 'registro' => 'Registro'];
+        $nomi = ['richieste' => 'Richieste finite', 'aperte' => 'Richieste rimaste aperte', 'spam' => 'Messaggi di spam', 'totali' => 'Totali delle visite', 'registro' => 'Registro'];
         segna_registro("{$nomi[$cosa]}: adesso si tengono $quanto " . TEMPI[$cosa]['unita'] . '.', $utente);
     }
     pulizia($utente);
@@ -304,6 +310,7 @@ function cambia_tempo(string $cosa, int $quanto, int $utente): void
 function stato_privacy(): array
 {
     prepara_schede();
+    $fra = function (string $cosa, int $giorni): int { return quanti_scaduti($cosa, tempo($cosa), date('Y-m-d H:i:s', strtotime("+$giorni days"))); };
     $tempi = [];
     foreach (TEMPI as $k => $t) {
         $via = [];
@@ -313,8 +320,8 @@ function stato_privacy(): array
         $tempi[$k] = ['ora' => tempo($k), 'unita' => $t['unita'], 'scelte' => $via];
     }
     return [
-        'tempi' => $tempi, 'prossime' => quanti_scaduti('richieste', tempo('richieste'), date('Y-m-d H:i:s', strtotime('+30 days'))) + quanti_scaduti('spam', tempo('spam'), date('Y-m-d H:i:s', strtotime('+30 days'))),
-        'aperte' => numero_db("SELECT COUNT(*) FROM {richieste} WHERE stato = 'aperta' AND arrivata < ?", [limite('richieste', tempo('richieste'))]), 'richieste' => numero_db('SELECT COUNT(*) FROM {richieste}'),
+        'tempi' => $tempi, 'prossime' => $fra('richieste', 7) + $fra('aperte', 7) + $fra('spam', 7),
+        'aperte' => $fra('aperte', GIORNI_AVVISO), 'richieste' => numero_db('SELECT COUNT(*) FROM {richieste}'),
         'pulita' => impostazione('pulita'), 'diritti' => diritti_aperti(), 'manutenzioni' => manutenzioni(), 'tipi' => DIRITTI,
         'campi' => CAMPI, 'scelte' => SCELTE, 'schede' => array_combine(array_keys(NOMI_SCHEDE), array_map('schede', array_keys(NOMI_SCHEDE))), 'incidenti' => incidenti(), 'ora' => adesso(),
         'nis2' => situazione_nis2() + ['stati' => STATI_NIS2, 'elenco' => MISURE_NIS2, 'scadenze' => scadenze_nis2()], 'badge' => da_fare_privacy(),

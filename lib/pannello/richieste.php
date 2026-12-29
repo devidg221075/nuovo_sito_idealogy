@@ -181,7 +181,7 @@ function dettaglio_richiesta(int $id): array
     $impianto = $r['modulo'] === 'wifi' || $r['progetto'] !== '' && $r['progetto'] !== null ? riga_db('SELECT id FROM {impianti} WHERE richiesta = ? LIMIT 1', [$id]) : null;
     return riga_elenco($r) + ['email' => $r['email'], 'telefono' => $r['telefono'], 'attivita' => $r['attivita'], 'luogo' => $r['luogo'], 'oggetto' => $r['oggetto'], 'rispondi' => $r['rispondi'], 'messaggio' => (string) $r['messaggio'],
         'dati' => json_decode((string) $r['dati'], true) ?: [], 'progetto' => (string) $r['progetto'], 'stima' => $r['stima'], 'diario' => $diario, 'allegati' => $allegati, 'simili' => $simili, 'stesse' => $stesse,
-        'impianto' => $impianto ? (int) $impianto['id'] : null, 'mesi' => tempo('richieste'), 'cancellazione' => cancellazione($r)];
+        'impianto' => $impianto ? (int) $impianto['id'] : null, 'cancellazione' => cancellazione($r)];
 }
 
 function scrivi_diario(int $id, int $utente, string $tipo, string $testo = '', string $oggetto = ''): int
@@ -383,6 +383,10 @@ function promemoria(): bool
             continue;
         }
         $detto = $n < 0 ? 'Scaduta da ' . (-$n === 1 ? 'un giorno lavorativo' : -$n . ' giorni lavorativi') : ($n === 0 ? 'Scade oggi' : 'Mancano 2 giorni lavorativi');
+        $via = cancellazione($r);
+        if (giorni_fino($via) <= GIORNI_AVVISO) {
+            $detto .= '. Se non la chiudi si cancella da sola il ' . date('d/m', strtotime($via));
+        }
         $gruppi[$k][] = [indirizzo_sito() . 'pannello/#/richieste/' . $r['id'], $detto, $r['nome'] . ($r['azienda'] !== '' ? ', ' . $r['azienda'] : '') . ': ' . ($r['sintesi'] !== '' ? $r['sintesi'] : $r['oggetto']), $n <= 0];
     }
     $righe = array_merge($gruppi['scadute'], $gruppi['oggi'], $gruppi['due']);

@@ -405,17 +405,20 @@ function cambia_nis2(array $c, int $utente): void
 
 /* ---------- Bozze di partenza: quello che il sito fa davvero, il resto da completare ---------- */
 
+const TEMPO_RICHIESTE = 'Nel pannello ' . GIORNI_CONSERVAZIONE . ' giorni dall\'ultimo contatto (60 se nessuno le chiude), poi si cancellano da sole. Nella posta si cancellano a mano ogni mese, al massimo dopo 90 giorni.';
+const TEMPO_CANDIDATURE = 'Candidature come le altre richieste. Contratti per la loro durata, poi 10 anni.';
+
 function schede_iniziali(): array
 {
     $noi = 'Entra solo il personale autorizzato, con password e codice sul telefono. Collegamento cifrato.';
     return [
-        ['trattamento', ['nome' => 'Rispondere alle richieste dal sito', 'chi' => 'Chi compila un modulo o ci scrive', 'quali' => 'Nome, email, telefono, azienda, indirizzo della sede, messaggio, disegno in 3D, eventuale piantina.', 'perche' => 'Dare informazioni, preventivi e verifiche di copertura chiesti dalla persona (articolo 6.1.b del GDPR).', 'fornitori' => 'Chi ospita il sito, la posta e il pannello. Fornitori di rete e tecnici, solo quando serve.', 'dove' => 'boh', 'tempo' => 'Al massimo ' . MESI_CONSERVAZIONE . ' mesi dalla risposta. Nel pannello si cancellano da soli, nella posta a mano.', 'sicurezza' => $noi . ' Piantine e disegni restano con la richiesta.']],
+        ['trattamento', ['nome' => 'Rispondere alle richieste dal sito', 'chi' => 'Chi compila un modulo o ci scrive', 'quali' => 'Nome, email, telefono, azienda, indirizzo della sede, messaggio, disegno in 3D, eventuale piantina.', 'perche' => 'Dare informazioni, preventivi e verifiche di copertura chiesti dalla persona (articolo 6.1.b del GDPR).', 'fornitori' => 'Chi ospita il sito, la posta e il pannello. Fornitori di rete e tecnici, solo quando serve.', 'dove' => 'boh', 'tempo' => TEMPO_RICHIESTE, 'sicurezza' => $noi . ' Piantine e disegni restano con la richiesta.']],
         ['trattamento', ['nome' => 'Seguire clienti e contratti', 'chi' => 'Clienti e loro referenti', 'quali' => 'Dati dell\'azienda, recapiti, linee, numeri di telefono, fatture.', 'perche' => 'Contratto (articolo 6.1.b) e obblighi fiscali (articolo 6.1.c).', 'fornitori' => 'Fornitori di rete e voce, commercialista.', 'dove' => 'boh', 'tempo' => 'Per la durata del contratto. Fatture e scritture contabili 10 anni (articolo 2220 del codice civile).', 'sicurezza' => '']],
         ['trattamento', ['nome' => 'Dare assistenza', 'chi' => 'Clienti', 'quali' => 'Recapiti, linea o servizio, descrizione del guasto.', 'perche' => 'Contratto (articolo 6.1.b).', 'fornitori' => 'Fornitori di rete e tecnici che intervengono.', 'dove' => 'boh', 'tempo' => '', 'sicurezza' => '']],
         ['trattamento', ['nome' => 'Dati di traffico di telefono e Internet', 'chi' => 'Clienti e chi usa le loro linee', 'quali' => 'Chi chiama chi, quando e per quanto; collegamenti a Internet. Mai il contenuto.', 'perche' => 'Fatturare e rispettare la legge (articoli 123 e 132 del Codice privacy).', 'fornitori' => 'Da chiarire con i fornitori: chi di voi li conserva?', 'dove' => 'boh', 'tempo' => 'Per legge: telefono 24 mesi, Internet 12 mesi, chiamate senza risposta 30 giorni; 72 mesi per i reati più gravi (legge 167/2017).', 'sicurezza' => '']],
         ['trattamento', ['nome' => 'Contare le visite al sito', 'chi' => 'Chi visita il sito', 'quali' => 'Solo totali del giorno. Il codice per non contare due volte dura un giorno.', 'perche' => 'Capire quali pagine servono: interesse legittimo (articolo 6.1.f).', 'fornitori' => 'Chi ospita il sito.', 'dove' => 'boh', 'tempo' => 'Totali anonimi al massimo 25 mesi.', 'sicurezza' => 'Nessun cookie. L\'indirizzo IP non finisce nelle statistiche.']],
         ['trattamento', ['nome' => 'Google Analytics, solo con il consenso', 'chi' => 'Chi accetta i cookie statistici', 'quali' => 'Pagine viste, dispositivo, zona approssimativa.', 'perche' => 'Consenso (articolo 6.1.a), che si può togliere quando si vuole.', 'fornitori' => 'Google Ireland Limited.', 'dove' => 'fuori', 'tempo' => 'Quello scelto nelle impostazioni di Google Analytics.', 'sicurezza' => 'Parte solo dopo il sì. Google LLC aderisce all\'EU-U.S. Data Privacy Framework.']],
-        ['trattamento', ['nome' => 'Partner e fornitori', 'chi' => 'Chi si candida come partner, referenti dei fornitori', 'quali' => 'Nome, recapiti, azienda, partita IVA, zona.', 'perche' => 'Valutare la proposta e gestire il rapporto (articolo 6.1.b).', 'fornitori' => '', 'dove' => 'boh', 'tempo' => 'Candidature al massimo ' . MESI_CONSERVAZIONE . ' mesi. Contratti per la loro durata, poi 10 anni.', 'sicurezza' => $noi]],
+        ['trattamento', ['nome' => 'Partner e fornitori', 'chi' => 'Chi si candida come partner, referenti dei fornitori', 'quali' => 'Nome, recapiti, azienda, partita IVA, zona.', 'perche' => 'Valutare la proposta e gestire il rapporto (articolo 6.1.b).', 'fornitori' => '', 'dove' => 'boh', 'tempo' => TEMPO_CANDIDATURE, 'sicurezza' => $noi]],
         ['trattamento', ['nome' => 'Dipendenti e collaboratori', 'chi' => 'Chi lavora con voi', 'quali' => 'Da completare con il consulente del lavoro.', 'perche' => 'Contratto di lavoro e obblighi di legge.', 'fornitori' => 'Consulente del lavoro.', 'dove' => 'boh', 'tempo' => '', 'sicurezza' => '']],
         ['fornitore', ['nome' => 'Server che ospita sito e pannello', 'quali' => 'Tutte le richieste dal sito, con gli allegati.']],
         ['fornitore', ['nome' => 'Posta elettronica', 'quali' => 'Le email dei clienti.']],
@@ -435,5 +438,16 @@ function prepara_schede(): void
         foreach (schede_iniziali() as $s) {
             scrivi_scheda($s[0], pulisci_scheda($s[0], $s[1]), null);
         }
+    }
+    // Le bozze nate con i 24 mesi passano al tempo nuovo, solo se nessuno ha cambiato quella riga
+    if (impostazione('schede_tempi') !== GIORNI_CONSERVAZIONE) {
+        $prima = ['Al massimo 24 mesi dalla risposta. Nel pannello si cancellano da soli, nella posta a mano.' => TEMPO_RICHIESTE, 'Candidature al massimo 24 mesi. Contratti per la loro durata, poi 10 anni.' => TEMPO_CANDIDATURE];
+        foreach (chiedi("SELECT id, dati FROM {schede} WHERE tipo = 'trattamento'")->fetchAll() as $r) {
+            $d = json_decode($r['dati'], true) ?: [];
+            if (isset($prima[$d['tempo'] ?? ''])) {
+                chiedi('UPDATE {schede} SET dati = ? WHERE id = ?', [json_encode(['tempo' => $prima[$d['tempo']]] + $d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $r['id']]);
+            }
+        }
+        salva_impostazione('schede_tempi', GIORNI_CONSERVAZIONE);
     }
 }

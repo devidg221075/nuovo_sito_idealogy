@@ -165,7 +165,7 @@ $LEGGI = [
             $o += ['persone' => array_map(function ($p) {
                 return ['id' => (int) $p['id'], 'nome' => $p['nome'], 'email' => $p['email'], 'ruolo' => $p['ruolo'], 'promemoria' => (bool) $p['promemoria'], 'entrato' => $p['entrato'], 'invitato' => $p['password'] === '', 'telefono' => $p['otp'] !== ''];
             }, chiedi('SELECT * FROM {utenti} WHERE attivo = 1 ORDER BY nome')->fetchAll()),
-                'privacy' => ['mesi' => tempo('richieste'), 'fare' => da_fare_privacy()['n']],
+                'privacy' => ['giorni' => tempo('richieste'), 'fare' => da_fare_privacy()['n']],
                 'chiusure' => chiusure(), 'copia' => (bool) impostazione('copia', true), 'google' => $chiave ? ['sito' => impostazione('google_sito'), 'conto' => $chiave['client_email']] : null];
         }
         return $o;
