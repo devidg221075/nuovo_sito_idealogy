@@ -109,6 +109,12 @@ Serve solo a chi lavora in Idealogy: richieste ricevute e risposte, statistiche,
 - Nel piede ci sono i dati della società chiesti dall'art. 2250 del codice civile (P.IVA e numero del Registro imprese di Arezzo-Siena, REA, capitale interamente versato). Gli stessi dati vanno in fondo alle email ai clienti: `DATI_SOCIETA` in `lib/email-moduli.php`. Se cambiano, si cambiano in tutti e due.
 - Nel piede resta la nota del finanziamento europeo (POR FESR Toscana, progetto AR4Business), con i loghi e il poster: decisione di Idealogy, non si toglie senza il suo ok. Nella home resta il codice `google-site-verification`.
 
+## Pubblicazione da GitHub
+
+- `.github/workflows/pubblica.yml` e `strumenti/pubblica.py`; istruzioni in README.md. Accessi solo negli «Environment secrets» di `sito-vero`: li scrive l'utente, mai in chat, nei file o nel registro.
+- Un file nuovo creato **sul server** (chiavi, impostazioni) si aggiunge a `PROTETTI` in `pubblica.py`. Un file nuovo del sito deve entrare in `prepara-ftp.py`, altrimenti non viene pubblicato.
+- Mai togliere l'approvazione, mai far cancellare file sul server.
+
 ## Prezzi
 
 - Sul sito, per ora, **nessun prezzo**: ovunque «su richiesta». Il repository è pubblico: le cifre non vanno scritte in nessun file, commit o PR finché l'utente non decide di pubblicarle.
