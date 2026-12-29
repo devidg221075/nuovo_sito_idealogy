@@ -115,7 +115,7 @@ VECCHI = [
     ('centralino-cloud-idealogy-pbx(?:/.*)?', 'centralino-cloud/'),
     ('servizi-per-aziende-[a-z-]+', 'aziende/'),
     ('servizi-negozi-[a-z-]+', 'negozi-retail/'),
-    ('servizi-per-abitazioni-[a-z-]+', 'privati-condomini/'),
+    ('(?:privati-condomini|servizi-per-abitazioni-[a-z-]+)', ''),
     ('(?:invia-ticket|i-miei-ticket|registration|my-account(?:/.*)?|assistenza/(?:registrati|account))', 'assistenza/'),
     ('blog/.*tecnologia-mesh', 'connettivita-fibra/'),
     ('blog(?:/.*)?', 'wiki/'),
@@ -124,7 +124,7 @@ VECCHI = [
 ]
 # Il .htaccess sul server non si tocca da uno zip (può avere righe dell'hosting): i vecchi indirizzi scoperti dopo la messa online
 # diventano anche una paginetta che rimanda subito, e Google la considera un trasloco definitivo
-PAGINETTE = {'vdsl-100mb': 'connettivita-fibra/', 'centralino-virtuale-cloud': 'centralino-cloud/', 'fax-facile-virtuale': 'telefonia-voip/', 'google3': ''}
+PAGINETTE = {'vdsl-100mb': 'connettivita-fibra/', 'centralino-virtuale-cloud': 'centralino-cloud/', 'fax-facile-virtuale': 'telefonia-voip/', 'google3': '', 'privati-condomini': ''}
 # pagine di esempio del vecchio tema grafico: tolte per sempre, Google le cancella dai risultati
 TOLTE = '(?:message-module|google-map|social-networks)-shortcode|sample-page(?:-2)?'
 

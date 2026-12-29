@@ -21,7 +21,6 @@
     ambulatorio: { mq: 180, n: 8, pc: 8, punti: 8, persone: 20, usi: 'telefonate video', ospiti: true, dice: 'La rete della sala d’attesa sta separata da quella con i dati dei pazienti.' },
     magazzino: { mq: 800, n: 3, pc: 4, punti: 6, persone: 15, usi: 'telecamere lettori', soffitto: 'alto', muri: 'cemento', fuori: 300, dice: 'Con soffitti alti e scaffali che si riempiono e si svuotano la stima è più larga: qui il sopralluogo serve.' },
     centro: { mq: 2000, n: 20, pc: 10, punti: 20, persone: 300, usi: 'casse telecamere', soffitto: 'alto', ospiti: true, fuori: 1000, dice: 'In un centro commerciale contano le persone collegate insieme più dei metri quadri, e ogni negozio può avere la sua rete.' },
-    condominio: { mq: 120, n: 3, pc: 0, punti: 2, persone: 15, usi: 'telecamere', ospiti: true, fuori: 200, dice: 'Qui contano le parti comuni: ingresso, scale, garage e cortile. Negli appartamenti ognuno ha la sua linea.' },
     altro: { mq: 150, n: 6, pc: 6, punti: 3, persone: 10, usi: 'video', dice: '' }
   };
   /* Le cose da segnare sul piano: dove si leggono nel codice, quante al massimo, come si chiamano */
@@ -232,7 +231,7 @@
 
   /* ---------- Il 3D ---------- */
   const spento = () => { st = null; tre = false; box.classList.remove('tre-d'); mostra(); disegnaPiatta(); }, prova = document.createElement('canvas').getContext('webgl2'); tre = !!(window.STANZA && prova); prova?.getExtension('WEBGL_lose_context')?.loseContext();
-  /* Le pagine per tipo di cliente arrivano con ?tipo=negozio, ?tipo=condominio… */
+  /* Le pagine per tipo di cliente arrivano con ?tipo=negozio, ?tipo=studio… */
   const chi = new URLSearchParams(location.search).get('tipo'); if (Object.hasOwn(TIPI, chi || '')) attivita(chi);
   const c = /^#p=([A-Za-z0-9_-]{10,8000})$/.exec(location.hash); if (c && leggi(c[1])) S.passo = 4;
   ascolta(piatta); addEventListener('resize', () => { if (!tre) disegnaPiatta(); }); for (const p of S.piani) { applica(p); if (p.dopo) { p.ap = p.dopo; delete p.dopo; } } if (!tre) spento(); mostra(); if (S.passo === 4) calcola();

@@ -8,7 +8,9 @@
  * Funziona con PHP 7.4 e 8.x, MySQL 5.6+ e MariaDB 10+.
  */
 
-const VERSIONE_TABELLE = 20261227; // la data dell'ultimo cambio alle tabelle (prima era 1): 27 dicembre 2026, registro
+const VERSIONE_TABELLE = 20261229; // la data dell'ultimo cambio alle tabelle (prima era 1): 27 dicembre 2026, registro; 29 dicembre, file tolti dal sito
+// Lo zip aggiunge e sostituisce, ma non toglie: i file di pagine che non ci sono più li cancella il primo aggiornamento. Solo questi, uno per uno
+const FILE_TOLTI = ['costruisci-in-3d/condominio.webp', 'wifi-aziendale/condominio.webp', 'assets/hero3d/pagine/condominio.js', 'assets/hero3d/pagine/palazzo.js'];
 const GIORNI_PROMESSI = 5;        // «entro 5 giorni lavorativi», come promette il sito
 const MESI_CONSERVAZIONE = 24;    // il massimo scritto nell'informativa privacy: dal pannello si può solo accorciare
 
@@ -170,6 +172,11 @@ function crea_tabelle(): void
     // San Donato, patrono di Arezzo: si cambia da Impostazioni
     if (impostazione('chiusure', null) === null) {
         salva_impostazione('chiusure', [['da' => '08-07', 'a' => '08-07', 'nome' => 'San Donato, patrono di Arezzo']]);
+    }
+    foreach (FILE_TOLTI as $f) {
+        if (is_file(__DIR__ . '/../../' . $f)) {
+            @unlink(__DIR__ . '/../../' . $f);
+        }
     }
     salva_impostazione('tabelle', VERSIONE_TABELLE);
 }

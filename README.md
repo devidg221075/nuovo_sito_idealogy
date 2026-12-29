@@ -14,7 +14,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `intelligenza-artificiale/index.html` | Servizio Intelligenza artificiale (Idealogylogòs): funzioni, conversazione di esempio, per chi è, funziona con il centralino, come si parte, domande frequenti |
 | `centralino-cloud/index.html` | Servizio Centralino in cloud (Idealogy PBX): funzioni, viaggio di una chiamata, perché nel cloud, integrazioni, come si parte, domande frequenti |
 | `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |
-| `aziende/`, `studi-professionali/`, `negozi-retail/`, `privati-condomini/` | Pagine «Soluzioni» (per chi lavoriamo): esigenze, soluzioni con link ai servizi, come si parte. Si generano tutte e quattro con `strumenti/genera-soluzioni.py` (testi e illustrazioni sono lì dentro), poi si lancia `aggiorna-menu.py` |
+| `aziende/`, `studi-professionali/`, `negozi-retail/` | Pagine «Soluzioni» (per chi lavoriamo): esigenze, soluzioni con link ai servizi, come si parte. Si modificano a mano. **`strumenti/genera-soluzioni.py` non va più lanciato**: serviva alla prima versione e rimetterebbe testi e titoli superati |
 | `chi-siamo/index.html` | Chi siamo: chi è Idealogy, la nostra mission, i nostri valori, cosa facciamo e il nostro ruolo (testi dal sito attuale, sistemati) |
 | `arezzo/index.html` | Da Arezzo a tutta Italia: l'Italia in 3D con le linee che partono da Arezzo, come lavoriamo, i servizi, le cinque vallate con i loro comuni, la sede, domande frequenti. Comuni e disegni li scrive `strumenti/aggiorna-arezzo.py` |
 | `diventa-partner/index.html` | Diventa partner: per chi è, cosa offriamo, come funziona, modulo di candidatura (link nel piede) |
@@ -105,7 +105,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - **Prezzi**: per ora sul sito c'è «su richiesta» ovunque, per scelta. Nella pagina Connettività in fibra i punti da riempire sono gli `<span data-prezzo="…">`. Le cifre **non vanno scritte in questo repository** finché non si decide di pubblicarle: è pubblico.
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**.
 - Posta: tutte le email partono da `info@idealogy.it` (`MITTENTE` in `invia.php`), nessuna casella nuova da creare. Se finiscono nello spam, compilare `lib/posta.php` sul server con la password della casella. Dopo la pubblicazione mandare **un messaggio di prova da ogni modulo**.
-- Pagine Soluzioni: testi da controllare; Wi-Fi per i clienti, videosorveglianza, citofonia, Wi-Fi nelle parti comuni e linea di backup non hanno ancora una pagina propria (i link portano a Contatti o alla fibra).
+- Pagine Soluzioni: testi da controllare; Wi-Fi per i clienti, videosorveglianza, citofonia e linea di backup non hanno ancora una pagina propria (i link portano a Contatti o alla fibra).
 - Privacy e Cookie: complete e ricontrollate il 27 dicembre 2026, ma **da far controllare** al consulente privacy (serve un DPO? messaggi tenuti al massimo 24 mesi, registri del server 30 giorni da confermare con chi lo segue). Le cose da fare con la loro data sono nel pannello, «Impostazioni», «Privacy e dati». Se si aggiungono mappe o video di altri siti vanno aggiornate.
 - Pagina Verifica copertura: le domande frequenti sono una **bozza da controllare**.
 - Pagina Datacenter e cloud: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).

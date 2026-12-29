@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # Uso, dalla cartella del sito: python3 strumenti/genera-soluzioni.py, poi python3 strumenti/aggiorna-menu.py e python3 strumenti/aggiorna-3d.py (rimette «Costruiscilo in 3D»)
-# Genera le 4 pagine «Per chi lavoriamo» con lo stesso schema
-import pathlib, re
+# Genera le pagine «Per chi lavoriamo» con lo stesso schema
+import pathlib, re, sys
+if '--riscrivi' not in sys.argv:
+    sys.exit('Fermo: le pagine Soluzioni ora si modificano a mano. Questo script rimetterebbe testi e titoli superati.')
 R = pathlib.Path(__file__).resolve().parent.parent
 OK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
 CK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
@@ -80,15 +82,6 @@ ART = {
    + '<text x="280" y="160" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">NEGOZIO</text>'
    + '<g class="bob"><rect x="186" y="270" width="60" height="92" rx="8" fill="#FFFFFF"/><rect x="194" y="280" width="44" height="28" rx="3" fill="#0B1130"/><text x="216" y="299" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#22A559">OK</text><g fill="#B9C0DC"><circle cx="202" cy="322" r="3"/><circle cx="216" cy="322" r="3"/><circle cx="230" cy="322" r="3"/><circle cx="202" cy="336" r="3"/><circle cx="216" cy="336" r="3"/><circle cx="230" cy="336" r="3"/></g></g>'
    + '<g fill="none" stroke="#F2C94C" stroke-width="4" stroke-linecap="round"><path class="sig s3" d="M330 336a40 40 0 0 1 56 0"/><path class="sig s2" d="M342 348a22 22 0 0 1 32 0"/></g><circle cx="358" cy="362" r="4" fill="#F2C94C"/>',
- 'privati-condomini': BASE
-   + '<rect x="290" y="130" width="140" height="240" fill="#2A3B8C"/><polygon points="290,130 304,116 444,116 430,130" fill="#3A4DAA"/><rect x="430" y="130" width="14" height="240" fill="#1C2868"/>'
-   + ''.join(f'<rect{" class=\"win w%d\"" % (2+(i*3+j)%5) if (i+j)%2==0 else ""} x="{304+j*40}" y="{146+i*40}" width="26" height="18" fill="{"#F2C94C" if (i+j)%2==0 else "#5B7BF0"}"/>' for i in range(5) for j in range(3))
-   + '<rect x="346" y="336" width="28" height="34" fill="#0B1130"/>'
-   + '<polygon points="96,260 176,200 256,260" fill="#3A4DAA"/><rect x="112" y="260" width="128" height="110" fill="#2A3B8C"/><rect x="164" y="316" width="26" height="54" fill="#0B1130"/><rect class="win w3" x="128" y="282" width="26" height="20" fill="#F2C94C"/><rect x="200" y="282" width="26" height="20" fill="#5B7BF0"/>'
-   + '<g fill="none" stroke="#F2C94C" stroke-width="4" stroke-linecap="round"><path class="sig s3" d="M148 180a40 40 0 0 1 56 0"/><path class="sig s2" d="M160 192a22 22 0 0 1 32 0"/></g><circle cx="176" cy="204" r="4" fill="#F2C94C"/>'
-   + '<g class="bob"><rect x="452" y="236" width="40" height="22" rx="5" fill="#FFFFFF"/><circle cx="464" cy="247" r="6" fill="#0B1130"/><circle class="beacon" cx="484" cy="243" r="3" fill="#FF5A4E"/></g>'
-   + '<path d="M240 340 H290" stroke="#F2C94C" stroke-width="3"/><path class="fiber" d="M240 340 H290" stroke="#FFF4CC" stroke-width="5" stroke-linecap="round"/>'
-   + lbl(176, 392, 'Casa') + lbl(367, 392, 'Condominio'),
 }
 PAGINE = [
  dict(cart='aziende', nome='Aziende', kicker='AZIENDE', h1='Connessi, sempre. Su ogni sede.',
@@ -121,16 +114,6 @@ PAGINE = [
        ('wifi', 'Wi-Fi per i clienti', 'Una rete Wi-Fi per i clienti, separata da quella della cassa.', '../contatti/?info=wifi-clienti#modulo', 'Chiedi informazioni'),
        ('pbx', 'Numero unico e centralino', 'Un numero per tutti i punti vendita, con le chiamate smistate al negozio giusto.', '../centralino-cloud/', 'Centralino in cloud'),
        ('web', 'Sito ed e-commerce', 'Il tuo negozio anche online, con prodotti e ordini che aggiorni da solo.', '../siti-web-domini-email/', 'Web, domini ed email')]),
- dict(cart='privati-condomini', nome='Privati e condomini', kicker='PRIVATI E CONDOMINI', h1='Internet e telefono di qualità, a casa.',
-  lead='Fibra per la casa con il telefono, e per i condomini videosorveglianza, citofonia e Wi-Fi nelle parti comuni.',
-  desc='Soluzioni Idealogy per privati e condomini: fibra per la casa con il telefono, videosorveglianza e citofonia, Wi-Fi nelle parti comuni.',
-  aria='Una casa e un condominio collegati in fibra, con Wi-Fi e videocamera nelle parti comuni',
-  fa=('Fibra attiva', 'internet e telefono', True), fb=('Parti comuni', 'Wi-Fi e videosorveglianza', False),
-  esig=[('Tutta la famiglia connessa', 'Lavoro da casa, scuola, film e giochi: tutti insieme, senza rallentamenti.'), ('Il telefono di casa', 'Il numero fisso che usi da sempre, con la stessa linea.'), ('Un condominio sicuro', 'Ingressi e parti comuni sotto controllo, e Wi-Fi dove serve.')],
-  sol=[('fibra', 'Fibra per la casa', 'FTTH o FTTC in base alla copertura, con il telefono di casa.', '../connettivita-fibra/', 'Connettività in fibra'),
-       ('cam', 'Videosorveglianza e citofonia', 'Per le parti comuni del condominio: ingressi, garage e cortili.', '../contatti/?info=videosorveglianza#modulo', 'Chiedi informazioni'),
-       ('wifi', 'Wi-Fi nelle parti comuni', 'Rete Wi-Fi negli spazi condivisi del condominio.', '../contatti/?info=wifi-condominio#modulo', 'Chiedi informazioni'),
-       ('fibra', 'Verifica la copertura', 'Scopri quale fibra arriva a casa tua o nel tuo condominio.', '../verifica-copertura/', 'Verifica copertura')]),
 ]
 src = (R / 'contatti/index.html').read_text()
 mid = src[src.index('</style>') + len('</style>\n'):src.index('<main id="contenuto">')]
@@ -205,7 +188,7 @@ for p in PAGINE:
 '''
     d = R / p['cart']; d.mkdir(exist_ok=True)
     css = CSS.replace('__NOME__', p['nome'])
-    if p['cart'] in ('aziende', 'privati-condomini'):
+    if p['cart'] == 'aziende':
         css = css.replace('.s-b{left:0;bottom:6%}', '.s-b{left:0;top:2%}')
     (d / 'index.html').write_text(head + css + mid + body + tail)
     print('scritta', p['cart'])
