@@ -243,9 +243,21 @@ button.riga{width:100%;background:none;border:0;text-align:left}
 .pers li:first-child{border-top:0}
 .pers li>div:first-of-type{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
 .pers small{display:block;color:var(--ink-2)}
+.pers li>.scad{display:grid;gap:10px;justify-items:end;flex:0 0 auto}
+.scad .pn-az{flex-wrap:nowrap}
+.scad select{width:auto;min-height:38px;padding:6px 36px 6px 14px;font-size:14px}
+.nota-dati{margin:16px 0 0;color:var(--ink-2);font-size:14px}
+.pers .manca{color:#8E1B12;font-weight:500}
+.pers li>input{flex:1 1 100%}
+.inc-t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 4px}
+.inc-t h2{font-size:19px;line-height:1.25;letter-spacing:-.3px;font-weight:700}
+.inc-t+p{margin:0 0 12px;color:var(--ink-2);white-space:pre-line;overflow-wrap:anywhere}
+.rq>.err{margin:16px 0 0}
+.elenco-s{margin:0;padding:0 0 0 20px;display:grid;gap:9px}
+.elenco-s li::marker{color:var(--sun-dot)}
 .passi-g{margin:0 0 16px;padding:0 0 0 22px;display:grid;gap:9px}
 .codici{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 28px;margin:16px 0;font-size:18px;font-weight:600;letter-spacing:.5px;font-variant-numeric:tabular-nums}
-.pannelli{display:grid;gap:20px;max-width:860px}
+.pannelli{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:860px}
 
 /* ---------- Finestre ---------- */
 .pn dialog{border:0;border-radius:24px;padding:0;width:min(640px,calc(100vw - 28px));max-height:calc(100dvh - 40px);color:var(--ink);background:var(--surface)}
@@ -316,10 +328,11 @@ button.riga{width:100%;background:none;border:0;text-align:left}
   .pn-io{margin:0;padding:0;border:0}
   .pn-io a{display:none}
   .pn-voci{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px}
-  .pn-voci li{flex:1 1 0;min-width:0}
+  .pn-voci li{flex:1 1 auto;min-width:0}
   .pn-voci a{flex-direction:column;gap:3px;padding:7px 1px;font-size:11px;letter-spacing:-.1px;border-radius:12px;position:relative;text-align:center;line-height:1.2}
   .pn-voci b{position:absolute;top:1px;left:calc(50% + 6px);margin:0;font-size:11px;min-width:18px;padding:0 5px}
   .pn-pag{padding:22px 16px 34px}
+  .pers li>.scad{justify-items:start}
   .card{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .card>*{min-height:104px;padding:15px 16px}
   .card strong{font-size:36px}
@@ -363,6 +376,7 @@ button.riga{width:100%;background:none;border:0;text-align:left}
 }
 .solo-tel{display:none}
 @media (max-width:400px){.pn-voci a{font-size:10.5px;letter-spacing:-.25px}}
+@media (max-width:345px){.rq .b{white-space:normal}.pn-voci{gap:0;padding-left:3px;padding-right:3px}.pn-voci a{font-size:9.5px;letter-spacing:-.35px}}
 @media (max-width:860px){.solo-tel{display:inline}.solo-pc{display:none!important}}
 @media (min-width:861px){.riga .meta{display:contents}}
 @media (prefers-reduced-motion:reduce){.pn *{transition:none!important;animation:none!important}}

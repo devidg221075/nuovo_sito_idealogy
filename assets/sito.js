@@ -62,7 +62,7 @@ function emailPronta(f){
   const per=e.interesse&&!e.interesse.disabled&&e.interesse.value;
   const oggetto=`Dal sito: ${tipo} – ${per?per+' – ':''}${e.nome.value.trim()}`, pagina=document.querySelector('link[rel="canonical"]');
   const corpo=m=>[...[...dati].map(([k,v])=>`${k}: ${v}`),...(m?['',m]:[]),'',
-    ...(e.privacy&&e.privacy.checked?["Ho letto l'informativa privacy e acconsento a essere ricontattato."]:[]),...(pagina?['Scritto dalla pagina '+pagina.href]:[])].join('\n').replace(/\r?\n/g,'\r\n');
+    ...(e.privacy&&e.privacy.checked?["Ho letto l'informativa privacy e chiedo di essere ricontattato."]:[]),...(pagina?['Scritto dalla pagina '+pagina.href]:[])].join('\n').replace(/\r?\n/g,'\r\n');
   const link=m=>`mailto:${POSTA}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(corpo(m))}`;
   /* Alcuni programmi di posta tagliano i testi oltre i 2000 caratteri: meglio accorciare e dirlo */
   const intero=testo?testo.value.trim():''; let m=intero, lettere=[...intero];

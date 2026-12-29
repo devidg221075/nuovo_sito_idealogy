@@ -115,7 +115,7 @@ VECCHI = [
     ('centralino-cloud-idealogy-pbx(?:/.*)?', 'centralino-cloud/'),
     ('servizi-per-aziende-[a-z-]+', 'aziende/'),
     ('servizi-negozi-[a-z-]+', 'negozi-retail/'),
-    ('servizi-per-abitazioni-[a-z-]+', 'privati-condomini/'),
+    ('(?:privati-condomini|servizi-per-abitazioni-[a-z-]+)', ''),
     ('(?:invia-ticket|i-miei-ticket|registration|my-account(?:/.*)?|assistenza/(?:registrati|account))', 'assistenza/'),
     ('blog/.*tecnologia-mesh', 'connettivita-fibra/'),
     ('blog(?:/.*)?', 'wiki/'),
@@ -124,7 +124,7 @@ VECCHI = [
 ]
 # Il .htaccess sul server non si tocca da uno zip (può avere righe dell'hosting): i vecchi indirizzi scoperti dopo la messa online
 # diventano anche una paginetta che rimanda subito, e Google la considera un trasloco definitivo
-PAGINETTE = {'vdsl-100mb': 'connettivita-fibra/', 'centralino-virtuale-cloud': 'centralino-cloud/', 'fax-facile-virtuale': 'telefonia-voip/', 'google3': ''}
+PAGINETTE = {'vdsl-100mb': 'connettivita-fibra/', 'centralino-virtuale-cloud': 'centralino-cloud/', 'fax-facile-virtuale': 'telefonia-voip/', 'google3': '', 'privati-condomini': ''}
 # pagine di esempio del vecchio tema grafico: tolte per sempre, Google le cancella dai risultati
 TOLTE = '(?:message-module|google-map|social-networks)-shortcode|sample-page(?:-2)?'
 
@@ -174,7 +174,7 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'avvisi.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'condivisione-wifi.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
+    for nome in ('sito.js', 'accesso.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'avvisi.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'condivisione-3d.jpg', 'condivisione-wifi.jpg', 'fondi-europei.jpg', 'poster-ar4business.pdf', 'logo-email.png', 'idealogylogos-hero.css'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
@@ -197,7 +197,7 @@ def main():
 
     v_css = versione(USCITA / 'assets' / 'sito.css')
     # sito.js carica calendario.js, neve.js, logo-festa.js e avvisi.js con lo stesso numero: se ne cambia uno, cambia il numero
-    v_js = hashlib.sha256(b''.join((USCITA / 'assets' / n).read_bytes() for n in ('sito.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'avvisi.js'))).hexdigest()[:8]
+    v_js = hashlib.sha256(b''.join((USCITA / 'assets' / n).read_bytes() for n in ('sito.js', 'accesso.js', 'neve.js', 'calendario.js', 'logo-festa.js', 'avvisi.js'))).hexdigest()[:8]
     # Testata 3D: un numero solo per motore e scene, che regia.js riusa per caricare gli altri file
     v_3d = hashlib.sha256(b''.join(f.read_bytes() for f in sorted((USCITA / 'assets' / 'hero3d').rglob('*.js')))).hexdigest()[:8]
     pagine = [RADICE / 'index.html'] + sorted(p for p in RADICE.glob('*/index.html') if USCITA not in p.parents)
@@ -248,7 +248,7 @@ def main():
         if cartella == 'non-trovata' or re.search(r'<meta name="robots" content="noindex', pagina.read_text(encoding='utf-8')):
             continue
         indirizzo = DOMINIO + BASE + ('' if cartella == '.' else cartella + '/')
-        priorita = '1.0' if cartella == '.' else '0.5' if cartella in ('privacy', 'cookie') else '0.8'
+        priorita = '1.0' if cartella == '.' else '0.5' if cartella in ('privacy', 'cookie', 'accessibilita') else '0.8'
         righe.append(f'  <url><loc>{indirizzo}</loc><lastmod>{oggi}</lastmod><priority>{priorita}</priority></url>')
     (USCITA / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(righe) + '\n</urlset>\n', encoding='utf-8')

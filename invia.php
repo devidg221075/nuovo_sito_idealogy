@@ -31,7 +31,6 @@ const INTERESSI = [
     'aziende' => 'Aziende',
     'studi-professionali' => 'Studi professionali',
     'negozi-retail' => 'Negozi e retail',
-    'privati-condomini' => 'Privati e condomini',
     'soluzioni-su-progetto' => 'Soluzioni su progetto',
     'connettivita-fibra' => 'Connettività in fibra',
     'telefonia-voip' => 'Telefonia VoIP',
@@ -44,7 +43,6 @@ const INTERESSI = [
     'videosorveglianza' => 'Videosorveglianza e citofonia',
     'wifi-aziendale' => 'Wi-Fi aziendale',
     'wifi-clienti' => 'Wi-Fi per i clienti',
-    'wifi-condominio' => 'Wi-Fi nelle parti comuni',
     'arezzo' => 'Da Arezzo a tutta Italia',
 ];
 // Campi in più del modulo Assistenza: si accettano solo questi valori.
@@ -63,13 +61,12 @@ const POSTAZIONI = ['Fino a 5', 'Da 6 a 15', 'Da 16 a 30', 'Più di 30', 'Non so
 const LINEE = ['Nessuna linea', 'ADSL', 'FTTC (misto fibra-rame)', 'Fibra FTTH', 'Radio o FWA', 'Non so'];
 const PREFERENZE = ['FTTH (fibra fino alla sede)', 'FTTC (misto fibra-rame)', 'Consigliatemi voi'];
 // Campi in più del modulo Diventa partner.
-const TIPI_PARTNER = ['Impiantista o elettricista', 'Sistemista o assistenza informatica', 'Negozio di informatica o telefonia', 'Software house o agenzia web', 'Studio tecnico, consulente o amministratore', 'Agente o segnalatore', 'Altro mestiere'];
+const TIPI_PARTNER = ['Impiantista o elettricista', 'Sistemista o assistenza informatica', 'Negozio di informatica o telefonia', 'Software house o agenzia web', 'Studio tecnico o consulente', 'Agente o segnalatore', 'Altro mestiere'];
 // Costruiscilo in 3D: tipo => nome, come si chiama nella conferma, cosa si collega (uno, più di uno), interesse dell'elenco qui sopra.
 const TIPI_3D = [
     'studio' => ['Studio', 'Il tuo studio', 'altra sede', 'altre sedi', 'Studi professionali'],
     'negozio' => ['Negozio', 'Il tuo negozio', 'altro negozio', 'altri negozi', 'Negozi e retail'],
     'azienda' => ['Ufficio', 'Il tuo ufficio', 'altra sede', 'altre sedi', 'Aziende'],
-    'condominio' => ['Condominio', 'Il tuo condominio', '', '', 'Privati e condomini'],
 ];
 const SERVIZI_3D = [
     'centralino' => 'Centralino in cloud',
@@ -80,17 +77,11 @@ const SERVIZI_3D = [
     'cassa' => 'Cassa e POS',
     'wifi' => 'Wi-Fi per i clienti',
 ];
-const SERVIZI_CONDOMINIO = [
-    'fibra' => 'Fibra negli appartamenti',
-    'voce' => 'Telefono di casa',
-    'citofono' => 'Citofonia',
-    'comuni' => 'Wi-Fi nelle parti comuni',
-];
 
 // Wi-Fi aziendale: gli stessi nomi di wifi-aziendale/wifi.js e calcolo.js. Si accetta solo quello che è in questi elenchi.
 const TIPI_WIFI = [
     'azienda' => 'Azienda', 'studio' => 'Studio', 'negozio' => 'Negozio', 'farmacia' => 'Farmacia', 'ristorante' => 'Ristorante o bar', 'hotel' => 'Hotel o B&B',
-    'ambulatorio' => 'Ambulatorio', 'magazzino' => 'Magazzino', 'centro' => 'Centro commerciale', 'condominio' => 'Condominio', 'altro' => 'Altra attività',
+    'ambulatorio' => 'Ambulatorio', 'magazzino' => 'Magazzino', 'centro' => 'Centro commerciale', 'altro' => 'Altra attività',
 ];
 const PIANI_WIFI = ['Piano terra', 'Primo piano', 'Secondo piano', 'Terzo piano', 'Quarto piano', 'Quinto piano'];
 const MURI_WIFI = ['cartongesso' => 'Cartongesso', 'mattone' => 'Mattoni', 'vetro' => 'Vetro', 'pietra' => 'Pietra o muri antichi', 'cemento' => 'Cemento armato'];
@@ -139,38 +130,18 @@ function riga(string $chiave, int $max): string
 }
 
 // Costruiscilo in 3D: legge il codice di quello che è stato costruito, per esempio «negozio-2-1-1-backup.cassa.wifi»
-// (tipo, persone, telefoni, altre sedi, servizi) o «condominio-12-2-4-fibra.citofono» (tipo, appartamenti, scale, telecamere, servizi).
+// (tipo, persone, telefoni, altre sedi, servizi).
 // È lo stesso che scrive costruisci-in-3d/costruisci.js. Se non torna: null. In «righe» c'è quello che va nella tabella dell'email.
 function leggi_3d(string $codice): ?array
 {
-    if (!preg_match('/^(studio|negozio|azienda|condominio)-(\d{1,2})-(\d{1,2})-(\d)(?:-([a-z.]{1,60}))?$/D', $codice, $m)) {
+    if (!preg_match('/^(studio|negozio|azienda)-(\d{1,2})-(\d{1,2})-(\d)(?:-([a-z.]{1,60}))?$/D', $codice, $m)) {
         return null;
     }
-    $condominio = $m[1] === 'condominio';
-    $elenco = $condominio ? SERVIZI_CONDOMINIO : SERVIZI_3D;
-    $scelti = array_values(array_intersect(array_keys($elenco), explode('.', $m[5] ?? '')));
+    $scelti = array_values(array_intersect(array_keys(SERVIZI_3D), explode('.', $m[5] ?? '')));
     list($nome, $tuo, $una, $piu, $interesse) = TIPI_3D[$m[1]];
     $link = function (array $numeri) use ($m, &$scelti): string {
         return 'https://www.idealogy.it/costruisci-in-3d/?ufficio=' . implode('-', array_filter(array_merge([$m[1]], $numeri, [implode('.', $scelti)]), function ($x) { return $x !== ''; }));
     };
-    if ($condominio) {
-        $case = min(31, max(2, (int) $m[2]));
-        $scale = min(4, intdiv($case, 2), max(1, (int) $m[3]));
-        $telecamere = min(8, (int) $m[4]);
-        $servizi = array_values(array_intersect_key($elenco, array_flip($scelti)));
-        return [
-            'nome' => $nome, 'tuo' => $tuo, 'interesse' => $interesse,
-            'quanti' => ($case > 30 ? 'più di 30' : $case) . ' appartamenti', 'altre' => $scale > 3 ? '4 o più scale' : ($scale === 1 ? '1 scala' : "$scale scale"),
-            'servizi' => $telecamere ? array_merge(['Videosorveglianza'], $servizi) : $servizi,
-            'righe' => [
-                'Scale' => $scale > 3 ? '4 o più' : (string) $scale,
-                'Telecamere' => $telecamere > 7 ? '8 o più' : ($telecamere ? (string) $telecamere : 'Nessuna'),
-                'Ha scelto' => implode("\n", $servizi) ?: ($telecamere ? 'Solo la videosorveglianza' : 'Niente: da capire insieme'),
-                'Non ha scelto' => implode(', ', array_diff_key($elenco, array_flip($scelti))),
-            ],
-            'link' => $link([$case, $scale, $telecamere]),
-        ];
-    }
     $persone = min(31, max(1, (int) $m[2]));
     $telefoni = min((int) $m[3], $persone, 30);
     $sedi = min(6, (int) $m[4]);
@@ -410,7 +381,7 @@ if (($verifica || $wifi) && $cap !== '' && !preg_match('/^[0-9]{5}$/', $cap)) {
     rispondi(422, 'Controlla il CAP: sono 5 cifre.');
 }
 if (empty($_POST['privacy'])) {
-    rispondi(422, "Per inviare il messaggio serve il consenso all'informativa privacy.");
+    rispondi(422, "Per inviare il messaggio conferma di aver letto l'informativa privacy.");
 }
 if (!in_array($argomento, ARGOMENTI, true)) {
     $argomento = 'Altro';
@@ -545,7 +516,7 @@ if ($verifica) {
     $dati['Argomento'] = $argomento;
     $dati['Interessa'] = $interesse;
 }
-$dati[$in3d && $in3d['nome'] === 'Condominio' ? 'Nome del condominio' : 'Azienda'] = $azienda;
+$dati['Azienda'] = $azienda;
 $dati['Telefono'] = $telefono !== '' ? [$telefono, 'tel:' . preg_replace('/(?!^\+)[^0-9]/', '', $telefono), ''] : '';
 $dati['Email'] = $email !== '' ? [$email, 'mailto:' . $email, ''] : '';
 
@@ -591,7 +562,7 @@ list($html, $testo) = email_interna([
     'messaggio' => $messaggio,
     'pannello' => $numero ? indirizzo_sito() . 'pannello/#/richieste/' . $numero : '',
     'dati' => array_filter($dati, function ($d) { return $d !== ''; }),
-    'coda' => "Arrivata dal modulo $modulo di idealogy.it$percorso. Informativa privacy accettata il $giorno " . date('Y') . ' alle ' . date('H:i') . '.'
+    'coda' => "Arrivata dal modulo $modulo di idealogy.it$percorso. Informativa privacy letta il $giorno " . date('Y') . ' alle ' . date('H:i') . '.'
         . ($email !== '' ? ' Se rispondi a questa email, la risposta va direttamente a ' . ($prima !== '' ? $prima : 'chi ha scritto') . '.' : ' Non ha lasciato un indirizzo email: va richiamato per telefono.'),
 ]);
 if (!invia_email_modulo(DESTINATARIO, $oggetto, $html, $testo, $email, $nome, 'Sito Idealogy', ['logo' => 'logo-email.png'] + ($foto !== '' ? ['foto' => ['in-3d.jpg', $foto]] : []), false, $piantine ?? [])) {

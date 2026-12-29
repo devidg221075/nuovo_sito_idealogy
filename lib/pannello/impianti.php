@@ -2,10 +2,10 @@
 /*
  * Pannello Idealogy: gli impianti Wi-Fi fatti davvero, da confrontare con la stima del sito.
  * Più impianti si segnano, più si capisce dove la stima (wifi-aziendale/calcolo.js) sbaglia e di quanto.
- * Qui non vanno nomi né indirizzi: i numeri restano anche quando la richiesta del cliente si cancella dopo 24 mesi.
+ * Qui non vanno nomi né indirizzi: i numeri restano anche quando la richiesta del cliente si cancella da sola.
  */
 
-const ATTIVITA_IMPIANTI = ['azienda', 'studio', 'negozio', 'farmacia', 'ristorante', 'hotel', 'ambulatorio', 'magazzino', 'centro', 'condominio', 'altro'];
+const ATTIVITA_IMPIANTI = ['azienda', 'studio', 'negozio', 'farmacia', 'ristorante', 'hotel', 'ambulatorio', 'magazzino', 'centro', 'altro'];
 const MURI_IMPIANTI = ['cartongesso', 'mattone', 'vetro', 'pietra', 'cemento'];
 const SOFFITTI_IMPIANTI = ['normale', 'contro', 'travi', 'alto'];
 
